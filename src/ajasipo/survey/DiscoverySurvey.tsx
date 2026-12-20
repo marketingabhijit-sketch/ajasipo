@@ -17,7 +17,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { SURVEY_COPY } from '../i18n/survey';
 import { STUDIO_CONTACT_EMAIL } from '../data';
 import { isBackendConfigured, submitDiscoveryInquiry, SubmitResult } from '../lib/backend';
-import { AjasipoWordmark } from '../components/AjasipoMark';
+import { AjasipoMark, AjasipoWordmark } from '../components/AjasipoMark';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { EMPTY_SURVEY_ANSWERS, SurveyAnswers } from './types';
 
@@ -47,6 +47,7 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
   const [submitError, setSubmitError] = useState('');
   const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedLangLink, setCopiedLangLink] = useState<'en' | 'as' | null>(null);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
   // Dynamic document metadata for bilingual /start route
@@ -250,6 +251,23 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
     }
   };
 
+  const handleCopySpecificLink = async (targetLang: 'en' | 'as') => {
+    const url = `${window.location.origin}/start?lang=${targetLang}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLangLink(targetLang);
+      setTimeout(() => setCopiedLangLink(null), 2200);
+    } catch {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: c.pageTitle, url });
+        }
+      } catch {
+        // ignore
+      }
+    }
+  };
+
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/start?lang=${lang}`;
     try {
@@ -330,14 +348,17 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
       {/* Compact Sticky Survey Header */}
       <header className="sticky top-0 z-40 bg-ajasipo-cream/95 backdrop-blur-md border-b border-ajasipo-line">
         <div className="max-w-[1040px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ajasipo-stone hover:text-ajasipo-ink transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-[13px] font-medium text-ajasipo-stone hover:text-ajasipo-ink transition-colors shrink-0"
               aria-label={c.backHome}
             >
               <ArrowLeft className="w-4 h-4" />
+              <span className="sm:hidden">
+                <AjasipoMark size={24} />
+              </span>
               <span className="hidden sm:inline">{c.backHome}</span>
             </button>
             <span className="hidden sm:block h-5 w-[1px] bg-ajasipo-line-strong" />
@@ -350,10 +371,11 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-ajasipo-line bg-white text-[12px] font-medium text-ajasipo-ink hover:border-ajasipo-ink/40 transition-colors"
+              aria-label={c.shareBtn}
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full border border-ajasipo-line bg-white text-[12px] font-medium text-ajasipo-ink hover:border-ajasipo-ink/40 transition-colors shrink-0"
             >
               {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{copiedLink ? c.sharedBtn : c.shareBtn}</span>
+              <span>{copiedLink ? (lang === 'as' ? 'কপি হ’ল' : 'Copied') : lang === 'as' ? 'শ্বেয়াৰ' : 'Share'}</span>
             </button>
             <LanguageToggle />
           </div>
@@ -493,12 +515,38 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
                 <span className="w-2 h-2 rounded-full bg-ajasipo-cobalt" />
                 {c.badge}
               </div>
-              <h1 className="font-display text-[32px] sm:text-[44px] font-semibold tracking-[-0.035em] leading-[1.08] text-ajasipo-ink">
+              <h1
+                className={`font-display font-semibold tracking-[-0.035em] text-ajasipo-ink ${
+                  lang === 'as'
+                    ? 'text-[28px] sm:text-[40px] leading-[1.36]'
+                    : 'text-[32px] sm:text-[44px] leading-[1.08]'
+                }`}
+              >
                 {c.pageTitle}
               </h1>
-              <p className="text-[15.5px] sm:text-[16.5px] leading-relaxed text-ajasipo-stone max-w-[60ch]">
+              <p className="text-[15px] sm:text-[16.5px] leading-relaxed text-ajasipo-stone max-w-[60ch]">
                 {c.intro}
               </p>
+
+              {/* Direct Mobile-Friendly Language Survey Links */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleCopySpecificLink('en')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-ajasipo-line text-[12px] font-medium text-ajasipo-stone hover:border-ajasipo-cobalt hover:text-ajasipo-cobalt transition-colors"
+                >
+                  {copiedLangLink === 'en' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  {copiedLangLink === 'en' ? 'EN link copied' : 'Copy EN link'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopySpecificLink('as')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-ajasipo-line text-[12px] font-medium text-ajasipo-stone hover:border-ajasipo-cobalt hover:text-ajasipo-cobalt transition-colors"
+                >
+                  {copiedLangLink === 'as' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  {copiedLangLink === 'as' ? 'অসমীয়া লিংক কপি হ’ল' : 'Copy অসমীয়া link'}
+                </button>
+              </div>
             </div>
 
             {/* Progress Bar & Step Pills */}
@@ -523,7 +571,7 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                 {c.stages.map((s, idx) => {
                   const active = idx === step;
                   const past = idx < step;
@@ -552,7 +600,11 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
             {/* Active Stage Card */}
             <div className="rounded-3xl bg-ajasipo-paper border border-ajasipo-line p-5 sm:p-8 lg:p-10 space-y-7 animate-fade-in">
               <div className="space-y-1.5 border-b border-ajasipo-line pb-5">
-                <h2 className="font-display text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em] text-ajasipo-ink">
+                <h2
+                  className={`font-display font-semibold tracking-[-0.025em] text-ajasipo-ink ${
+                    lang === 'as' ? 'text-[22px] sm:text-[27px] leading-[1.35]' : 'text-[24px] sm:text-[28px]'
+                  }`}
+                >
                   {activeStage.title}
                 </h2>
                 <p className="text-[14.5px] text-ajasipo-stone">{activeStage.subtitle}</p>

@@ -12,7 +12,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenKaryo, onOpenSurvey }) => {
   const [open, setOpen] = useState(false);
-  const { lang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const t = SITE_COPY[lang].nav;
 
   const navLinks = [
@@ -106,6 +106,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenKaryo, onOpenSurvey }) => 
           >
             {t.cta}
           </button>
+          <div className="grid grid-cols-2 gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setLang('en');
+                setOpen(false);
+                onOpenSurvey();
+              }}
+              className="py-2 rounded-xl border border-ajasipo-line bg-white text-[12.5px] font-medium text-ajasipo-ink"
+            >
+              Survey (English)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLang('as');
+                setOpen(false);
+                onOpenSurvey();
+              }}
+              className="py-2 rounded-xl border border-ajasipo-line bg-white text-[12.5px] font-medium text-ajasipo-ink"
+            >
+              জৰীপ (অসমীয়া)
+            </button>
+          </div>
         </div>
       )}
     </header>
