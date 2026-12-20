@@ -3,9 +3,8 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AjasipoWordmark } from './AjasipoMark';
 
 const NAV_LINKS = [
-  { href: '#philosophy', label: 'Philosophy' },
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#process', label: 'Process' },
+  { href: '#capabilities', label: 'What We Create' },
+  { href: '#process', label: 'How We Work' },
   { href: '#products', label: 'Products' },
 ];
 
@@ -37,14 +36,14 @@ export const Navbar: React.FC<{ onOpenKaryo: () => void }> = ({ onOpenKaryo }) =
             onClick={onOpenKaryo}
             className="inline-flex items-center gap-1 text-[13px] font-medium text-ajasipo-stone hover:text-ajasipo-cobalt transition-colors px-2 py-1 whitespace-nowrap"
           >
-            KARYO Demo
+            KARYO
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
           <a
-            href="#requirements"
+            href="#contact"
             className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[13px] font-medium hover:bg-ajasipo-cobalt transition-colors whitespace-nowrap"
           >
-            Start a conversation
+            Let&apos;s Talk
           </a>
         </div>
 
@@ -79,15 +78,15 @@ export const Navbar: React.FC<{ onOpenKaryo: () => void }> = ({ onOpenKaryo }) =
             }}
             className="w-full py-2.5 flex items-center justify-between text-[15px] font-medium text-ajasipo-cobalt border-b border-ajasipo-line/70"
           >
-            <span>Open KARYO Prototype</span>
+            <span>Explore KARYO</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
           <a
-            href="#requirements"
+            href="#contact"
             onClick={() => setOpen(false)}
             className="mt-3 block w-full text-center py-3 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[14px] font-medium"
           >
-            Start a conversation
+            Let&apos;s Talk
           </a>
         </div>
       )}
