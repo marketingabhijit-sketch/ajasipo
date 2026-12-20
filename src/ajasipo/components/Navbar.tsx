@@ -1,25 +1,35 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AjasipoWordmark } from './AjasipoMark';
+import { LanguageToggle } from './LanguageToggle';
+import { useLanguage } from '../i18n/LanguageContext';
+import { SITE_COPY } from '../i18n/site';
 
-const NAV_LINKS = [
-  { href: '#capabilities', label: 'What We Create' },
-  { href: '#process', label: 'How We Work' },
-  { href: '#products', label: 'Products' },
-];
+interface NavbarProps {
+  onOpenKaryo: () => void;
+  onOpenSurvey: () => void;
+}
 
-export const Navbar: React.FC<{ onOpenKaryo: () => void }> = ({ onOpenKaryo }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenKaryo, onOpenSurvey }) => {
   const [open, setOpen] = useState(false);
+  const { lang } = useLanguage();
+  const t = SITE_COPY[lang].nav;
+
+  const navLinks = [
+    { href: '#capabilities', label: t.capabilities },
+    { href: '#process', label: t.process },
+    { href: '#products', label: t.products },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 bg-ajasipo-cream/90 backdrop-blur-md border-b border-ajasipo-line">
+    <header className="sticky top-0 z-40 bg-ajasipo-cream/95 backdrop-blur-md border-b border-ajasipo-line">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a href="#top" aria-label="AJASIPO Home" className="shrink-0">
           <AjasipoWordmark showTag />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -31,36 +41,41 @@ export const Navbar: React.FC<{ onOpenKaryo: () => void }> = ({ onOpenKaryo }) =
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <LanguageToggle />
           <button
             type="button"
             onClick={onOpenKaryo}
             className="inline-flex items-center gap-1 text-[13px] font-medium text-ajasipo-stone hover:text-ajasipo-cobalt transition-colors px-2 py-1 whitespace-nowrap"
           >
-            KARYO
+            {t.karyo}
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={onOpenSurvey}
             className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[13px] font-medium hover:bg-ajasipo-cobalt transition-colors whitespace-nowrap"
           >
-            Let&apos;s Talk
-          </a>
+            {t.cta}
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-label="Toggle navigation menu"
-          className="lg:hidden w-9 h-9 rounded-full border border-ajasipo-line flex items-center justify-center text-ajasipo-ink shrink-0"
-        >
-          {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-        </button>
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <LanguageToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-label={t.menuLabel}
+            className="w-9 h-9 rounded-full border border-ajasipo-line flex items-center justify-center text-ajasipo-ink shrink-0"
+          >
+            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
 
       {open && (
         <div className="lg:hidden border-t border-ajasipo-line bg-ajasipo-cream px-5 py-4 space-y-1 animate-fade-in">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -78,16 +93,19 @@ export const Navbar: React.FC<{ onOpenKaryo: () => void }> = ({ onOpenKaryo }) =
             }}
             className="w-full py-2.5 flex items-center justify-between text-[15px] font-medium text-ajasipo-cobalt border-b border-ajasipo-line/70"
           >
-            <span>Explore KARYO</span>
+            <span>{t.karyo}</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              onOpenSurvey();
+            }}
             className="mt-3 block w-full text-center py-3 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[14px] font-medium"
           >
-            Let&apos;s Talk
-          </a>
+            {t.cta}
+          </button>
         </div>
       )}
     </header>

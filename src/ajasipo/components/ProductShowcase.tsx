@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, PlayCircle } from 'lucide-react';
-import { StudioProduct } from '../data';
+import type { SiteCopy } from '../i18n/site';
+
+type KaryoProductCopy = SiteCopy['products']['karyo'];
 
 export const ProductShowcase: React.FC<{
-  product: StudioProduct;
+  product: KaryoProductCopy;
   onLaunchDemo: (openIntro?: boolean) => void;
 }> = ({ product, onLaunchDemo }) => {
   const [activeMediaId, setActiveMediaId] = useState(product.media[0]?.id ?? '');
@@ -11,7 +13,6 @@ export const ProductShowcase: React.FC<{
 
   return (
     <article className="space-y-8">
-      {/* Compact Product Header + Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-ajasipo-line pt-10">
         <div className="lg:col-span-7 space-y-3 min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -68,15 +69,11 @@ export const ProductShowcase: React.FC<{
               </button>
             )}
           </div>
-          <p className="font-mono text-[11px] text-ajasipo-muted">
-            {product.status}
-          </p>
+          <p className="font-mono text-[11px] text-ajasipo-muted">{product.status}</p>
         </div>
       </div>
 
-      {/* Large Interactive Showcase Stage */}
       <div className="rounded-3xl bg-ajasipo-paper border border-ajasipo-line p-4 sm:p-6 lg:p-8 space-y-5">
-        {/* Selectable View Tabs + Dynamic Caption */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-ajasipo-line">
           <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label={`${product.name} views`}>
             {product.media.map((m) => {
@@ -106,7 +103,6 @@ export const ProductShowcase: React.FC<{
           </div>
         </div>
 
-        {/* Visual Frame */}
         <div className="min-h-[300px] sm:min-h-[440px] lg:min-h-[540px] flex items-center justify-center">
           {activeMedia.frame === 'desktop' ? (
             <div className="w-full max-w-[1080px] rounded-2xl overflow-hidden border border-ajasipo-line-strong/80 bg-white shadow-[0_28px_70px_rgba(18,19,22,0.12)]">

@@ -24,13 +24,22 @@ import { SupervisorDeliveries } from './views/mobile/SupervisorDeliveries';
 import { SupervisorUploads } from './views/mobile/SupervisorUploads';
 import { SupervisorUpdates } from './views/mobile/SupervisorUpdates';
 import { AjasipoSite } from './ajasipo/AjasipoSite';
+import { LanguageProvider } from './ajasipo/i18n/LanguageContext';
+import { DiscoverySurvey } from './ajasipo/survey/DiscoverySurvey';
+import { AdminDashboard } from './ajasipo/admin/AdminDashboard';
 
-const getInitialKaryoFlag = () => {
+type AppRoute = 'studio' | 'start' | 'admin' | 'karyo';
+
+const resolveRoute = (): AppRoute => {
   try {
     const params = new URLSearchParams(window.location.search);
-    return params.get('app') === 'karyo' || params.get('intro') === '1';
+    if (params.get('app') === 'karyo' || params.get('intro') === '1') return 'karyo';
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path === '/start' || path.startsWith('/start/')) return 'start';
+    if (path === '/admin' || path.startsWith('/admin/')) return 'admin';
+    return 'studio';
   } catch {
-    return false;
+    return 'studio';
   }
 };
 
@@ -64,7 +73,6 @@ const KaryoAppInner: React.FC<{ initialIntro?: boolean }> = ({ initialIntro = fa
     return () => window.removeEventListener('karyo:open-intro', handler);
   }, []);
 
-  // Route quick-create modals from top bar to their module cleanly
   React.useEffect(() => {
     if (quickModal === 'new-po') navigate('procurement');
     if (quickModal === 'new-project') navigate('projects');
@@ -132,19 +140,39 @@ const KaryoAppInner: React.FC<{ initialIntro?: boolean }> = ({ initialIntro = fa
 };
 
 export function App() {
-  const [showKaryo, setShowKaryo] = useState(getInitialKaryoFlag);
+  const [appRoute, setAppRoute] = useState<AppRoute>(resolveRoute);
   const [openIntroOnEnter, setOpenIntroOnEnter] = useState(getInitialIntroFlag);
+
+  const preserveLangSearch = (extraParams?: Record<string, string>) => {
+    const params = new URLSearchParams();
+    try {
+      const current = new URLSearchParams(window.location.search).get('lang');
+      if (current === 'en' || current === 'as') params.set('lang', current);
+    } catch {
+      // ignore
+    }
+    if (extraParams) {
+      Object.entries(extraParams).forEach(([k, v]) => params.set(k, v));
+    }
+    const qs = params.toString();
+    return qs ? `?${qs}` : '';
+  };
+
+  const navigateTo = (path: string, nextRoute: AppRoute, extraParams?: Record<string, string>) => {
+    const target = `${path}${preserveLangSearch(extraParams)}`;
+    window.history.pushState({}, '', target);
+    setAppRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   useEffect(() => {
     const onPopState = () => {
-      setShowKaryo(getInitialKaryoFlag());
+      setAppRoute(resolveRoute());
       setOpenIntroOnEnter(getInitialIntroFlag());
     };
     const onOpenStudio = () => {
-      setShowKaryo(false);
       setOpenIntroOnEnter(false);
-      window.history.pushState({}, '', window.location.pathname);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      navigateTo('/', 'studio');
     };
     window.addEventListener('popstate', onPopState);
     window.addEventListener('ajasipo:open-studio', onOpenStudio);
@@ -155,21 +183,36 @@ export function App() {
   }, []);
 
   const handleOpenKaryo = (openIntro = false) => {
-    const query = openIntro ? '?app=karyo&intro=1' : '?app=karyo';
-    window.history.pushState({}, '', `${window.location.pathname}${query}`);
     setOpenIntroOnEnter(openIntro);
-    setShowKaryo(true);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    navigateTo('/', 'karyo', openIntro ? { app: 'karyo', intro: '1' } : { app: 'karyo' });
   };
 
-  if (!showKaryo) {
-    return <AjasipoSite onOpenKaryo={handleOpenKaryo} />;
+  if (appRoute === 'karyo') {
+    return (
+      <KaryoProvider>
+        <KaryoAppInner initialIntro={openIntroOnEnter} />
+      </KaryoProvider>
+    );
   }
 
   return (
-    <KaryoProvider>
-      <KaryoAppInner initialIntro={openIntroOnEnter} />
-    </KaryoProvider>
+    <LanguageProvider>
+      {appRoute === 'studio' && (
+        <AjasipoSite
+          onOpenKaryo={handleOpenKaryo}
+          onOpenSurvey={() => navigateTo('/start', 'start')}
+        />
+      )}
+      {appRoute === 'start' && (
+        <DiscoverySurvey onGoHome={() => navigateTo('/', 'studio')} />
+      )}
+      {appRoute === 'admin' && (
+        <AdminDashboard
+          onGoHome={() => navigateTo('/', 'studio')}
+          onOpenSurvey={() => navigateTo('/start', 'start')}
+        />
+      )}
+    </LanguageProvider>
   );
 }
 

@@ -1,21 +1,18 @@
-# AJASIPO — Technology & Product Innovation Studio
+# AJASIPO — Bilingual Studio Website & Business Requirement Discovery
 
-Single-page studio website for **AJASIPO** (*Technology & Product Innovation Studio*), alongside the interactive **KARYO** (*Business Operations SaaS*) prototype built as AJASIPO's first independent product.
+Bilingual (`English` / `অসমীয়া`) single-page studio website for **AJASIPO** (*Technology & Product Innovation Studio*), a guided 7-stage **Business Requirement Discovery Survey** (`/start`), a private **Inquiry Dashboard** (`/admin`), and the interactive **KARYO** (*Business Operations SaaS*) prototype (`/?app=karyo`).
 
-## Brand Architecture
+## Routes
 
-- **Parent studio:** `AJASIPO` — Technology & Product Innovation Studio.
-- **Featured product:** `KARYO` — *Technology Built Around Business.* (an independent product of AJASIPO).
+| URL | View |
+| --- | --- |
+| `/` or `/?lang=as` | AJASIPO bilingual studio website |
+| `/start` or `/start?lang=as` | Guided 7-stage Business Requirement Discovery Survey (with conditional follow-ups, draft auto-save, review & share link) |
+| `/admin` | Private studio inquiry dashboard (Supabase Auth + RLS protected) |
+| `/?app=karyo` | KARYO interactive Business Operations prototype |
+| `/?app=karyo&intro=1` | KARYO prototype with the 74s walkthrough player open |
 
-AJASIPO is the default entry page at `/`. KARYO remains fully intact and accessible at `/?app=karyo` (and `/?app=karyo&intro=1` to launch the 74-second canvas walkthrough).
-
-## Tech Stack
-
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- Lucide React icons
-- Google Fonts: `Space Grotesk` (display), `Inter` (body), `JetBrains Mono` (metadata/UI), `Noto Sans Assamese` (KARYO localization)
+Language selection persists across routes and browser reloads via `localStorage` (`ajasipo:lang`) and `?lang=en|as`. Switching languages inside `/start` preserves all entered answers instantly.
 
 ## Local Development
 
@@ -38,55 +35,42 @@ npm run build
 npm run preview
 ```
 
-## Routes
+## Backend & Database Setup (Supabase)
 
-| URL | View |
-| --- | --- |
-| `/` | AJASIPO Studio single-page website |
-| `/?app=karyo` | KARYO interactive Business Operations prototype |
-| `/?app=karyo&intro=1` | KARYO prototype with the 74s intro player opened |
+No backend credentials are committed in this repository. Without Supabase configured:
+- `/start` saves drafts locally and **honestly** discloses that server storage is not connected yet, offering **Email Draft**, **Copy full summary**, **Download `.txt`**, and **Download `.json`**.
+- `/admin` displays a setup gate instead of fake data or simulated login.
 
-Users inside the KARYO sign-in header can return directly to AJASIPO via the **← AJASIPO** link, or via browser Back navigation.
+To enable real persistent submissions, validation, rate limiting, and the authenticated `/admin` dashboard, follow [`docs/BACKEND_SETUP.md`](docs/BACKEND_SETUP.md).
 
-## Structure
+Files provided:
+- [`supabase/schema.sql`](supabase/schema.sql) — Postgres schema, `studio_admins` allow-list & strict RLS policies
+- [`supabase/functions/submit-inquiry/index.ts`](supabase/functions/submit-inquiry/index.ts) — Edge Function with validation, honeypot spam protection, IP-hashed rate limiting, and unique `AJS-YYYYMMDD-XXXXXX` IDs
+- [`.env.example`](.env.example) — Safe frontend environment variable template
+- `vercel.json` & `public/_redirects` — SPA rewrite rules so direct `/start` and `/admin` links work on refresh or social sharing
+
+## Key Structure
 
 ```text
-src/
-├── ajasipo/
-│   ├── AjasipoSite.tsx              # 7-section single-page studio website
-│   ├── data.ts                      # Studio capabilities, process, product portfolio & contact email
-│   └── components/
-│       ├── AjasipoMark.tsx          # Geometric logo mark & wordmark
-│       ├── HeroComposition.tsx      # Abstract 3D orbital/node hero composition
-│       ├── Navbar.tsx               # Sticky header + mobile drawer
-│       ├── ProductShowcase.tsx      # Extensible product case-study gallery
-│       ├── RequirementForm.tsx      # Validated requirement brief form (mailto + copy fallback)
-│       └── Reveal.tsx               # Scroll-reveal wrapper (respects reduced motion)
-├── components/                      # KARYO shared UI, layout & intro player
-├── data/                            # KARYO illustrative sample datasets
-├── store/                           # KARYO client-side state store
-└── views/                           # KARYO desktop & mobile prototype screens
-
-public/assets/karyo/                 # Real V1.1 screenshots shown inside ProductShowcase
-docs/client-presentation/            # KARYO V1.0 & V1.1 documentation PDFs and feature audits
+src/ajasipo/
+├── AjasipoSite.tsx              # 5-section bilingual homepage + footer
+├── i18n/
+│   ├── LanguageContext.tsx      # Persistent EN / অসমীয়া context
+│   ├── site.ts                  # Main website dictionary (EN + authentic Assamese)
+│   ├── survey.ts                # Full 7-stage discovery survey dictionary
+│   └── admin.ts                 # Private /admin dashboard dictionary
+├── survey/
+│   ├── types.ts                 # Survey & inquiry TypeScript types
+│   └── DiscoverySurvey.tsx      # Guided multi-step survey with conditional logic
+├── admin/
+│   └── AdminDashboard.tsx       # Supabase Auth + RLS inquiry management dashboard
+├── lib/
+│   └── backend.ts               # Public anon-key fetch client (no service-role secrets)
+└── components/                  # Navbar, HeroComposition, ProductShowcase, RequirementForm, LanguageToggle, Reveal
 ```
 
 ## Maintenance Notes
 
-### Updating the Studio Contact Email or Form Submission
-- Change `STUDIO_CONTACT_EMAIL` in [`src/ajasipo/data.ts`](src/ajasipo/data.ts). It currently defaults to the placeholder `hello@ajasipo.com`.
-- [`src/ajasipo/components/RequirementForm.tsx`](src/ajasipo/components/RequirementForm.tsx) intentionally does **not** fake backend submissions. With no server endpoint connected, it validates fields and offers a pre-filled `mailto:` draft plus a **Copy brief** button. When you connect a real API/form endpoint (e.g., Formspree, Resend, or a custom backend), replace `handleOpenMail` with a `fetch()` call and explicit success/error handling.
-
-### Adding Future AJASIPO Products
-Append a new `StudioProduct` object to `STUDIO_PRODUCTS` in [`src/ajasipo/data.ts`](src/ajasipo/data.ts). [`ProductShowcase`](src/ajasipo/components/ProductShowcase.tsx) renders each entry automatically with desktop/mobile screenshot tabs and launch links.
-
-### Refreshing KARYO Screenshots
-Replace the PNG files under `public/assets/karyo/`:
-- `karyo-overview.png`
-- `karyo-3way-match.png`
-- `karyo-mobile-home.png`
-- `karyo-mobile-assamese.png`
-
-## Prototype Honesty Notice
-
-KARYO screens shown on the AJASIPO site come from the live V1.1 client-side interactive prototype using illustrative sample data. Backend persistence, real authentication/RBAC, binary file storage, live GPS telemetry, and WhatsApp API delivery are planned production phases.
+- Update `STUDIO_CONTACT_EMAIL` in [`src/ajasipo/data.ts`](src/ajasipo/data.ts) (currently placeholder `hello@ajasipo.com`).
+- Add future studio products inside `src/ajasipo/i18n/site.ts` and `ProductShowcase`.
+- KARYO screenshots shown on the site reflect the **V1.1 interactive client-side prototype using illustrative sample data**.

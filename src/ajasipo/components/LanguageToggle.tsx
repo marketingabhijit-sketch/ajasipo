@@ -1,0 +1,50 @@
+import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+
+export const LanguageToggle: React.FC<{ inverted?: boolean; className?: string }> = ({
+  inverted = false,
+  className = '',
+}) => {
+  const { lang, setLang } = useLanguage();
+
+  const shell = inverted
+    ? 'bg-white/10 border-white/15'
+    : 'bg-white border-ajasipo-line';
+
+  const activeCls = inverted
+    ? 'bg-white text-ajasipo-ink'
+    : 'bg-ajasipo-ink text-ajasipo-cream';
+
+  const idleCls = inverted
+    ? 'text-neutral-300 hover:text-white'
+    : 'text-ajasipo-stone hover:text-ajasipo-ink';
+
+  return (
+    <div
+      role="group"
+      aria-label="Language switcher"
+      className={`inline-flex items-center p-0.5 rounded-full border shrink-0 ${shell} ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}
+        className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap ${
+          lang === 'en' ? activeCls : idleCls
+        }`}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang('as')}
+        aria-pressed={lang === 'as'}
+        className={`px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors whitespace-nowrap ${
+          lang === 'as' ? activeCls : idleCls
+        }`}
+      >
+        অসমীয়া
+      </button>
+    </div>
+  );
+};
