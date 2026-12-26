@@ -4,21 +4,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        // AJASIPO Creative Technology Studio Design System
+        // AJASIPO Business Technology & Innovation Studio — v2 Design System
         ajasipo: {
-          cream: '#FAF9F6',
-          paper: '#F3F1EC',
-          surface: '#FFFFFF',
-          ink: '#121316',
-          stone: '#5C5F66',
-          muted: '#7B7E85',
-          line: '#E4E2DC',
-          'line-strong': '#CFCBC1',
-          cobalt: '#1F4BFF',
-          'cobalt-dark': '#1538CC',
-          'cobalt-soft': '#EEF2FF',
+          cream: '#F6F4EF',         // Warm Limestone canvas
+          paper: '#ECE9E1',         // Secondary subtle band surface
+          surface: '#FFFFFF',       // Crisp elevated card surface
+          ink: '#111214',           // Obsidian primary ink & dark bands
+          'ink-soft': '#1B1D20',    // Dark card surface inside obsidian bands
+          stone: '#4E5056',         // Secondary readable body copy (WCAG AA+)
+          muted: '#6E7077',         // Eyebrows, indices, metadata
+          line: '#DDD9D0',          // Hairline architectural divider
+          'line-strong': '#C5C0B5', // Emphasized divider / input rule
+          // Primary signature brand accent — Deep Mineral Teal
+          teal: '#0E5A58',
+          'teal-dark': '#094342',
+          'teal-light': '#167A77',
+          'teal-soft': '#E6F1F0',
+          'teal-border': '#B8D6D4',
+          // Semantic & editorial signals
+          terracotta: '#C85A32',    // Bottleneck / friction signal (restrained)
+          'terracotta-soft': '#FBF0EC',
+          emerald: '#157A57',       // Connected / verified / submitted state
+          'emerald-soft': '#EAF6F1',
+          // Back-compat alias pointing legacy `cobalt` classes cleanly to Mineral Teal
+          // (product-level KARYO accents remain untouched under `karyo.accent`!)
+          cobalt: '#0E5A58',
+          'cobalt-dark': '#094342',
+          'cobalt-soft': '#E6F1F0',
         },
-        // KARYO Architectural Neutral System (v1.0)
+        // KARYO Architectural Neutral System (v1.0 — preserved untouched)
         karyo: {
           obsidian: '#0F172A',
           'obsidian-hover': '#1E293B',
@@ -34,9 +48,8 @@ export default {
           'border-strong': '#D1D5DB',
           ink: '#111827',
           'ink-secondary': '#4B5563',
-          'ink-muted': '#64748B', // >= 4.7:1 WCAG AA on #FFFFFF & #F7F8FA
+          'ink-muted': '#64748B',
         },
-        // WCAG AA Verified Semantic Tokens
         status: {
           success: '#059669',
           'success-tint': '#ECFDF5',
@@ -55,7 +68,6 @@ export default {
           'info-text': '#1E40AF',
           'info-border': '#BFDBFE',
         },
-        // 4-Pillar Financial Separation Tokens
         finance: {
           budget: '#CBD5E1',
           committed: '#3B82F6',
@@ -64,15 +76,16 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', '"Noto Sans Bengali"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Noto Sans Assamese"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Noto Sans Assamese"', '"Noto Sans Bengali"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-        assamese: ['"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+        assamese: ['"Noto Sans Assamese"', '"Noto Sans Bengali"', 'Inter', 'sans-serif'],
       },
       boxShadow: {
-        popover: '0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)',
-        modal: '0 20px 50px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06)',
-        drawer: '-8px 0 32px rgba(15, 23, 42, 0.1)',
+        popover: '0 4px 16px rgba(17, 18, 20, 0.08), 0 1px 3px rgba(17, 18, 20, 0.05)',
+        modal: '0 20px 50px rgba(17, 18, 20, 0.16), 0 4px 12px rgba(17, 18, 20, 0.06)',
+        drawer: '-8px 0 32px rgba(17, 18, 20, 0.1)',
+        editorial: '0 18px 46px rgba(17, 18, 20, 0.07), 0 2px 8px rgba(17, 18, 20, 0.03)',
       },
       borderRadius: {
         sm: '6px',
@@ -80,6 +93,7 @@ export default {
         md: '10px',
         lg: '12px',
         xl: '16px',
+        '2xl': '20px',
       },
     },
   },

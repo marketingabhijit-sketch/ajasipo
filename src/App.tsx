@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { KaryoProvider, useKaryo } from './store/useKaryoStore';
 import { DesktopShell } from './components/layout/DesktopShell';
 import { MobileShell } from './components/layout/MobileShell';
@@ -27,8 +28,9 @@ import { AjasipoSite } from './ajasipo/AjasipoSite';
 import { LanguageProvider } from './ajasipo/i18n/LanguageContext';
 import { DiscoverySurvey } from './ajasipo/survey/DiscoverySurvey';
 import { AdminDashboard } from './ajasipo/admin/AdminDashboard';
+import { BrandSystemShowcase } from './ajasipo/design/BrandSystemShowcase';
 
-type AppRoute = 'studio' | 'start' | 'admin' | 'karyo';
+type AppRoute = 'studio' | 'start' | 'admin' | 'brand' | 'karyo';
 
 const resolveRoute = (): AppRoute => {
   try {
@@ -37,6 +39,7 @@ const resolveRoute = (): AppRoute => {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
     if (path === '/start' || path.startsWith('/start/')) return 'start';
     if (path === '/admin' || path.startsWith('/admin/')) return 'admin';
+    if (path === '/brand' || path.startsWith('/brand/')) return 'brand';
     return 'studio';
   } catch {
     return 'studio';
@@ -196,23 +199,28 @@ export function App() {
   }
 
   return (
-    <LanguageProvider>
-      {appRoute === 'studio' && (
-        <AjasipoSite
-          onOpenKaryo={handleOpenKaryo}
-          onOpenSurvey={() => navigateTo('/start', 'start')}
-        />
-      )}
-      {appRoute === 'start' && (
-        <DiscoverySurvey onGoHome={() => navigateTo('/', 'studio')} />
-      )}
-      {appRoute === 'admin' && (
-        <AdminDashboard
-          onGoHome={() => navigateTo('/', 'studio')}
-          onOpenSurvey={() => navigateTo('/start', 'start')}
-        />
-      )}
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        {appRoute === 'studio' && (
+          <AjasipoSite
+            onOpenKaryo={handleOpenKaryo}
+            onOpenSurvey={() => navigateTo('/start', 'start')}
+          />
+        )}
+        {appRoute === 'start' && (
+          <DiscoverySurvey onGoHome={() => navigateTo('/', 'studio')} />
+        )}
+        {appRoute === 'admin' && (
+          <AdminDashboard
+            onGoHome={() => navigateTo('/', 'studio')}
+            onOpenSurvey={() => navigateTo('/start', 'start')}
+          />
+        )}
+        {appRoute === 'brand' && (
+          <BrandSystemShowcase onGoHome={() => navigateTo('/', 'studio')} />
+        )}
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
 

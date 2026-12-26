@@ -1,20 +1,39 @@
 import { AjasipoLang } from './LanguageContext';
 
-export interface SiteCapability {
+export interface ProblemStory {
+  id: 'scattered' | 'manual' | 'visibility' | 'mismatch';
+  tab: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  impact: string;
+  nodes: { label: string; tag: string; issue: boolean }[];
+}
+
+export interface ApproachStage {
   index: string;
   title: string;
   summary: string;
-  icon: 'layers' | 'sparkles' | 'layout' | 'workflow' | 'compass';
+  outcome: string;
 }
 
-export interface SiteProcessStage {
+export interface CapabilityModule {
+  index: string;
+  id: 'consulting' | 'workflow' | 'custom' | 'ai';
+  title: string;
+  summary: string;
+  examples: string[];
+  span: 'wide' | 'normal';
+}
+
+export interface WorkStage {
   index: string;
   title: string;
-  description: string;
-  artifact: string;
+  summary: string;
+  deliverable: string;
 }
 
-export interface SiteProductMedia {
+export interface ProductMedia {
   id: string;
   label: string;
   title: string;
@@ -24,73 +43,119 @@ export interface SiteProductMedia {
   caption: string;
 }
 
-export interface SiteCopy {
+export interface ProductEntry {
+  id: string;
+  badge: string;
+  name: string;
+  tagline: string;
+  category: string;
+  status: string;
+  description: string;
+  capabilities: string[];
+  demoLabel: string;
+  secondaryLabel?: string;
+  media: ProductMedia[];
+}
+
+export interface SiteCopyV2 {
   metaTitle: string;
   metaDescription: string;
   nav: {
     brandTag: string;
-    capabilities: string;
-    process: string;
+    whatWeDo: string;
+    howWeWork: string;
     products: string;
-    survey: string;
+    about: string;
+    solutions: string;
+    contact: string;
     karyo: string;
     cta: string;
     menuLabel: string;
-    langSwitchLabel: string;
+    moreLabel: string;
   };
   hero: {
     eyebrow: string;
-    headline: string;
+    headlineLines: string[];
+    accentLineIndex: number;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
-    tags: string;
+    triad: string;
+    visualCaption: string;
+    visualConnected: string;
+    visualDisconnected: string;
     nodes: {
-      inputLabel: string;
-      inputTitle: string;
-      logicLabel: string;
-      logicTitle: string;
-      systemLabel: string;
-      outputLabel: string;
-      outputTitle: string;
-      outputSub: string;
-      graphTag: string;
+      hub: string;
+      a: string;
+      b: string;
+      c: string;
+      d: string;
+      e: string;
     };
+  };
+  problem: {
+    eyebrow: string;
+    headingLines: string[];
+    subtitle: string;
+    items: ProblemStory[];
+    stateBefore: string;
+    stateAfter: string;
+  };
+  approach: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    stages: ApproachStage[];
   };
   capabilities: {
     eyebrow: string;
     heading: string;
     subtitle: string;
-    items: SiteCapability[];
-    customCard: {
-      label: string;
-      title: string;
-      desc: string;
-    };
-  };
-  process: {
-    eyebrow: string;
-    heading: string;
-    subtitle: string;
-    stages: SiteProcessStage[];
+    items: CapabilityModule[];
   };
   products: {
     eyebrow: string;
     heading: string;
-    subtitle: string;
-    karyo: {
-      badge: string;
-      name: string;
-      tagline: string;
-      category: string;
-      status: string;
-      description: string;
-      capabilities: string[];
-      demoLabel: string;
-      secondaryLabel: string;
-      media: SiteProductMedia[];
-    };
+    relationship: string;
+    items: ProductEntry[];
+    futureNote: string;
   };
+  work: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    stages: WorkStage[];
+  };
+  discoveryCta: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    voiceChip: string;
+    textChip: string;
+    langChip: string;
+    cta: string;
+    note: string;
+  };
+  finalCta: {
+    heading: string;
+    subtitle: string;
+    cta: string;
+  };
+  footer: {
+    tagline: string;
+    companyHeading: string;
+    capabilitiesHeading: string;
+    productsHeading: string;
+    aboutLink: string;
+    howWeWorkLink: string;
+    discoveryLink: string;
+    contactLink: string;
+    brandSystemLink: string;
+    solutionsLink: string;
+    rights: string;
+    ownership: string;
+  };
+  // Backward-compatible keys kept for sub-pages not yet rebuilt in Phase 5
   contact: {
     eyebrow: string;
     heading: string;
@@ -124,211 +189,351 @@ export interface SiteCopy {
     fallbackNoteAfter: string;
     draftReady: string;
   };
-  footer: {
-    tagline: string;
-    capabilities: string;
-    process: string;
-    products: string;
-    survey: string;
-    karyo: string;
-    rights: string;
-    ownership: string;
-  };
 }
 
-export const SITE_COPY: Record<AjasipoLang, SiteCopy> = {
+export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
   en: {
-    metaTitle: 'AJASIPO — Technology & Product Innovation Studio',
+    metaTitle: 'AJASIPO — Business Technology & Innovation Studio',
     metaDescription:
-      'AJASIPO designs and builds custom digital products, intelligent systems, and business applications around real requirements. Creators of KARYO.',
+      'We build what your business needs. AJASIPO combines business process consulting, workflow optimisation, custom technology, and intelligent automation.',
     nav: {
-      brandTag: 'INNOVATION STUDIO',
-      capabilities: 'What We Create',
-      process: 'How We Work',
+      brandTag: 'BUSINESS TECHNOLOGY STUDIO',
+      whatWeDo: 'What We Do',
+      howWeWork: 'How We Work',
       products: 'Products',
-      survey: 'Discovery Survey',
+      about: 'About',
+      solutions: 'Solutions',
+      contact: 'Contact',
       karyo: 'KARYO',
-      cta: 'Start Survey',
+      cta: 'Start Discovery',
       menuLabel: 'Toggle navigation menu',
-      langSwitchLabel: 'Switch language',
+      moreLabel: 'More',
     },
     hero: {
-      eyebrow: 'AJASIPO · Technology & Product Innovation Studio',
-      headline: 'Business is unique. Its technology should be too.',
+      eyebrow: 'Business Technology & Innovation Studio',
+      headlineLines: ['Your business has challenges.', 'We build what it needs.'],
+      accentLineIndex: 1,
       subtitle:
-        'We design and build custom digital products, intelligent systems, and business applications.',
-      primaryCta: 'Start Discovery Survey',
-      secondaryCta: 'Explore Our Work',
-      tags: 'Custom Products · AI Systems · Business Technology',
+        'From improving everyday operations to developing intelligent business systems, we turn real operational challenges into practical technology solutions.',
+      primaryCta: 'Tell Us What Your Business Needs',
+      secondaryCta: 'Explore What We Build',
+      triad: 'Understand. Improve. Build.',
+      visualCaption: 'Hover to explore how scattered processes unify',
+      visualConnected: 'Unified System',
+      visualDisconnected: 'Disconnected Tools',
       nodes: {
-        inputLabel: 'Input · 01',
-        inputTitle: 'Business Requirement',
-        logicLabel: 'Logic · AI',
-        logicTitle: 'Workflow Architecture',
-        systemLabel: 'System',
-        outputLabel: 'Product · Out',
-        outputTitle: 'KARYO Operations',
-        outputSub: 'Featured Studio Product',
-        graphTag: 'LAB // SYSTEM-GRAPH',
+        hub: 'YOUR SYSTEM',
+        a: 'Messages',
+        b: 'Spreadsheets',
+        c: 'Approvals',
+        d: 'Operations',
+        e: 'Visibility',
       },
     },
-    capabilities: {
-      eyebrow: '02 — What We Create',
-      heading: 'Technology shaped around your business.',
+    problem: {
+      eyebrow: 'The Business Reality',
+      headingLines: ['Growth creates complexity.', 'Old systems magnify it.'],
       subtitle:
-        'From custom applications to intelligent automation, we build solutions around real requirements.',
+        'Most businesses do not struggle because their team lacks effort. They struggle because daily work is trapped inside disconnected tools and manual loops.',
+      stateBefore: 'Today: fragmented',
+      stateAfter: 'With clarity: connected',
       items: [
         {
-          index: '01',
-          title: 'Custom Digital Products',
-          summary: 'Web applications, internal platforms, and purpose-built software.',
-          icon: 'layers',
+          id: 'scattered',
+          tab: 'Scattered Tools',
+          eyebrow: 'Information everywhere, clarity nowhere',
+          title: 'Teams working across disconnected tools.',
+          summary:
+            'Orders arrive on WhatsApp, updates live in emails, stock sits in separate spreadsheets, and final decisions depend on who last checked a message.',
+          impact: 'Details slip through the cracks, creating avoidable delays and duplicate work.',
+          nodes: [
+            { label: 'WhatsApp Threads', tag: 'Unstructured', issue: true },
+            { label: 'Multiple Sheets', tag: 'Out of sync', issue: true },
+            { label: 'Phone Follow-ups', tag: 'Repeated', issue: true },
+            { label: 'Paper Slips', tag: 'Unlinked', issue: true },
+          ],
         },
         {
-          index: '02',
-          title: 'AI & Intelligent Systems',
-          summary: 'AI assistants, intelligent workflows, and document automation.',
-          icon: 'sparkles',
+          id: 'manual',
+          tab: 'Manual Processes',
+          eyebrow: 'Hours spent coordinating instead of growing',
+          title: 'Repetitive tasks consuming valuable time.',
+          summary:
+            'Staff re-enter the same figures into three places, chase approvals manually, and prepare weekly summaries by copying rows late into the evening.',
+          impact: 'Skilled people spend their day keeping records alive instead of serving customers.',
+          nodes: [
+            { label: 'Double Entry', tag: 'Error-prone', issue: true },
+            { label: 'Manual Chasing', tag: 'Slow', issue: true },
+            { label: 'Handwritten Logs', tag: 'Hard to search', issue: true },
+            { label: 'Copy-Paste Reports', tag: 'Delayed', issue: true },
+          ],
         },
         {
-          index: '03',
-          title: 'Business Applications',
-          summary: 'Operations, procurement, finance, and management systems.',
-          icon: 'layout',
+          id: 'visibility',
+          tab: 'No Visibility',
+          eyebrow: 'Leading without a clear picture',
+          title: 'Lack of visibility into business performance.',
+          summary:
+            'You know the business is busy — yet answering simple questions about pending work, real costs, or overdue items still requires calling three different people.',
+          impact: 'Decisions wait for yesterday’s spreadsheets instead of reflecting what is happening now.',
+          nodes: [
+            { label: 'Pending Status', tag: 'Unclear', issue: true },
+            { label: 'Cash & Payables', tag: 'Scattered', issue: true },
+            { label: 'Bottlenecks', tag: 'Hidden', issue: true },
+            { label: 'Audit Trail', tag: 'Missing', issue: true },
+          ],
         },
         {
-          index: '04',
-          title: 'Automation & Integrations',
-          summary: 'Connected workflows, APIs, and business process automation.',
-          icon: 'workflow',
-        },
-        {
-          index: '05',
-          title: 'Product Strategy & Design',
-          summary: 'Discovery, UX/UI, prototypes, and MVP development.',
-          icon: 'compass',
+          id: 'mismatch',
+          tab: 'Wrong Software',
+          eyebrow: 'Paying for tools people work around',
+          title: 'Existing software not matching actual workflows.',
+          summary:
+            'Generic software forces your business to bend around rigid forms and unused menus — so your team ends up going back to Excel and chat anyway.',
+          impact: 'Money goes to subscriptions while the real operational problem remains unsolved.',
+          nodes: [
+            { label: 'Unused Features', tag: 'Bloat', issue: true },
+            { label: 'Rigid Steps', tag: 'Friction', issue: true },
+            { label: 'Side Spreadsheets', tag: 'Workaround', issue: true },
+            { label: 'Low Adoption', tag: 'Stalled', issue: true },
+          ],
         },
       ],
-      customCard: {
-        label: 'Not sure yet?',
-        title: 'Start with the problem.',
-        desc: 'Take our guided discovery survey — we help shape the right approach.',
-      },
     },
-    process: {
-      eyebrow: '03 — How We Work',
-      heading: 'From requirement to reality.',
-      subtitle: 'Every project starts with understanding the problem.',
+    approach: {
+      eyebrow: 'The Ajasipo Approach',
+      heading: 'We start with your business, not with software.',
+      subtitle:
+        'Every engagement follows four deliberate steps so we only build what genuinely improves operations.',
       stages: [
         {
           index: '01',
           title: 'Understand',
-          description: 'Map workflows, people, and the actual bottleneck before writing a line of code.',
-          artifact: 'Workflow map & scope',
+          summary:
+            'We study how your business actually operates — your people, customers, approvals, and daily realities.',
+          outcome: 'Shared map of real operations',
         },
         {
           index: '02',
-          title: 'Explore',
-          description: 'Challenge assumptions and identify the simplest practical architecture.',
-          artifact: 'System concept',
+          title: 'Identify',
+          summary:
+            'We pinpoint manual bottlenecks, duplicate effort, visibility gaps, and the highest-value improvements.',
+          outcome: 'Prioritised problem & opportunity list',
         },
         {
           index: '03',
-          title: 'Design',
-          description: 'Shape user journeys, interfaces, and interactive prototypes.',
-          artifact: 'Interactive UI blueprint',
+          title: 'Build',
+          summary:
+            'We design and engineer practical tools, workflow upgrades, dashboards, or intelligent systems tailored to you.',
+          outcome: 'Working solution built around your team',
         },
         {
           index: '04',
-          title: 'Build',
-          description: 'Engineer the application, automation, or connected platform.',
-          artifact: 'Working product',
+          title: 'Evolve',
+          summary:
+            'As your business grows, we refine workflows, connect new systems, and adapt the solution alongside you.',
+          outcome: 'Long-term clarity as you scale',
+        },
+      ],
+    },
+    capabilities: {
+      eyebrow: 'What We Build',
+      heading: 'Practical technology shaped around real requirements.',
+      subtitle:
+        'Four focused capability areas combined flexibly around the challenge in front of your business.',
+      items: [
+        {
+          index: '01',
+          id: 'consulting',
+          title: 'Business Consulting',
+          summary:
+            'Structured operational discovery that maps processes, uncovers hidden delays, and defines practical steps before any technology spend.',
+          examples: ['Process audits', 'Workflow mapping', 'Solution roadmaps'],
+          span: 'wide',
         },
         {
-          index: '05',
-          title: 'Evolve',
-          description: 'Test in the field, integrate, and refine as operations grow.',
-          artifact: 'Iteration & scale',
+          index: '02',
+          id: 'workflow',
+          title: 'Workflow Optimisation',
+          summary:
+            'Simplifying approvals, handoffs, tracking, and reporting so work moves smoothly across teams with fewer manual follow-ups.',
+          examples: ['Approval flows', 'Cross-team handoffs', 'System integrations'],
+          span: 'normal',
+        },
+        {
+          index: '03',
+          id: 'custom',
+          title: 'Custom Technology',
+          summary:
+            'Purpose-built web applications, internal operations platforms, portals, and dashboards tailored precisely to how your people work.',
+          examples: ['Internal apps', 'BI dashboards', 'Client & vendor portals'],
+          span: 'normal',
+        },
+        {
+          index: '04',
+          id: 'ai',
+          title: 'AI & Intelligent Systems',
+          summary:
+            'Grounded automation that handles repetitive intake, document processing, summaries, and voice-to-brief workflows — always under human review.',
+          examples: ['Document intelligence', 'Process automation', 'AI assistants'],
+          span: 'wide',
         },
       ],
     },
     products: {
-      eyebrow: '04 — Our Products',
-      heading: 'Ideas built into real products.',
-      subtitle: 'Alongside custom development, we create independent products through our studio.',
-      karyo: {
-        badge: 'AN AJASIPO PRODUCT · 01',
-        name: 'KARYO',
-        tagline: 'Technology Built Around Business.',
-        category: 'Business Operations SaaS',
-        status: 'Interactive Prototype V1.1 · Illustrative Data',
-        description:
-          'A connected platform for managing projects, procurement, deliveries, and financial operations.',
-        capabilities: [
-          'Project and budget management',
-          'Purchase orders and approvals',
-          'Dispatch and delivery verification',
-          'Invoice matching and vendor payments',
-          'Bilingual field experience',
-        ],
-        demoLabel: 'Explore KARYO',
-        secondaryLabel: 'Watch 74s Introduction',
-        media: [
-          {
-            id: 'overview',
-            label: 'Owner Overview',
-            title: 'Financial control at a glance',
-            src: '/assets/karyo/karyo-overview.png',
-            alt: 'KARYO Owner Overview Dashboard showing separated financial pillars, project health bars, and approval queue',
-            frame: 'desktop',
-            caption: 'Approved budget, commitments, verified expenses, and payments tracked separately in one executive view.',
-          },
-          {
-            id: 'match',
-            label: '3-Way Match',
-            title: 'Catch billing mismatches early',
-            src: '/assets/karyo/karyo-3way-match.png',
-            alt: 'KARYO Finance 3-Way Match Queue flagging a cement shortage between PO, GRN challan, and invoice',
-            frame: 'desktop',
-            caption: 'Compares PO, delivery receipt, and invoice before approving payment or issuing a debit note.',
-          },
-          {
-            id: 'mobile-home',
-            label: 'Field App',
-            title: 'Built for site teams',
-            src: '/assets/karyo/karyo-mobile-home.png',
-            alt: 'KARYO Site Supervisor mobile app home screen with arriving truck action card',
-            frame: 'mobile',
-            caption: 'Arriving deliveries and quick actions designed for fast, thumb-friendly field entry.',
-          },
-          {
-            id: 'mobile-as',
-            label: 'অসমীয়া UX',
-            title: 'Local-language confirmation',
-            src: '/assets/karyo/karyo-mobile-assamese.png',
-            alt: 'KARYO single-screen delivery confirmation interface localized in Assamese',
-            frame: 'mobile',
-            caption: 'English and Assamese single-screen delivery confirmation with photo proof slots.',
-          },
-        ],
-      },
+      eyebrow: 'Our Products',
+      heading: 'Ideas built into working products.',
+      relationship:
+        'Ajasipo builds technology for businesses. KARYO is one example of what we create.',
+      futureNote: 'Additional Ajasipo products will appear here as they move from discovery to release.',
+      items: [
+        {
+          id: 'karyo',
+          badge: 'AJASIPO PRODUCT · 01',
+          name: 'KARYO',
+          tagline: 'Technology Built Around Business.',
+          category: 'Business Operations SaaS',
+          status: 'Interactive Prototype V1.1 · Illustrative Sample Data',
+          description:
+            'Born from real operational friction across projects, vendors, logistics, and payments — bringing procurement, delivery proof, and financial control into one connected workspace.',
+          capabilities: [
+            'Project & budget tracking',
+            'Vendor & PO approvals',
+            'Logistics & delivery proof',
+            '3-way invoice matching',
+            'English / অসমীয়া field app',
+          ],
+          demoLabel: 'Open KARYO Prototype',
+          secondaryLabel: 'Watch Intro',
+          media: [
+            {
+              id: 'overview',
+              label: 'Owner Overview',
+              title: 'Separated financial visibility',
+              src: '/assets/karyo/karyo-overview.png',
+              alt: 'KARYO Owner Overview Dashboard displaying budget, commitments, verified expenses, and payments',
+              frame: 'desktop',
+              caption: 'Approved budget, commitments, verified expenses, and actual payments tracked cleanly.',
+            },
+            {
+              id: 'match',
+              label: '3-Way Match',
+              title: 'Spot billing discrepancies early',
+              src: '/assets/karyo/karyo-3way-match.png',
+              alt: 'KARYO 3-Way Match queue comparing PO, delivery challan, and vendor invoice',
+              frame: 'desktop',
+              caption: 'Flags quantity mismatches between PO, delivery receipt, and invoice before payment.',
+            },
+            {
+              id: 'mobile-home',
+              label: 'Field App',
+              title: 'Simple for site teams',
+              src: '/assets/karyo/karyo-mobile-home.png',
+              alt: 'KARYO Site Supervisor mobile app home screen',
+              frame: 'mobile',
+              caption: 'Thumb-friendly arriving delivery actions built for non-technical field users.',
+            },
+            {
+              id: 'mobile-as',
+              label: 'অসমীয়া UX',
+              title: 'Local-language verification',
+              src: '/assets/karyo/karyo-mobile-assamese.png',
+              alt: 'KARYO delivery confirmation localized in Assamese',
+              frame: 'mobile',
+              caption: 'Single-screen English and Assamese confirmation with photo proof slots.',
+            },
+          ],
+        },
+      ],
+    },
+    work: {
+      eyebrow: 'How We Work',
+      heading: 'A collaborative path from problem to working system.',
+      subtitle: 'Select any stage to see how every engagement stays grounded and transparent.',
+      stages: [
+        {
+          index: '01',
+          title: 'Discovery',
+          summary: 'Listen closely to how the business runs today and gather context from the people involved.',
+          deliverable: 'Structured Requirements Brief',
+        },
+        {
+          index: '02',
+          title: 'Strategy',
+          summary: 'Separate process fixes from technology builds and agree on the simplest high-impact plan.',
+          deliverable: 'Prioritised Scope & Roadmap',
+        },
+        {
+          index: '03',
+          title: 'Design',
+          summary: 'Translate workflows into clear interfaces, user journeys, and testable prototypes.',
+          deliverable: 'Interactive UX Prototype',
+        },
+        {
+          index: '04',
+          title: 'Development',
+          summary: 'Build reliable software, integrations, and intelligent automations in clear milestones.',
+          deliverable: 'Working Application',
+        },
+        {
+          index: '05',
+          title: 'Deployment',
+          summary: 'Launch cleanly, configure security and access, and onboard your team without disruption.',
+          deliverable: 'Production Rollout & Onboarding',
+        },
+        {
+          index: '06',
+          title: 'Continuous Improvement',
+          summary: 'Monitor real usage, refine edge cases, and evolve the system as requirements shift.',
+          deliverable: 'Ongoing Support & Iteration',
+        },
+      ],
+    },
+    discoveryCta: {
+      eyebrow: 'Business Discovery',
+      heading: "Tell us what's slowing your business down.",
+      subtitle:
+        "You don't need a technical specification or a perfect idea. Just explain how your business works and what you want to improve — we'll help you understand what can be done.",
+      voiceChip: 'Optional voice input',
+      textChip: 'Or type at your own pace',
+      langChip: 'English & অসমীয়া',
+      cta: 'Start Your Business Discovery',
+      note: 'Takes 3–5 minutes · No obligation · Private submission',
+    },
+    finalCta: {
+      heading: "Let's build something your business actually needs.",
+      subtitle: 'Start with the real operational problem. We will explore the right path together.',
+      cta: 'Start Your Business Discovery',
+    },
+    footer: {
+      tagline: 'Business Technology & Innovation Studio.',
+      companyHeading: 'Studio',
+      capabilitiesHeading: 'Capabilities',
+      productsHeading: 'Products',
+      aboutLink: 'About Ajasipo',
+      howWeWorkLink: 'How We Work',
+      solutionsLink: 'Solutions',
+      discoveryLink: 'Business Discovery',
+      contactLink: 'Contact',
+      brandSystemLink: 'Design System',
+      rights: '© 2026 AJASIPO.',
+      ownership: 'Understand. Improve. Build. · KARYO is a product by AJASIPO.',
     },
     contact: {
-      eyebrow: '05 — Custom Requirements',
+      eyebrow: 'Contact',
       heading: 'Have something in mind?',
-      subtitle: "Tell us what you're trying to build. We'll help explore the possibilities.",
+      subtitle: "Tell us what you're trying to improve. We'll help explore what makes practical sense.",
       emailPrefix: 'Or email us at',
-      surveyCardTitle: 'Structured Business Requirement Discovery',
-      surveyCardDesc:
-        'Not sure whether you need an app, AI, or automation? Answer our guided 7-stage discovery survey in English or অসমীয়া.',
-      surveyCardCta: 'Open Guided Survey',
+      surveyCardTitle: 'Structured Business Discovery',
+      surveyCardDesc: 'Walk through our guided discovery in English or অসমীয়া.',
+      surveyCardCta: 'Start Discovery',
       quickFormLabel: 'Or send a quick brief',
       categories: [
-        'Custom web app',
-        'Operations platform',
-        'AI assistant',
-        'Workflow automation',
-        'Client / vendor portal',
+        'Business consulting',
+        'Workflow optimisation',
+        'Custom software',
+        'AI & automation',
+        'Dashboard & reporting',
         'New product',
       ],
       fields: {
@@ -339,7 +544,7 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopy> = {
         emailLabel: 'Email *',
         emailPlaceholder: 'you@company.com',
         descLabel: 'Tell us about your requirement *',
-        descPlaceholder: 'What are you trying to build, or what workflow needs fixing?',
+        descPlaceholder: 'What workflow or business challenge would you like to improve?',
       },
       errors: {
         name: 'Enter your name.',
@@ -354,209 +559,339 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopy> = {
       fallbackNoteAfter: '(not sent automatically).',
       draftReady: 'Email draft prepared. If your mail app did not open, use "Copy brief" above.',
     },
-    footer: {
-      tagline: 'Technology & Product Innovation Studio.',
-      capabilities: 'What We Create',
-      process: 'How We Work',
-      products: 'Products',
-      survey: 'Discovery Survey',
-      karyo: 'KARYO',
-      rights: '© 2026 AJASIPO.',
-      ownership: 'KARYO is an independent product of AJASIPO.',
-    },
   },
+
   as: {
-    metaTitle: 'AJASIPO — প্ৰযুক্তি আৰু প্ৰডাক্ট উদ্ভাৱন ষ্টুডিঅ’',
+    metaTitle: 'AJASIPO — ব্যৱসায়িক প্ৰযুক্তি আৰু উদ্ভাৱন ষ্টুডিঅ’',
     metaDescription:
-      'AJASIPO-এ ব্যৱসায়ৰ প্ৰকৃত প্ৰয়োজন অনুসৰি কাষ্টম ডিজিটেল প্ৰডাক্ট, বুদ্ধিমান প্ৰযুক্তি (AI) আৰু ব্যৱসায়িক এপ্লিকেচন ডিজাইন আৰু নিৰ্মাণ কৰে। KARYO-ৰ নিৰ্মাতা।',
+      'আমি আপোনাৰ ব্যৱসায়ৰ প্ৰকৃত প্ৰয়োজন অনুসৰি সমাধান নিৰ্মাণ কৰোঁ। ব্যৱসায়িক পৰামৰ্শ, কৰ্মপ্ৰবাহ উন্নয়ন, কাষ্টম চফটৱেৰ আৰু বুদ্ধিমান অট’মেশ্যন।',
     nav: {
-      brandTag: 'উদ্ভাৱন ষ্টুডিঅ’',
-      capabilities: 'আমি কি নিৰ্মাণ কৰোঁ',
-      process: 'আমাৰ কাৰ্যপদ্ধতি',
-      products: 'প্ৰডাক্টসমূহ',
-      survey: 'প্ৰয়োজনীয়তা জৰীপ',
+      brandTag: 'ব্যৱসায়িক প্ৰযুক্তি ষ্টুডিঅ’',
+      whatWeDo: 'আমি কি কৰোঁ',
+      howWeWork: 'আমাৰ পদ্ধতি',
+      products: 'প্ৰডাক্ট',
+      about: 'আমাৰ বিষয়ে',
+      solutions: 'সমাধান',
+      contact: 'যোগাযোগ',
       karyo: 'KARYO',
       cta: 'জৰীপ আৰম্ভ কৰক',
       menuLabel: 'নেভিগেশ্যন মেনু খোলক বা বন্ধ কৰক',
-      langSwitchLabel: 'ভাষা সলনি কৰক',
+      moreLabel: 'অধিক',
     },
     hero: {
-      eyebrow: 'AJASIPO · প্ৰযুক্তি আৰু প্ৰডাক্ট উদ্ভাৱন ষ্টুডিঅ’',
-      headline: 'প্ৰতিটো ব্যৱসায় অনন্য। ইয়াৰ প্ৰযুক্তিও তেনে হোৱা উচিত।',
+      eyebrow: 'ব্যৱসায়িক প্ৰযুক্তি আৰু উদ্ভাৱন ষ্টুডিঅ’',
+      headlineLines: ['আপোনাৰ ব্যৱসায়ৰ সমস্যা আছে।', 'আমি উপযুক্ত সমাধান নিৰ্মাণ কৰোঁ।'],
+      accentLineIndex: 1,
       subtitle:
-        'আমি কাষ্টম ডিজিটেল প্ৰডাক্ট, বুদ্ধিমান প্ৰযুক্তি (AI Systems) আৰু ব্যৱসায়িক এপ্লিকেচন ডিজাইন আৰু নিৰ্মাণ কৰোঁ।',
-      primaryCta: 'প্ৰয়োজনীয়তা জৰীপ আৰম্ভ কৰক',
-      secondaryCta: 'আমাৰ কাম চাওক',
-      tags: 'কাষ্টম প্ৰডাক্ট · AI প্ৰযুক্তি · ব্যৱসায়িক চফটৱেৰ',
+        'দৈনন্দিন কাম-কাজ উন্নত কৰাৰ পৰা বুদ্ধিমান ব্যৱসায়িক প্ৰণালী গঢ়ি তোলালৈকে, আমি বাস্তৱ ব্যৱসায়িক সমস্যাক ব্যৱহাৰিক প্ৰযুক্তিলৈ ৰূপান্তৰ কৰোঁ।',
+      primaryCta: 'আপোনাৰ ব্যৱসায়ৰ প্ৰয়োজন জনাওক',
+      secondaryCta: 'আমি কি নিৰ্মাণ কৰোঁ চাওক',
+      triad: 'বুজোঁ। উন্নত কৰোঁ। নিৰ্মাণ কৰোঁ।',
+      visualCaption: 'বিচ্ছিন্ন প্ৰক্ৰিয়াসমূহ কেনেকৈ একেলগে সংযুক্ত হয় চাওক',
+      visualConnected: 'সংযুক্ত প্ৰণালী',
+      visualDisconnected: 'বিচ্ছিন্ন সঁজুলি',
       nodes: {
-        inputLabel: 'ইনপুট · ০১',
-        inputTitle: 'ব্যৱসায়িক প্ৰয়োজন',
-        logicLabel: 'লজিক · AI',
-        logicTitle: 'কৰ্মপ্ৰবাহৰ গাঁথনি',
-        systemLabel: 'প্ৰণালী',
-        outputLabel: 'প্ৰডাক্ট · ফলাফল',
-        outputTitle: 'KARYO অপাৰেশ্যনচ',
-        outputSub: 'ষ্টুডিঅ’ৰ প্ৰথম প্ৰডাক্ট',
-        graphTag: 'LAB // SYSTEM-GRAPH',
+        hub: 'আপোনাৰ প্ৰণালী',
+        a: 'বাৰ্তাসমূহ',
+        b: 'স্প্ৰেডশ্বিট',
+        c: 'অনুমোদন',
+        d: 'অপাৰেশ্যন',
+        e: 'স্বচ্ছতা',
       },
     },
-    capabilities: {
-      eyebrow: '০২ — আমি কি নিৰ্মাণ কৰোঁ',
-      heading: 'আপোনাৰ ব্যৱসায়ৰ উপযোগী প্ৰযুক্তি।',
+    problem: {
+      eyebrow: 'ব্যৱসায়ৰ বাস্তৱ ছবি',
+      headingLines: ['ব্যৱসায় বাঢ়িলে জটিলতাও বাঢ়ে।', 'পুৰণি পদ্ধতিয়ে তাক বঢ়াই তোলে।'],
       subtitle:
-        'কাষ্টম এপ্লিকেচনৰ পৰা বুদ্ধিমান অট’মেশ্যনলৈকে, আমি বাস্তৱ প্ৰয়োজনৰ ভিত্তিত সমাধান গঢ়ি তোলোঁ।',
+        'বেছিভাগ ব্যৱসায়ত মানুহৰ পৰিশ্ৰমৰ অভাৱ নহয় — সমস্যা হয় যেতিয়া দৈনন্দিন কামবোৰ বিচ্ছিন্ন সঁজুলি আৰু মেনুৱেল প্ৰক্ৰিয়াত আবদ্ধ হৈ থাকে।',
+      stateBefore: 'আজি: বিচ্ছিন্ন',
+      stateAfter: 'স্পষ্টতাৰ সৈতে: সংযুক্ত',
       items: [
         {
-          index: '01',
-          title: 'কাষ্টম ডিজিটেল প্ৰডাক্ট',
-          summary: 'ৱেব এপ্লিকেচন, অভ্যন্তৰীণ প্লেটফৰ্ম আৰু বিশেষভাৱে নিৰ্মিত চফটৱেৰ।',
-          icon: 'layers',
+          id: 'scattered',
+          tab: 'বিচ্ছিন্ন সঁজুলি',
+          eyebrow: 'তথ্য সকলোতে, কিন্তু স্পষ্টতা ক’তো নাই',
+          title: 'বিভিন্ন বিচ্ছিন্ন সঁজুলিত দলসমূহৰ কাম।',
+          summary:
+            'অৰ্ডাৰ হোৱাটছএপত আহে, আপডেট ইমেইলত থাকে, ষ্টকৰ তথ্য বেলেগ বেলেগ এক্সেলত থাকে আৰু শেষ সিদ্ধান্তৰ বাবে বাৰ্তা বিচাৰি থাকিবলগীয়া হয়।',
+          impact: 'গুৰুত্বপূৰ্ণ তথ্য হেৰাই যায়, কামত পলম হয় আৰু একেটা কাম দুবাৰ কৰিবলগীয়া হয়।',
+          nodes: [
+            { label: 'হোৱাটছএপ থ্ৰেড', tag: 'অব্যৱস্থিত', issue: true },
+            { label: 'একাধিক শ্বিট', tag: 'অমিল', issue: true },
+            { label: 'ফোন ফ’ল’-আপ', tag: 'বাৰে বাৰে', issue: true },
+            { label: 'কাগজৰ চ্লিপ', tag: 'অসংযুক্ত', issue: true },
+          ],
         },
         {
-          index: '02',
-          title: 'AI আৰু বুদ্ধিমান প্ৰণালী',
-          summary: 'AI সহায়ক, স্মাৰ্ট কৰ্মপ্ৰবাহ আৰু নথিপত্ৰ অট’মেশ্যন।',
-          icon: 'sparkles',
+          id: 'manual',
+          tab: 'মেনুৱেল প্ৰক্ৰিয়া',
+          eyebrow: 'ব্যৱসায় বঢ়োৱাৰ সলনি সমন্বয়তে সময় যায়',
+          title: 'পুনৰাবৃত্তিমূলক কামে মূল্যৱান সময় খৰচ কৰে।',
+          summary:
+            'একেটা তথ্য তিনিঠাইত টাইপ কৰা, অনুমোদনৰ বাবে হাতে হাতে ফ’ল’-আপ কৰা আৰু ৰাতিলৈকে ৰিপ’ৰ্ট তৈয়াৰ কৰা।',
+          impact: 'দক্ষ কৰ্মীসকলে গ্ৰাহকক সেৱা কৰাৰ সলনি হিচাপ মিলোৱাতেই দিনটো কটায়।',
+          nodes: [
+            { label: 'দুবাৰ এণ্ট্ৰি', tag: 'ভুলৰ আশংকা', issue: true },
+            { label: 'হাতে হাতে অনুমোদন', tag: 'মন্থৰ', issue: true },
+            { label: 'হাতে লিখা বহী', tag: 'বিচাৰিবলৈ কঠিন', issue: true },
+            { label: 'কপি-পেষ্ট ৰিপ’ৰ্ট', tag: 'পলম', issue: true },
+          ],
         },
         {
-          index: '03',
-          title: 'ব্যৱসায়িক এপ্লিকেচন',
-          summary: 'অপাৰেশ্যন, ক্ৰয়-বিক্ৰয়, বিত্তীয় আৰু ব্যৱস্থাপনা প্ৰণালী।',
-          icon: 'layout',
+          id: 'visibility',
+          tab: 'দৃশ্যমানতাৰ অভাৱ',
+          eyebrow: 'স্পষ্ট ছবি নথকাকৈ সিদ্ধান্ত লোৱা',
+          title: 'ব্যৱসায়ৰ প্ৰকৃত অৱস্থা দেখা নাপায়।',
+          summary:
+            'কাম বহু চলি আছে, কিন্তু কোনটো কাম বাকী, প্ৰকৃত খৰচ কিমান বা কাৰ পেমেণ্ট ৰৈ আছে জানিবলৈ তিনিজন মানুহক ফোন কৰিবলগীয়া হয়।',
+          impact: 'সিদ্ধান্তবোৰ বৰ্তমানৰ তথ্যৰ সলনি কালিৰ স্প্ৰেডশ্বিটৰ ওপৰত নিৰ্ভৰ কৰে।',
+          nodes: [
+            { label: 'বাকী কামৰ অৱস্থা', tag: 'অস্পষ্ট', issue: true },
+            { label: 'পৰিশোধৰ তথ্য', tag: 'বিচ্ছিন্ন', issue: true },
+            { label: 'বাধাসমূহ', tag: 'লুকাই থকা', issue: true },
+            { label: 'অডিট ৰেকৰ্ড', tag: 'অনুপস্থিত', issue: true },
+          ],
         },
         {
-          index: '04',
-          title: 'অট’মেশ্যন আৰু সংযোজন (Integrations)',
-          summary: 'সংযুক্ত কৰ্মপ্ৰবাহ, API আৰু ব্যৱসায়িক প্ৰক্ৰিয়াৰ স্বয়ংক্ৰিয়কৰণ।',
-          icon: 'workflow',
-        },
-        {
-          index: '05',
-          title: 'প্ৰডাক্ট কৌশল আৰু ডিজাইন',
-          summary: 'প্ৰয়োজনীয়তা বিশ্লেষণ, UX/UI, প্ৰ’ট’টাইপ আৰু MVP নিৰ্মাণ।',
-          icon: 'compass',
+          id: 'mismatch',
+          tab: 'অনুপযুক্ত চফটৱেৰ',
+          eyebrow: 'ব্যৱহাৰ নকৰা চফটৱেৰৰ বাবে খৰচ',
+          title: 'বৰ্তমানৰ চফটৱেৰ আপোনাৰ কামৰ লগত নিমিলে।',
+          summary:
+            'সাধাৰণ চফটৱেৰৰ জটিল নিয়ম মানি চলিব নোৱাৰি শেষত আপোনাৰ দলে পুনৰ এক্সেল আৰু হোৱাটছএপলৈ উভতি যায়।',
+          impact: 'চাবস্ক্ৰিপশ্যনত খৰচ হৈ থাকে, কিন্তু মূল ব্যৱসায়িক সমস্যাটো সমাধান নহয়।',
+          nodes: [
+            { label: 'অপ্ৰয়োজনীয় ফিচাৰ', tag: 'বোজা', issue: true },
+            { label: 'কঠিন ধাপসমূহ', tag: 'জটিলতা', issue: true },
+            { label: 'বিকল্প এক্সেল', tag: 'ৱৰ্কএৰাউণ্ড', issue: true },
+            { label: 'কম ব্যৱহাৰ', tag: 'অসফল', issue: true },
+          ],
         },
       ],
-      customCard: {
-        label: 'এতিয়াও নিশ্চিত নহয়নে?',
-        title: 'সমস্যাটোৰ পৰাই আৰম্ভ কৰক।',
-        desc: 'আমাৰ নিৰ্দেশিত জৰীপটো পূৰণ কৰক — আমি সঠিক পথটো নিৰ্ধাৰণত সহায় কৰিম।',
-      },
     },
-    process: {
-      eyebrow: '০৩ — আমাৰ কাৰ্যপদ্ধতি',
-      heading: 'প্ৰয়োজনৰ পৰা বাস্তৱ ৰূপলৈ।',
-      subtitle: 'প্ৰতিটো প্ৰকল্প সমস্যাটো বুজি লোৱাৰ পৰাই আৰম্ভ হয়।',
+    approach: {
+      eyebrow: 'AJASIPO-ৰ কাৰ্যপদ্ধতি',
+      heading: 'আমি চফটৱেৰেৰে নহয়, আপোনাৰ ব্যৱসায় বুজাৰে আৰম্ভ কৰোঁ।',
+      subtitle: 'প্ৰতিটো কাম চাৰিটা স্পষ্ট স্তৰৰ মাজেৰে আগবাঢ়ে যাতে কেৱল সঁচাকৈ প্ৰয়োজনীয় সমাধানহে গঢ়ি তোলা হয়।',
       stages: [
         {
           index: '01',
           title: 'বুজোঁ (Understand)',
-          description: 'ক’ড লিখাৰ আগতে আপোনাৰ কৰ্মপ্ৰবাহ, দল আৰু মূল সমস্যাটো বুজি লোৱা হয়।',
-          artifact: 'কৰ্মপ্ৰবাহৰ মেপ আৰু পৰিসৰ',
+          summary: 'আপোনাৰ ব্যৱসায় কেনেকৈ চলে — দল, গ্ৰাহক, অনুমোদন আৰু দৈনন্দিন বাস্তৱতা অধ্যয়ন কৰোঁ।',
+          outcome: 'বাস্তৱ কাম-কাজৰ স্পষ্ট ছবি',
         },
         {
           index: '02',
-          title: 'অন্বেষণ কৰোঁ (Explore)',
-          description: 'পুৰণি ধাৰণাক প্ৰশ্ন কৰি আটাইতকৈ সহজ আৰু উপযুক্ত সমাধান বিচাৰি উলিওৱা হয়।',
-          artifact: 'প্ৰযুক্তিগত ধাৰণা',
+          title: 'চিনাক্ত কৰোঁ (Identify)',
+          summary: 'মেনুৱেল বাধা, দুবাৰ কৰা কাম, তথ্যৰ অভাৱ আৰু আটাইতকৈ লাভজনক উন্নতিৰ ক্ষেত্ৰবোৰ বাছি উলিয়াওঁ।',
+          outcome: 'প্ৰাথমিক সমস্যা আৰু সুযোগৰ তালিকা',
         },
         {
           index: '03',
-          title: 'ডিজাইন কৰোঁ (Design)',
-          description: 'ব্যৱহাৰকাৰীৰ যাত্ৰা, ইণ্টাৰফেচ আৰু ইন্টাৰেক্টিভ প্ৰ’ট’টাইপ প্ৰস্তুত কৰা হয়।',
-          artifact: 'ইন্টাৰেক্টিভ UI ব্লুপ্ৰিণ্ট',
+          title: 'নিৰ্মাণ কৰোঁ (Build)',
+          summary: 'আপোনাৰ দলৰ বাবে উপযুক্ত সঁজুলি, কৰ্মপ্ৰবাহ, ডেছব’ৰ্ড বা বুদ্ধিমান প্ৰণালী ডিজাইন আৰু নিৰ্মাণ কৰোঁ।',
+          outcome: 'আপোনাৰ কামৰ উপযোগী কাৰ্যক্ষম সমাধান',
         },
         {
           index: '04',
-          title: 'নিৰ্মাণ কৰোঁ (Build)',
-          description: 'এপ্লিকেচন, অট’মেশ্যন বা সংযুক্ত প্লেটফৰ্মটো সম্পূৰ্ণকৈ গঢ়ি তোলা হয়।',
-          artifact: 'কাৰ্যক্ষম প্ৰডাক্ট',
+          title: 'বিকশিত কৰোঁ (Evolve)',
+          summary: 'ব্যৱসায় বাঢ়ি অহাৰ লগে লগে প্ৰক্ৰিয়া উন্নত কৰোঁ আৰু নতুন ব্যৱস্থাৰ সৈতে সংযোগ ঘটাওঁ।',
+          outcome: 'দীৰ্ঘম্যাদী স্বচ্ছতা আৰু বৃদ্ধি',
+        },
+      ],
+    },
+    capabilities: {
+      eyebrow: 'আমি কি নিৰ্মাণ কৰোঁ',
+      heading: 'বাস্তৱ প্ৰয়োজনৰ আধাৰত ব্যৱহাৰিক প্ৰযুক্তি।',
+      subtitle: 'আপোনাৰ ব্যৱসায়িক প্ৰত্যাহ্বান অনুসৰি চাৰিটা বিশেষ ক্ষেত্ৰ একেলগে ব্যৱহাৰ কৰা হয়।',
+      items: [
+        {
+          index: '01',
+          id: 'consulting',
+          title: 'ব্যৱসায়িক পৰামৰ্শ (Consulting)',
+          summary: 'প্ৰযুক্তিত খৰচ কৰাৰ আগতে কৰ্মপ্ৰবাহ বিশ্লেষণ কৰি মূল সমস্যা আৰু ব্যৱহাৰিক পথ নিৰ্ধাৰণ কৰা হয়।',
+          examples: ['প্ৰক্ৰিয়া নিৰীক্ষণ', 'কৰ্মপ্ৰবাহ মেপিং', 'সমাধানৰ ৰোডমেপ'],
+          span: 'wide',
         },
         {
-          index: '05',
-          title: 'বিকশিত কৰোঁ (Evolve)',
-          description: 'বাস্তৱ ব্যৱহাৰৰ ভিত্তিত পৰীক্ষা, সংযোজন আৰু নিৰন্তৰ উন্নতি কৰা হয়।',
-          artifact: 'উন্নয়ন আৰু সম্প্ৰসাৰণ',
+          index: '02',
+          id: 'workflow',
+          title: 'কৰ্মপ্ৰবাহ উন্নয়ন (Optimisation)',
+          summary: 'অনুমোদন, ট্ৰেকিং আৰু ৰিপ’ৰ্টিং সহজ কৰি দলৰ মাজৰ সমন্বয় দ্ৰুত আৰু স্বচ্ছ কৰা হয়।',
+          examples: ['অনুমোদন প্ৰক্ৰিয়া', 'দলগত সমন্বয়', 'প্ৰণালী সংযোগ'],
+          span: 'normal',
+        },
+        {
+          index: '03',
+          id: 'custom',
+          title: 'কাষ্টম প্ৰযুক্তি (Custom Tech)',
+          summary: 'আপোনাৰ মানুহে কেনেকৈ কাম কৰে তাৰ ভিত্তিত বিশেষ ৱেব এপ্লিকেচন, পৰ্টেল আৰু ডেছব’ৰ্ড নিৰ্মাণ।',
+          examples: ['অভ্যন্তৰীণ এপ', 'BI ডেছব’ৰ্ড', 'গ্ৰাহক / ভেন্ডৰ পৰ্টেল'],
+          span: 'normal',
+        },
+        {
+          index: '04',
+          id: 'ai',
+          title: 'AI আৰু বুদ্ধিমান প্ৰণালী',
+          summary: 'পুনৰাবৃত্তিমূলক নথিপত্ৰ পঢ়া, সাৰাংশ প্ৰস্তুত কৰা আৰু ভইচ-টু-ব্ৰিফ কামবোৰ সহজ কৰা স্বয়ংক্ৰিয় সমাধান।',
+          examples: ['নথিপত্ৰ বুদ্ধিমত্তা', 'অট’মেশ্যন', 'AI সহায়ক'],
+          span: 'wide',
         },
       ],
     },
     products: {
-      eyebrow: '০৪ — আমাৰ প্ৰডাক্টসমূহ',
+      eyebrow: 'আমাৰ প্ৰডাক্টসমূহ',
       heading: 'ধাৰণাক বাস্তৱ প্ৰডাক্টলৈ ৰূপান্তৰ।',
-      subtitle: 'কাষ্টম কামৰ লগতে, আমি আমাৰ ষ্টুডিঅ’ৰ পৰা স্বতন্ত্ৰ প্ৰডাক্টো নিৰ্মাণ কৰোঁ।',
-      karyo: {
-        badge: 'AJASIPO-ৰ এক প্ৰডাক্ট · ০১',
-        name: 'KARYO',
-        tagline: 'ব্যৱসায়ৰ উপযোগীকৈ নিৰ্মিত প্ৰযুক্তি।',
-        category: 'ব্যৱসায়িক অপাৰেশ্যনচ SaaS',
-        status: 'ইন্টাৰেক্টিভ প্ৰ’ট’টাইপ V1.1 · নমুনা তথ্য (Illustrative Data)',
-        description:
-          'প্ৰকল্প, ক্ৰয় (Procurement), ডেলিভাৰী আৰু বিত্তীয় কাম-কাজ একেলগে পৰিচালনা কৰাৰ এটা সংযুক্ত প্লেটফৰ্ম।',
-        capabilities: [
-          'প্ৰকল্প আৰু বাজেট ব্যৱস্থাপনা',
-          'পাৰ্চেজ অৰ্ডাৰ (PO) আৰু অনুমোদন',
-          'প্ৰেৰণ আৰু ডেলিভাৰী নিশ্চিতকৰণ',
-          'ইনভইচ মিলোৱা আৰু ভেন্ডৰ পৰিশোধ',
-          'দ্বিভাষিক ফিল্ড এপ (English / অসমীয়া)',
-        ],
-        demoLabel: 'KARYO চাওক',
-        secondaryLabel: '৭৪ ছেকেণ্ডৰ পৰিচয় চাওক',
-        media: [
-          {
-            id: 'overview',
-            label: 'মালিকৰ ডেছব’ৰ্ড',
-            title: 'এটা নজৰতে বিত্তীয় নিয়ন্ত্ৰণ',
-            src: '/assets/karyo/karyo-overview.png',
-            alt: 'KARYO-ৰ মালিকৰ ডেছব’ৰ্ড য’ত বাজেট, কমিটমেণ্ট, খৰচ আৰু পৰিশোধ পৃথককৈ দেখুওৱা হৈছে',
-            frame: 'desktop',
-            caption: 'অনুমোদিত বাজেট, PO কমিটমেণ্ট, যাচাইকৃত খৰচ আৰু পৰিশোধ পৃথককৈ একেটা পৰ্দাত দেখা যায়।',
-          },
-          {
-            id: 'match',
-            label: '3-Way Match',
-            title: 'বিলৰ অমিল আগতীয়াকৈ ধৰা পেলাওক',
-            src: '/assets/karyo/karyo-3way-match.png',
-            alt: 'KARYO-ৰ 3-Way Match কিউ য’ত PO, চালান আৰু ইনভইচৰ মাজৰ অমিল চিহ্নিত কৰা হৈছে',
-            frame: 'desktop',
-            caption: 'পৰিশোধ অনুমোদনৰ আগতে PO, ডেলিভাৰী ৰচিদ আৰু ইনভইচ মিলাই অমিল থাকিলে ডেবিট নোটৰ বাবে চিহ্নিত কৰে।',
-          },
-          {
-            id: 'mobile-home',
-            label: 'ফিল্ড এপ',
-            title: 'ছাইট টীমৰ বাবে সহজ এপ',
-            src: '/assets/karyo/karyo-mobile-home.png',
-            alt: 'KARYO ছাইট চুপাৰভাইজাৰৰ ম’বাইল এপৰ হোম স্ক্ৰীণ',
-            frame: 'mobile',
-            caption: 'অহা ট্ৰাকৰ তথ্য আৰু দ্ৰুত পদক্ষেপসমূহ ম’বাইলত সহজে ব্যৱহাৰ কৰিব পৰাকৈ সজোৱা হৈছে।',
-          },
-          {
-            id: 'mobile-as',
-            label: 'অসমীয়া UX',
-            title: 'নিজৰ ভাষাত ডেলিভাৰী নিশ্চিতকৰণ',
-            src: '/assets/karyo/karyo-mobile-assamese.png',
-            alt: 'অসমীয়া ভাষাত KARYO-ৰ ডেলিভাৰী নিশ্চিতকৰণ স্ক্ৰীণ',
-            frame: 'mobile',
-            caption: 'চালানৰ ফটোৰ সৈতে ইংৰাজী আৰু অসমীয়াত এটা স্ক্ৰীণতে ডেলিভাৰী নিশ্চিত কৰিব পাৰি।',
-          },
-        ],
-      },
+      relationship: 'Ajasipo-এ ব্যৱসায়ৰ বাবে প্ৰযুক্তি নিৰ্মাণ কৰে। KARYO হৈছে তাৰ এটা উদাহৰণ।',
+      futureNote: 'ভৱিষ্যতৰ নতুন AJASIPO প্ৰডাক্টসমূহ ইয়াত যোগ দিয়া হ’ব।',
+      items: [
+        {
+          id: 'karyo',
+          badge: 'AJASIPO প্ৰডাক্ট · ০১',
+          name: 'KARYO',
+          tagline: 'ব্যৱসায়ৰ উপযোগীকৈ নিৰ্মিত প্ৰযুক্তি।',
+          category: 'ব্যৱসায়িক অপাৰেশ্যনচ SaaS',
+          status: 'ইন্টাৰেক্টিভ প্ৰ’ট’টাইপ V1.1 · নমুনা তথ্য',
+          description:
+            'প্ৰকল্প, ভেন্ডৰ, লজিষ্টিক্স আৰু পেমেণ্টৰ বাস্তৱ সমস্যাৰ পৰা জন্ম লোৱা এটা সংযুক্ত প্লেটফৰ্ম।',
+          capabilities: [
+            'প্ৰকল্প আৰু বাজেট ট্ৰেকিং',
+            'ভেন্ডৰ আৰু PO অনুমোদন',
+            'লজিষ্টিক্স আৰু ডেলিভাৰী প্ৰমাণ',
+            '3-Way ইনভইচ মিলোৱা',
+            'English / অসমীয়া ফিল্ড এপ',
+          ],
+          demoLabel: 'KARYO প্ৰ’ট’টাইপ খোলক',
+          secondaryLabel: 'পৰিচয় ভিডিঅ’',
+          media: [
+            {
+              id: 'overview',
+              label: 'মালিকৰ ডেছব’ৰ্ড',
+              title: 'পৃথক বিত্তীয় স্বচ্ছতা',
+              src: '/assets/karyo/karyo-overview.png',
+              alt: 'KARYO-ৰ মালিকৰ ডেছব’ৰ্ড স্ক্ৰীণশ্বট',
+              frame: 'desktop',
+              caption: 'অনুমোদিত বাজেট, কমিটমেণ্ট, যাচাইকৃত খৰচ আৰু পৰিশোধ স্পষ্টকৈ পৃথক।',
+            },
+            {
+              id: 'match',
+              label: '3-Way Match',
+              title: 'বিলৰ অমিল আগতীয়াকৈ ধৰা পেলাওক',
+              src: '/assets/karyo/karyo-3way-match.png',
+              alt: 'KARYO-ৰ 3-Way Match কিউ',
+              frame: 'desktop',
+              caption: 'পৰিশোধৰ আগতে PO, চালান আৰু ইনভইচ মিলাই অমিল চিহ্নিত কৰে।',
+            },
+            {
+              id: 'mobile-home',
+              label: 'ফিল্ড এপ',
+              title: 'ছাইট টীমৰ বাবে সহজ',
+              src: '/assets/karyo/karyo-mobile-home.png',
+              alt: 'KARYO ছাইট চুপাৰভাইজাৰ ম’বাইল এপ',
+              frame: 'mobile',
+              caption: 'ম’বাইলত দ্ৰুতভাৱে ব্যৱহাৰ কৰিব পৰা ডেলিভাৰী নিশ্চিতকৰণ।',
+            },
+            {
+              id: 'mobile-as',
+              label: 'অসমীয়া UX',
+              title: 'নিজৰ ভাষাত নিশ্চিতকৰণ',
+              src: '/assets/karyo/karyo-mobile-assamese.png',
+              alt: 'অসমীয়া ভাষাত KARYO ডেলিভাৰী স্ক্ৰীণ',
+              frame: 'mobile',
+              caption: 'চালানৰ ফটোৰ সৈতে ইংৰাজী আৰু অসমীয়াত এটা পৰ্দাত ডেলিভাৰী নিশ্চিতকৰণ।',
+            },
+          ],
+        },
+      ],
+    },
+    work: {
+      eyebrow: 'আমাৰ কাৰ্যপদ্ধতি',
+      heading: 'সমস্যাৰ পৰা কাৰ্যক্ষম প্ৰণালীলৈ সহযোগিতামূলক যাত্ৰা।',
+      subtitle: 'প্ৰতিটো ধাপত ক্লিক কৰি চাওক আপুনি কি ফলাফল লাভ কৰিব।',
+      stages: [
+        {
+          index: '01',
+          title: 'অন্বেষণ (Discovery)',
+          summary: 'ব্যৱসায় কেনেকৈ চলে আৰু মূল সমস্যা ক’ত, সেয়া মনোযোগেৰে শুনি বুজি লোৱা হয়।',
+          deliverable: 'গঠনমূলক প্ৰয়োজনীয়তা ব্ৰিফ',
+        },
+        {
+          index: '02',
+          title: 'কৌশল (Strategy)',
+          summary: 'প্ৰক্ৰিয়াৰ শুধৰণি আৰু প্ৰযুক্তি নিৰ্মাণৰ মাজত আটাইতকৈ সহজ পথ নিৰ্ধাৰণ।',
+          deliverable: 'প্ৰাথমিক পৰিসৰ আৰু ৰোডমেপ',
+        },
+        {
+          index: '03',
+          title: 'ডিজাইন (Design)',
+          summary: 'কৰ্মপ্ৰবাহবোৰ সহজ ইণ্টাৰফেচ আৰু পৰীক্ষাযোগ্য প্ৰ’ট’টাইপলৈ ৰূপান্তৰ।',
+          deliverable: 'ইন্টাৰেক্টিভ UX প্ৰ’ট’টাইপ',
+        },
+        {
+          index: '04',
+          title: 'নিৰ্মাণ (Development)',
+          summary: 'নিৰ্ভৰযোগ্য চফটৱেৰ, সংযোগ আৰু বুদ্ধিমান অট’মেশ্যন ধাপে ধাপে নিৰ্মাণ।',
+          deliverable: 'কাৰ্যক্ষম এপ্লিকেচন',
+        },
+        {
+          index: '05',
+          title: 'প্ৰয়োগ (Deployment)',
+          summary: 'সুৰক্ষিতভাৱে লঞ্চ কৰা আৰু দলক সহজভাৱে প্ৰশিক্ষণ প্ৰদান।',
+          deliverable: 'প্ৰডাকশ্যন লঞ্চ আৰু অ’নব’ৰ্ডিং',
+        },
+        {
+          index: '06',
+          title: 'নিৰন্তৰ উন্নয়ন',
+          summary: 'বাস্তৱ ব্যৱহাৰৰ ভিত্তিত নিয়মিত উন্নতি আৰু নতুন প্ৰয়োজনৰ লগত সামঞ্জস্য।',
+          deliverable: 'নিয়মীয়া সহায়তা আৰু আপডেট',
+        },
+      ],
+    },
+    discoveryCta: {
+      eyebrow: 'ব্যৱসায়িক অন্বেষণ',
+      heading: 'কি কথাই আপোনাৰ ব্যৱসায় লেহেমীয়া কৰিছে আমাক জনাওক।',
+      subtitle:
+        'আপোনাৰ কোনো কাৰিকৰী স্পেচিফিকেচন বা সম্পূৰ্ণ ধাৰণাৰ প্ৰয়োজন নাই। আপোনাৰ ব্যৱসায় কেনেকৈ চলে আৰু কি উন্নত কৰিব বিচাৰে কওক — আমি সম্ভাৱনা বুজাত সহায় কৰিম।',
+      voiceChip: 'কণ্ঠস্বৰ ব্যৱহাৰ (ঐচ্ছিক)',
+      textChip: 'বা লিখি জনাওক',
+      langChip: 'English আৰু অসমীয়া',
+      cta: 'ব্যৱসায়িক অন্বেষণ আৰম্ভ কৰক',
+      note: '৩–৫ মিনিট সময় · কোনো বাধ্যবাধকতা নাই · গোপনীয় তথ্য',
+    },
+    finalCta: {
+      heading: 'আপোনাৰ ব্যৱসায়ৰ বাবে সঁচাকৈ প্ৰয়োজনীয় কিবা এটা নিৰ্মাণ কৰোঁ আহক।',
+      subtitle: 'বাস্তৱ সমস্যাটোৰ পৰাই আৰম্ভ কৰক। আমি একেলগে সঠিক সমাধান বিচাৰি উলিয়াম।',
+      cta: 'ব্যৱসায়িক অন্বেষণ আৰম্ভ কৰক',
+    },
+    footer: {
+      tagline: 'ব্যৱসায়িক প্ৰযুক্তি আৰু উদ্ভাৱন ষ্টুডিঅ’।',
+      companyHeading: 'ষ্টুডিঅ’',
+      capabilitiesHeading: 'সামৰ্থ্য',
+      productsHeading: 'প্ৰডাক্ট',
+      aboutLink: 'Ajasipo-ৰ বিষয়ে',
+      howWeWorkLink: 'আমাৰ পদ্ধতি',
+      solutionsLink: 'সমাধান',
+      discoveryLink: 'ব্যৱসায়িক অন্বেষণ',
+      contactLink: 'যোগাযোগ',
+      brandSystemLink: 'ডিজাইন ছিষ্টেম',
+      rights: '© ২০২৬ AJASIPO।',
+      ownership: 'বুজোঁ। উন্নত কৰোঁ। নিৰ্মাণ কৰোঁ। · KARYO হৈছে AJASIPO-ৰ এটা প্ৰডাক্ট।',
     },
     contact: {
-      eyebrow: '০৫ — কাষ্টম প্ৰয়োজন',
+      eyebrow: 'যোগাযোগ',
       heading: 'আপোনাৰ মনত কোনো ধাৰণা আছেনে?',
-      subtitle: 'আপুনি কি নিৰ্মাণ কৰিব বিচাৰে আমাক জনাওক। আমি সম্ভাৱনাবোৰ একেলগে বিচাৰি চাম।',
-      emailPrefix: 'বা পোনপটীয়াকৈ ইমেইল কৰক:',
-      surveyCardTitle: 'ব্যৱসায়িক প্ৰয়োজনীয়তা অন্বেষণ জৰীপ',
-      surveyCardDesc:
-        'আপোনাক এপ, AI নে অট’মেশ্যন লাগে নিশ্চিত নহয়নে? ইংৰাজী বা অসমীয়াত আমাৰ ৭-স্তৰৰ নিৰ্দেশিত জৰীপটো পূৰণ কৰক।',
+      subtitle: 'আপুনি কি উন্নত কৰিব বিচাৰে আমাক জনাওক।',
+      emailPrefix: 'বা ইমেইল কৰক:',
+      surveyCardTitle: 'ব্যৱসায়িক অন্বেষণ জৰীপ',
+      surveyCardDesc: 'ইংৰাজী বা অসমীয়াত আমাৰ নিৰ্দেশিত জৰীপটো পূৰণ কৰক।',
       surveyCardCta: 'জৰীপ আৰম্ভ কৰক',
       quickFormLabel: 'বা এটা চমু বাৰ্তা পঠিয়াওক',
       categories: [
-        'কাষ্টম ৱেব এপ',
-        'অপাৰেশ্যনচ প্লেটফৰ্ম',
-        'AI সহায়ক',
-        'কৰ্মপ্ৰবাহ অট’মেশ্যন',
-        'গ্ৰাহক / ভেন্ডৰ পৰ্টেল',
+        'ব্যৱসায়িক পৰামৰ্শ',
+        'কৰ্মপ্ৰবাহ উন্নয়ন',
+        'কাষ্টম চফটৱেৰ',
+        'AI আৰু অট’মেশ্যন',
+        'ডেছব’ৰ্ড আৰু ৰিপ’ৰ্টিং',
         'নতুন প্ৰডাক্ট',
       ],
       fields: {
@@ -566,8 +901,8 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopy> = {
         orgPlaceholder: 'কোম্পানী বা দলৰ নাম',
         emailLabel: 'ইমেইল *',
         emailPlaceholder: 'you@company.com',
-        descLabel: 'আপোনাৰ প্ৰয়োজনীয়তাৰ বিষয়ে জনাওক *',
-        descPlaceholder: 'আপুনি কি নিৰ্মাণ কৰিব বিচাৰে বা কোনটো কাম সহজ কৰিব বিচাৰে?',
+        descLabel: 'প্ৰয়োজনীয়তাৰ বিষয়ে জনাওক *',
+        descPlaceholder: 'কোনটো কৰ্মপ্ৰবাহ বা সমস্যা উন্নত কৰিব বিচাৰে?',
       },
       errors: {
         name: 'অনুগ্ৰহ কৰি আপোনাৰ নাম লিখক।',
@@ -578,19 +913,9 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopy> = {
       submitBtn: 'প্ৰয়োজনীয়তা আলোচনা কৰক',
       copyBtn: 'বিৱৰণ কপি কৰক',
       copiedBtn: 'কপি হ’ল',
-      fallbackNoteBefore: 'পোনপটীয়া ইমেইল বিকল্প: ইয়াৰ দ্বাৰা এটা পূৰ্ব-পূৰিত ইমেইল খচৰা খোলা হ’ব —',
+      fallbackNoteBefore: 'ইমেইল বিকল্প: পূৰ্ব-পূৰিত খচৰা খোলা হ’ব —',
       fallbackNoteAfter: '(স্বয়ংক্ৰিয়ভাৱে পঠিওৱা নহয়)।',
-      draftReady: 'ইমেইলৰ খচৰা সাজু হৈছে। যদি ইমেইল এপ খোলা নাই, ওপৰৰ "বিৱৰণ কপি কৰক" ব্যৱহাৰ কৰক।',
-    },
-    footer: {
-      tagline: 'প্ৰযুক্তি আৰু প্ৰডাক্ট উদ্ভাৱন ষ্টুডিঅ’।',
-      capabilities: 'আমি কি নিৰ্মাণ কৰোঁ',
-      process: 'আমাৰ কাৰ্যপদ্ধতি',
-      products: 'প্ৰডাক্টসমূহ',
-      survey: 'প্ৰয়োজনীয়তা জৰীপ',
-      karyo: 'KARYO',
-      rights: '© ২০২৬ AJASIPO।',
-      ownership: 'KARYO হৈছে AJASIPO-ৰ এটা স্বতন্ত্ৰ প্ৰডাক্ট।',
+      draftReady: 'ইমেইল খচৰা সাজু হৈছে।',
     },
   },
 };
