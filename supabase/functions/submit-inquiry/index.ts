@@ -1,10 +1,26 @@
 // AJASIPO — Public Discovery Survey Submission Edge Function (Supabase Deno)
-// Deploy: supabase functions deploy submit-inquiry --no-verify-jwt
-// Configure CORS origins via ALLOWED_ORIGIN secret (comma-separated) for production lock-down.
+// Accepts either:
+//   * application/json  — { language, answers, website, sourcePath }
+//   * multipart/form-data — payload (JSON string), optional audio (File), optional audioDurationSec
+// No AI transcription: recorded audio is stored privately in bucket `discovery-audio`
+// and playable only by authenticated studio admins via short-lived signed URLs.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB
+const MAX_AUDIO_SEC = 600; // 10 min hard cap
+
+const MIME_TO_EXT: Record<string, string> = {
+  'audio/webm': 'webm',
+  'audio/mp4': 'm4a',
+  'audio/ogg': 'ogg',
+  'audio/mpeg': 'mp3',
+  'audio/wav': 'wav',
+  'audio/x-wav': 'wav',
+};
+
+const normalizeMime = (raw: string): string => raw.split(';')[0].trim().toLowerCase();
 
 const getAllowedOrigin = (req: Request) => {
   const configured = Deno.env.get('ALLOWED_ORIGIN') ?? '*';
@@ -79,16 +95,51 @@ Deno.serve(async (req: Request) => {
     return jsonRes({ error: 'Server database configuration missing.' }, 500, origin);
   }
 
-  let payload: Record<string, unknown>;
+  const contentType = (req.headers.get('content-type') ?? '').toLowerCase();
+  let payload: Record<string, unknown> = {};
+  let audioFile: File | null = null;
+  let audioDurationSec = 0;
+
   try {
-    payload = await req.json();
+    if (contentType.includes('multipart/form-data')) {
+      const form = await req.formData();
+      const rawPayload = form.get('payload');
+      if (typeof rawPayload !== 'string') {
+        return jsonRes({ error: 'Missing submission payload.' }, 400, origin);
+      }
+      payload = JSON.parse(rawPayload) as Record<string, unknown>;
+      const maybeAudio = form.get('audio');
+      if (maybeAudio instanceof File && maybeAudio.size > 0) {
+        audioFile = maybeAudio;
+      }
+      const rawDuration = Number(form.get('audioDurationSec') ?? 0);
+      audioDurationSec = Number.isFinite(rawDuration)
+        ? Math.max(0, Math.min(MAX_AUDIO_SEC, Math.round(rawDuration)))
+        : 0;
+    } else {
+      payload = (await req.json()) as Record<string, unknown>;
+    }
   } catch {
-    return jsonRes({ error: 'Invalid JSON request body.' }, 400, origin);
+    return jsonRes({ error: 'Invalid request body.' }, 400, origin);
   }
 
   // Honeypot spam protection
   if (cleanStr(payload.website, 200).length > 0) {
     return jsonRes({ ok: true, submissionCode: generateCode(), receivedAt: new Date().toISOString() }, 200, origin);
+  }
+
+  // Validate optional audio before inserting anything
+  let normalizedMime = '';
+  let fileExt = '';
+  if (audioFile) {
+    if (audioFile.size > MAX_AUDIO_BYTES) {
+      return jsonRes({ error: 'Voice recording exceeds the 15 MB limit.' }, 413, origin);
+    }
+    normalizedMime = normalizeMime(audioFile.type || '');
+    fileExt = MIME_TO_EXT[normalizedMime] ?? '';
+    if (!fileExt) {
+      return jsonRes({ error: 'Unsupported audio format.' }, 415, origin);
+    }
   }
 
   const answers = (payload.answers && typeof payload.answers === 'object'
@@ -119,7 +170,7 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Basic rate limit: max 5 submissions per IP hash per hour
+  // Rate limit: max 5 submissions per IP hash per hour
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const { count, error: countErr } = await supabase
     .from('discovery_inquiries')
@@ -153,22 +204,57 @@ Deno.serve(async (req: Request) => {
     ip_hash: ipHash,
   };
 
-  const { data, error } = await supabase
+  const { data: inquiry, error: insertErr } = await supabase
     .from('discovery_inquiries')
     .insert(record)
-    .select('submission_code, created_at')
+    .select('id, submission_code, created_at')
     .single();
 
-  if (error || !data) {
-    console.error('Insert inquiry failed:', error?.message);
+  if (insertErr || !inquiry) {
+    console.error('Insert inquiry failed:', insertErr?.message);
     return jsonRes({ error: 'Could not save your inquiry right now. Please try again.' }, 500, origin);
+  }
+
+  let voiceNoteSaved = false;
+  if (audioFile) {
+    const objectPath = `${inquiry.id}/${crypto.randomUUID()}.${fileExt}`;
+    const audioBytes = await audioFile.arrayBuffer();
+
+    const { error: uploadErr } = await supabase.storage
+      .from('discovery-audio')
+      .upload(objectPath, audioBytes, {
+        contentType: normalizedMime,
+        upsert: false,
+      });
+
+    if (uploadErr) {
+      console.error('Audio upload failed:', uploadErr.message);
+      // Roll back inquiry only if you want strict atomicity; here we preserve text answers
+      // and explicitly tell the client whether the audio attached.
+    } else {
+      const { error: noteErr } = await supabase.from('discovery_voice_notes').insert({
+        inquiry_id: inquiry.id,
+        storage_path: objectPath,
+        mime_type: normalizedMime,
+        duration_sec: audioDurationSec,
+        file_size_bytes: audioFile.size,
+        language,
+      });
+      if (noteErr) {
+        console.error('Voice note metadata insert failed:', noteErr.message);
+        await supabase.storage.from('discovery-audio').remove([objectPath]);
+      } else {
+        voiceNoteSaved = true;
+      }
+    }
   }
 
   return jsonRes(
     {
       ok: true,
-      submissionCode: data.submission_code,
-      receivedAt: data.created_at,
+      submissionCode: inquiry.submission_code,
+      receivedAt: inquiry.created_at,
+      voiceNoteSaved,
     },
     201,
     origin

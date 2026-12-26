@@ -33,11 +33,21 @@ export const AJASIPO_MOTION = {
   ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
   easeSnappy: [0.16, 1, 0.3, 1] as [number, number, number, number],
   easeExit: [0.4, 0, 1, 1] as [number, number, number, number],
+  springScroll: {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  },
+  springTilt: {
+    stiffness: 120,
+    damping: 22,
+  },
   duration: {
     fast: 0.22,
     base: 0.45,
     reveal: 0.65,
     path: 0.9,
+    heroCycle: 5.5,
   },
   viewport: {
     once: true,

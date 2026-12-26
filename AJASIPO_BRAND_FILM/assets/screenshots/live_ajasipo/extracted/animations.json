@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "webAnimations": 8,
+    "cssDeclarations": 73,
+    "scrollTargets": 11,
+    "cdpAnimations": 30,
+    "canvases": 0
+  },
+  "namedAnimations": [
+    "ajasipoDash",
+    "ajasipoSpin",
+    "ajasipoSpinRev",
+    "ajasipoFloat",
+    "karyoFadeIn"
+  ],
+  "scrollTriggeredElements": 11,
+  "representativeAnimations": [
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoDash",
+      "targetSelector": "path",
+      "targetRect": {
+        "x": 1187.3599853515625,
+        "y": 341.713623046875,
+        "width": 279.135986328125,
+        "height": 193.248046875,
+        "top": 341.713623046875,
+        "right": 1466.4959716796875,
+        "bottom": 534.961669921875,
+        "left": 1187.3599853515625
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "strokeDashoffset": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "strokeDashoffset": "-64px",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 6000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoDash",
+      "targetSelector": "path",
+      "targetRect": {
+        "x": 1199.072021484375,
+        "y": 324.1456298828125,
+        "width": 257.6639404296875,
+        "height": 226.4320068359375,
+        "top": 324.1456298828125,
+        "right": 1456.7359619140625,
+        "bottom": 550.57763671875,
+        "left": 1199.072021484375
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "strokeDashoffset": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "strokeDashoffset": "-64px",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 6000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoSpin",
+      "targetSelector": "div.absolute.w-[74%].h-[74%]",
+      "targetRect": {
+        "x": 1063.7972412109375,
+        "y": 351.8795166015625,
+        "width": 491.049072265625,
+        "height": 223.417236328125,
+        "top": 351.8795166015625,
+        "right": 1554.8463134765625,
+        "bottom": 575.2967529296875,
+        "left": 1063.7972412109375
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "rotateX(64deg) rotate(0deg)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "rotateX(64deg) rotate(360deg)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 44000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoSpinRev",
+      "targetSelector": "div.absolute.w-[58%].h-[58%]",
+      "targetRect": {
+        "x": 1223.65234375,
+        "y": 264.78515625,
+        "width": 191.969482421875,
+        "height": 337.61480712890625,
+        "top": 264.78515625,
+        "right": 1415.621826171875,
+        "bottom": 602.3999633789062,
+        "left": 1223.65234375
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "rotateY(58deg) rotateX(18deg) rotate(360deg)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "rotateY(58deg) rotateX(18deg) rotate(0deg)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 32000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoFloat",
+      "targetSelector": "div.absolute.top-[11%].left-[2%]",
+      "targetRect": {
+        "x": 1099.515625,
+        "y": 250.61886596679688,
+        "width": 159.46875,
+        "height": 69,
+        "top": 250.61886596679688,
+        "right": 1258.984375,
+        "bottom": 319.6188659667969,
+        "left": 1099.515625
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.5,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(-9px)",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 7000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoFloat",
+      "targetSelector": "div.hidden.sm:block.absolute",
+      "targetRect": {
+        "x": 1394.59375,
+        "y": 256.67523193359375,
+        "width": 158.78125,
+        "height": 83,
+        "top": 256.67523193359375,
+        "right": 1553.375,
+        "bottom": 339.67523193359375,
+        "left": 1394.59375
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.5,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(-9px)",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 8500,
+        "delay": 1400,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "ajasipoFloat",
+      "targetSelector": "div.absolute.bottom-[12%].right-[1%]",
+      "targetRect": {
+        "x": 1380.484375,
+        "y": 550.400146484375,
+        "width": 168,
+        "height": 76,
+        "top": 550.400146484375,
+        "right": 1548.484375,
+        "bottom": 626.400146484375,
+        "left": 1380.484375
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.5,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(-9px)",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translateY(0px)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 7000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "finished",
+      "animationName": "karyoFadeIn",
+      "targetSelector": "img.w-full.h-auto.block",
+      "targetRect": {
+        "x": 421,
+        "y": 3026.90625,
+        "width": 1078,
+        "height": 1011.609375,
+        "top": 3026.90625,
+        "right": 1499,
+        "bottom": 4038.515625,
+        "left": 421
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0, 0, 1)",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0, 0, 1)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 160,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    }
+  ]
+}

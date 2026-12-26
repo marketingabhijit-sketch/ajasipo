@@ -134,6 +134,17 @@ export const EMPTY_SURVEY_ANSWERS: SurveyAnswers = {
 
 export type InquiryStatus = 'new' | 'reviewing' | 'contacted' | 'qualified' | 'archived';
 
+export interface DiscoveryVoiceNoteRow {
+  id: string;
+  inquiry_id: string;
+  storage_path: string;
+  mime_type: string;
+  duration_sec: number;
+  file_size_bytes: number;
+  language: 'en' | 'as';
+  created_at: string;
+}
+
 export interface DiscoveryInquiryRow {
   id: string;
   submission_code: string;

@@ -9,6 +9,7 @@ import {
   X,
   Database,
   Check,
+  Volume2,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ADMIN_COPY } from '../i18n/admin';
@@ -16,13 +17,15 @@ import {
   AdminSession,
   clearAdminSession,
   fetchInquiries,
-  getStoredAdminSession,
+  fetchVoiceNotes,
+  getSignedVoiceNoteUrl,
   isBackendConfigured,
+  restoreAdminSession,
   signInStudioAdmin,
   updateInquiry,
   verifyStudioAdmin,
 } from '../lib/backend';
-import { DiscoveryInquiryRow, InquiryStatus } from '../survey/types';
+import { DiscoveryInquiryRow, DiscoveryVoiceNoteRow, InquiryStatus } from '../survey/types';
 import { AjasipoWordmark } from '../components/AjasipoMark';
 import { LanguageToggle } from '../components/LanguageToggle';
 
@@ -41,7 +44,7 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
   const c = ADMIN_COPY[lang];
   const configured = isBackendConfigured();
 
-  const [session, setSession] = useState<AdminSession | null>(() => (configured ? getStoredAdminSession() : null));
+  const [session, setSession] = useState<AdminSession | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
@@ -59,6 +62,19 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
   const [draftNotes, setDraftNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedFlag, setSavedFlag] = useState(false);
+  const [voiceNotes, setVoiceNotes] = useState<Array<DiscoveryVoiceNoteRow & { signedUrl: string | null }>>([]);
+  const [loadingAudio, setLoadingAudio] = useState(false);
+
+  useEffect(() => {
+    if (!configured) return;
+    let active = true;
+    restoreAdminSession().then((restored) => {
+      if (active && restored) setSession(restored);
+    });
+    return () => {
+      active = false;
+    };
+  }, [configured]);
 
   const loadData = async (tok: string) => {
     setLoading(true);
@@ -108,11 +124,12 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
     }
   };
 
-  const handleLogout = () => {
-    clearAdminSession();
+  const handleLogout = async () => {
+    await clearAdminSession();
     setSession(null);
     setRows([]);
     setSelected(null);
+    setVoiceNotes([]);
   };
 
   const industries = useMemo(
@@ -141,11 +158,25 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
     });
   }, [rows, search, statusFilter, langFilter, industryFilter]);
 
-  const openDrawer = (row: DiscoveryInquiryRow) => {
+  const openDrawer = async (row: DiscoveryInquiryRow) => {
     setSelected(row);
     setDraftStatus(row.status);
     setDraftNotes(row.internal_notes ?? '');
     setSavedFlag(false);
+    setVoiceNotes([]);
+    setLoadingAudio(true);
+    try {
+      const notes = await fetchVoiceNotes(row.id);
+      const hydrated = await Promise.all(
+        notes.map(async (note) => ({
+          ...note,
+          signedUrl: await getSignedVoiceNoteUrl(note.storage_path),
+        }))
+      );
+      setVoiceNotes(hydrated);
+    } finally {
+      setLoadingAudio(false);
+    }
   };
 
   const handleSaveDrawer = async () => {
@@ -552,6 +583,34 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
                 {saving ? c.drawer.saving : savedFlag ? c.drawer.saved : c.drawer.saveBtn}
               </button>
             </div>
+
+            {(loadingAudio || voiceNotes.length > 0) && (
+              <div className="pt-4 border-t border-ajasipo-line space-y-2.5">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-ajasipo-teal font-semibold">
+                  <Volume2 className="w-3.5 h-3.5" />
+                  Voice Recordings ({voiceNotes.length})
+                </p>
+                {loadingAudio ? (
+                  <p className="text-[12.5px] text-ajasipo-muted">Loading audio…</p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {voiceNotes.map((note) => (
+                      <div key={note.id} className="p-3 rounded-xl bg-ajasipo-teal-soft/50 border border-ajasipo-teal-border space-y-2">
+                        <div className="flex items-center justify-between text-[11.5px] font-mono text-ajasipo-stone">
+                          <span>{note.language.toUpperCase()} · {note.duration_sec}s</span>
+                          <span>{Math.round(note.file_size_bytes / 1024)} KB</span>
+                        </div>
+                        {note.signedUrl ? (
+                          <audio controls src={note.signedUrl} className="w-full h-9" preload="metadata" />
+                        ) : (
+                          <p className="text-[12px] text-red-700">Could not generate playback URL.</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="pt-4 border-t border-ajasipo-line space-y-2.5">
               <p className="font-mono text-[11px] uppercase tracking-wider text-ajasipo-muted">

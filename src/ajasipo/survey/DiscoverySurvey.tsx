@@ -19,6 +19,7 @@ import { STUDIO_CONTACT_EMAIL } from '../data';
 import { isBackendConfigured, submitDiscoveryInquiry, SubmitResult } from '../lib/backend';
 import { AjasipoMark, AjasipoWordmark } from '../components/AjasipoMark';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { RecordedVoiceNote, VoiceNoteRecorder } from '../components/VoiceNoteRecorder';
 import { EMPTY_SURVEY_ANSWERS, SurveyAnswers } from './types';
 
 const DRAFT_KEY = 'ajasipo:discovery_draft_v1';
@@ -49,6 +50,7 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedLangLink, setCopiedLangLink] = useState<'en' | 'as' | null>(null);
   const [copiedBrief, setCopiedBrief] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<RecordedVoiceNote | null>(null);
 
   // Dynamic document metadata for bilingual /start route
   useEffect(() => {
@@ -234,9 +236,18 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
         answers,
         honeypot,
         sourcePath: `/start?lang=${lang}`,
+        voiceNote: voiceNote
+          ? {
+              blob: voiceNote.blob,
+              mimeType: voiceNote.mimeType,
+              durationSec: voiceNote.durationSec,
+            }
+          : null,
       });
       setSubmitResult(res);
       if (res.mode === 'stored') {
+        if (voiceNote?.previewUrl) URL.revokeObjectURL(voiceNote.previewUrl);
+        setVoiceNote(null);
         try {
           window.localStorage.removeItem(DRAFT_KEY);
         } catch {
@@ -497,6 +508,8 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
               <button
                 type="button"
                 onClick={() => {
+                  if (voiceNote?.previewUrl) URL.revokeObjectURL(voiceNote.previewUrl);
+                  setVoiceNote(null);
                   setSubmitResult(null);
                   setAnswers(EMPTY_SURVEY_ANSWERS);
                   setStep(0);
@@ -1571,6 +1584,13 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
                       </dl>
                     </div>
                   ))}
+
+                  {/* Optional Record-Only Voice Note */}
+                  <VoiceNoteRecorder
+                    value={voiceNote}
+                    onChange={setVoiceNote}
+                    disabled={submitting}
+                  />
 
                   {/* Privacy Notice */}
                   <div className="flex items-start gap-3 p-4 rounded-2xl bg-ajasipo-cream border border-ajasipo-line text-[13px] text-ajasipo-stone">

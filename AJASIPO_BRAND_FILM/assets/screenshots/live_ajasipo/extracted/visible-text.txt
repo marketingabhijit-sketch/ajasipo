@@ -1,0 +1,109 @@
+[span] AJASIPO
+[span] INNOVATION STUDIO
+[a] What We Create
+[a] How We Work
+[a] Products
+[button] অসমীয়া
+[button] KARYO
+[button] Start Survey
+[button] অসমীয়া
+[span] AJASIPO · Technology & Product Innovation Studio
+[h1] Business is unique. Its technology should be too.
+[p] We design and build custom digital products, intelligent systems, and business applications.
+[button] Start Discovery Survey
+[a] Explore Our Work
+[p] Custom Products · AI Systems · Business Technology
+[span] System
+[span] 0 → 1
+[span] Input · 01
+[p] Business Requirement
+[div] Logic · AI
+[p] Workflow Architecture
+[span] Product · Out
+[p] KARYO Operations
+[p] Featured Studio Product
+[div] LAB // SYSTEM-GRAPH
+[p] 02 — What We Create
+[h2] Technology shaped around your business.
+[p] From custom applications to intelligent automation, we build solutions around real requirements.
+[h3] Custom Digital Products
+[p] Web applications, internal platforms, and purpose-built software.
+[h3] AI & Intelligent Systems
+[p] AI assistants, intelligent workflows, and document automation.
+[h3] Business Applications
+[p] Operations, procurement, finance, and management systems.
+[h3] Automation & Integrations
+[p] Connected workflows, APIs, and business process automation.
+[h3] Product Strategy & Design
+[p] Discovery, UX/UI, prototypes, and MVP development.
+[span] Not sure yet?
+[p] Start with the problem.
+[p] Take our guided discovery survey — we help shape the right approach.
+[p] 03 — How We Work
+[h2] From requirement to reality.
+[p] Every project starts with understanding the problem.
+[span] Understand
+[span] Explore
+[span] Design
+[span] Build
+[span] Evolve
+[span] Understand
+[p] Map workflows, people, and the actual bottleneck before writing a line of code.
+[span] Workflow map & scope
+[p] 04 — Our Products
+[h2] Ideas built into real products.
+[p] Alongside custom development, we create independent products through our studio.
+[span] AN AJASIPO PRODUCT · 01
+[span] Business Operations SaaS
+[h3] KARYO
+[p] Technology Built Around Business.
+[p] A connected platform for managing projects, procurement, deliveries, and financial operations.
+[span] Project and budget management
+[span] Purchase orders and approvals
+[span] Dispatch and delivery verification
+[span] Invoice matching and vendor payments
+[span] Bilingual field experience
+[button] Explore KARYO
+[button] Watch 74s Introduction
+[p] Interactive Prototype V1.1 · Illustrative Data
+[button] Owner Overview
+[button] 3-Way Match
+[button] Field App
+[button] অসমীয়া UX
+[p] Financial control at a glance
+[p] Approved budget, commitments, verified expenses, and payments tracked separately in one executive view.
+[span] karyo ·
+[span] owner overview
+[p] 05 — Custom Requirements
+[h2] Have something in mind?
+[p] Tell us what you're trying to build. We'll help explore the possibilities.
+[span] /start
+[h3] Structured Business Requirement Discovery
+[p] Not sure whether you need an app, AI, or automation? Answer our guided 7-stage discovery survey in English or অসমীয়া.
+[button] Open Guided Survey
+[p] Or email us at
+[a] hello@ajasipo.com
+[p] Or send a quick brief
+[button] Custom web app
+[button] Operations platform
+[button] AI assistant
+[button] Workflow automation
+[button] Client / vendor portal
+[button] New product
+[label] Name *
+[label] Business / Organisation *
+[label] Email *
+[label] Tell us about your requirement *
+[button] Discuss Your Requirement
+[button] Copy brief
+[p] Quick email fallback: opens a pre-filled draft to
+[a] hello@ajasipo.com
+[p] (not sent automatically).
+[p] Technology & Product Innovation Studio.
+[a] What We Create
+[a] How We Work
+[a] Products
+[button] Discovery Survey
+[a] hello@ajasipo.com
+[span] © 2026 AJASIPO.
+[span] KARYO is an independent product of AJASIPO.

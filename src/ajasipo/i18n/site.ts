@@ -75,12 +75,21 @@ export interface SiteCopyV2 {
   };
   hero: {
     eyebrow: string;
+    headlineStart: string;
+    headlineAccent: string;
+    headlineEnd: string;
     headlineLines: string[];
     accentLineIndex: number;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
     triad: string;
+    beforeLabel: string;
+    afterLabel: string;
+    beforeCaption: string;
+    afterCaption: string;
+    sliderAriaLabel: string;
+    sliderHint: string;
     visualCaption: string;
     visualConnected: string;
     visualDisconnected: string;
@@ -135,6 +144,7 @@ export interface SiteCopyV2 {
     langChip: string;
     cta: string;
     note: string;
+    emailPrefix: string;
   };
   finalCta: {
     heading: string;
@@ -198,27 +208,38 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
       'We build what your business needs. AJASIPO combines business process consulting, workflow optimisation, custom technology, and intelligent automation.',
     nav: {
       brandTag: 'BUSINESS TECHNOLOGY STUDIO',
-      whatWeDo: 'What We Do',
-      howWeWork: 'How We Work',
-      products: 'Products',
-      about: 'About',
-      solutions: 'Solutions',
+      whatWeDo: 'Capabilities',
+      howWeWork: 'Method',
+      products: 'Work',
+      about: 'Studio',
+      solutions: 'The Friction',
       contact: 'Contact',
       karyo: 'KARYO',
-      cta: 'Start Discovery',
+      cta: 'Start a Conversation',
       menuLabel: 'Toggle navigation menu',
       moreLabel: 'More',
     },
     hero: {
       eyebrow: 'Business Technology & Innovation Studio',
-      headlineLines: ['Your business has challenges.', 'We build what it needs.'],
+      headlineStart: 'We build what your ',
+      headlineAccent: 'business',
+      headlineEnd: ' actually needs.',
+      headlineLines: ['We build what your business', 'actually needs.'],
       accentLineIndex: 1,
       subtitle:
-        'From improving everyday operations to developing intelligent business systems, we turn real operational challenges into practical technology solutions.',
-      primaryCta: 'Tell Us What Your Business Needs',
-      secondaryCta: 'Explore What We Build',
-      triad: 'Understand. Improve. Build.',
-      visualCaption: 'Hover to explore how scattered processes unify',
+        'We study real operational friction, streamline how teams work, and engineer custom software and intelligent systems around it.',
+      primaryCta: 'Start a Conversation',
+      secondaryCta: 'See Our Work',
+      triad: 'Understand · Improve · Build',
+      beforeLabel: 'Before',
+      afterLabel: 'After',
+      beforeCaption:
+        'Orders on chat, records across sheets, approvals stuck on phone calls.',
+      afterCaption:
+        'One calm, connected system shaped around how your team actually operates.',
+      sliderAriaLabel: 'Compare disorganized manual workflows before and unified system after',
+      sliderHint: 'Drag or use arrow keys',
+      visualCaption: 'Drag to compare fragmented workflows and a unified system',
       visualConnected: 'Unified System',
       visualDisconnected: 'Disconnected Tools',
       nodes: {
@@ -381,11 +402,11 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
       ],
     },
     products: {
-      eyebrow: 'Our Products',
-      heading: 'Ideas built into working products.',
+      eyebrow: 'Selected Work',
+      heading: 'One studio. Many forms of software.',
       relationship:
-        'Ajasipo builds technology for businesses. KARYO is one example of what we create.',
-      futureNote: 'Additional Ajasipo products will appear here as they move from discovery to release.',
+        'KARYO is one product built by Ajasipo — a concrete example of how we turn complex operations into calm software. It is not our entire identity.',
+      futureNote: 'New studio builds and products are added here as they move into release.',
       items: [
         {
           id: 'karyo',
@@ -491,14 +512,15 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
     },
     discoveryCta: {
       eyebrow: 'Business Discovery',
-      heading: "Tell us what's slowing your business down.",
+      heading: 'Tell us what slows your business down.',
       subtitle:
-        "You don't need a technical specification or a perfect idea. Just explain how your business works and what you want to improve — we'll help you understand what can be done.",
-      voiceChip: 'Optional voice input',
-      textChip: 'Or type at your own pace',
+        'No technical spec or polished brief needed. Share how work runs today in English or অসমীয়া — by typing or recording a quick voice note.',
+      voiceChip: 'Optional voice note',
+      textChip: 'Write at your own pace',
       langChip: 'English & অসমীয়া',
-      cta: 'Start Your Business Discovery',
-      note: 'Takes 3–5 minutes · No obligation · Private submission',
+      cta: 'Open Guided Discovery',
+      note: '3–5 min · No obligation · Private submission',
+      emailPrefix: 'Prefer email?',
     },
     finalCta: {
       heading: "Let's build something your business actually needs.",
@@ -567,26 +589,37 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
       'আমি আপোনাৰ ব্যৱসায়ৰ প্ৰকৃত প্ৰয়োজন অনুসৰি সমাধান নিৰ্মাণ কৰোঁ। ব্যৱসায়িক পৰামৰ্শ, কৰ্মপ্ৰবাহ উন্নয়ন, কাষ্টম চফটৱেৰ আৰু বুদ্ধিমান অট’মেশ্যন।',
     nav: {
       brandTag: 'ব্যৱসায়িক প্ৰযুক্তি ষ্টুডিঅ’',
-      whatWeDo: 'আমি কি কৰোঁ',
-      howWeWork: 'আমাৰ পদ্ধতি',
-      products: 'প্ৰডাক্ট',
-      about: 'আমাৰ বিষয়ে',
-      solutions: 'সমাধান',
+      whatWeDo: 'সামৰ্থ্য',
+      howWeWork: 'পদ্ধতি',
+      products: 'কাম',
+      about: 'ষ্টুডিঅ’',
+      solutions: 'সমস্যা',
       contact: 'যোগাযোগ',
       karyo: 'KARYO',
-      cta: 'জৰীপ আৰম্ভ কৰক',
+      cta: 'কথা পাতোঁ',
       menuLabel: 'নেভিগেশ্যন মেনু খোলক বা বন্ধ কৰক',
       moreLabel: 'অধিক',
     },
     hero: {
       eyebrow: 'ব্যৱসায়িক প্ৰযুক্তি আৰু উদ্ভাৱন ষ্টুডিঅ’',
-      headlineLines: ['আপোনাৰ ব্যৱসায়ৰ সমস্যা আছে।', 'আমি উপযুক্ত সমাধান নিৰ্মাণ কৰোঁ।'],
+      headlineStart: 'আমি আপোনাৰ ',
+      headlineAccent: 'ব্যৱসায়ৰ',
+      headlineEnd: ' প্ৰকৃত প্ৰয়োজন নিৰ্মাণ কৰোঁ।',
+      headlineLines: ['আপোনাৰ ব্যৱসায়ৰ প্ৰকৃত', 'প্ৰয়োজন অনুসৰি নিৰ্মাণ কৰোঁ।'],
       accentLineIndex: 1,
       subtitle:
-        'দৈনন্দিন কাম-কাজ উন্নত কৰাৰ পৰা বুদ্ধিমান ব্যৱসায়িক প্ৰণালী গঢ়ি তোলালৈকে, আমি বাস্তৱ ব্যৱসায়িক সমস্যাক ব্যৱহাৰিক প্ৰযুক্তিলৈ ৰূপান্তৰ কৰোঁ।',
-      primaryCta: 'আপোনাৰ ব্যৱসায়ৰ প্ৰয়োজন জনাওক',
-      secondaryCta: 'আমি কি নিৰ্মাণ কৰোঁ চাওক',
-      triad: 'বুজোঁ। উন্নত কৰোঁ। নিৰ্মাণ কৰোঁ।',
+        'আমি বাস্তৱ ব্যৱসায়িক সমস্যা বুজি লওঁ, কামৰ পদ্ধতি সহজ কৰোঁ, আৰু তাৰ আধাৰত কাষ্টম চফটৱেৰ আৰু বুদ্ধিমান প্ৰণালী নিৰ্মাণ কৰোঁ।',
+      primaryCta: 'কথা আৰম্ভ কৰক',
+      secondaryCta: 'আমাৰ কাম চাওক',
+      triad: 'বুজোঁ · উন্নত কৰোঁ · নিৰ্মাণ কৰোঁ',
+      beforeLabel: 'আগতে',
+      afterLabel: 'পাছত',
+      beforeCaption:
+        'মেছেজত অৰ্ডাৰ, বেলেগ বেলেগ এক্সেল শ্বিট আৰু ফোনতে আবদ্ধ অনুমোদন।',
+      afterCaption:
+        'আপোনাৰ দলৰ কামৰ ধৰণ অনুযায়ী গঢ়া এটা শান্ত আৰু সংযুক্ত প্ৰণালী।',
+      sliderAriaLabel: 'আগৰ মেনুৱেল পদ্ধতি আৰু পাছৰ সংযুক্ত প্ৰণালীৰ তুলনা কৰক',
+      sliderHint: 'ড্ৰেগ কৰক বা কাড় চাবি ব্যৱহাৰ কৰক',
       visualCaption: 'বিচ্ছিন্ন প্ৰক্ৰিয়াসমূহ কেনেকৈ একেলগে সংযুক্ত হয় চাওক',
       visualConnected: 'সংযুক্ত প্ৰণালী',
       visualDisconnected: 'বিচ্ছিন্ন সঁজুলি',
@@ -740,10 +773,11 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
       ],
     },
     products: {
-      eyebrow: 'আমাৰ প্ৰডাক্টসমূহ',
-      heading: 'ধাৰণাক বাস্তৱ প্ৰডাক্টলৈ ৰূপান্তৰ।',
-      relationship: 'Ajasipo-এ ব্যৱসায়ৰ বাবে প্ৰযুক্তি নিৰ্মাণ কৰে। KARYO হৈছে তাৰ এটা উদাহৰণ।',
-      futureNote: 'ভৱিষ্যতৰ নতুন AJASIPO প্ৰডাক্টসমূহ ইয়াত যোগ দিয়া হ’ব।',
+      eyebrow: 'নিৰ্বাচিত কাম',
+      heading: 'এটা ষ্টুডিঅ’। বিভিন্ন ধৰণৰ সমাধান।',
+      relationship:
+        'KARYO হৈছে Ajasipo-এ নিৰ্মাণ কৰা এটা প্ৰডাক্ট — জটিল কাম-কাজ কেনেকৈ সহজ চফটৱেৰলৈ ৰূপান্তৰ কৰোঁ তাৰ এটা উদাহৰণ। ই আমাৰ সমগ্ৰ পৰিচয় নহয়।',
+      futureNote: 'নতুন ষ্টুডিঅ’ প্ৰডাক্টসমূহ ইয়াত ক্ৰমে যোগ দিয়া হ’ব।',
       items: [
         {
           id: 'karyo',
@@ -851,12 +885,13 @@ export const SITE_COPY: Record<AjasipoLang, SiteCopyV2> = {
       eyebrow: 'ব্যৱসায়িক অন্বেষণ',
       heading: 'কি কথাই আপোনাৰ ব্যৱসায় লেহেমীয়া কৰিছে আমাক জনাওক।',
       subtitle:
-        'আপোনাৰ কোনো কাৰিকৰী স্পেচিফিকেচন বা সম্পূৰ্ণ ধাৰণাৰ প্ৰয়োজন নাই। আপোনাৰ ব্যৱসায় কেনেকৈ চলে আৰু কি উন্নত কৰিব বিচাৰে কওক — আমি সম্ভাৱনা বুজাত সহায় কৰিম।',
-      voiceChip: 'কণ্ঠস্বৰ ব্যৱহাৰ (ঐচ্ছিক)',
-      textChip: 'বা লিখি জনাওক',
+        'কোনো কাৰিকৰী স্পেচিফিকেচনৰ প্ৰয়োজন নাই। ইংৰাজী বা অসমীয়াত লিখি — বা এটা চমু ভইচ নোট ৰেকৰ্ড কৰি — আপোনাৰ ব্যৱসায়ৰ বাস্তৱতা জনাওক।',
+      voiceChip: 'ভইচ নোট (ঐচ্ছিক)',
+      textChip: 'নিজৰ সুবিধা মতে লিখক',
       langChip: 'English আৰু অসমীয়া',
-      cta: 'ব্যৱসায়িক অন্বেষণ আৰম্ভ কৰক',
-      note: '৩–৫ মিনিট সময় · কোনো বাধ্যবাধকতা নাই · গোপনীয় তথ্য',
+      cta: 'নিৰ্দেশিত অন্বেষণ খোলক',
+      note: '৩–৫ মিনিট · কোনো বাধ্যবাধকতা নাই · গোপনীয় তথ্য',
+      emailPrefix: 'ইমেইল কৰিব বিচাৰে?',
     },
     finalCta: {
       heading: 'আপোনাৰ ব্যৱসায়ৰ বাবে সঁচাকৈ প্ৰয়োজনীয় কিবা এটা নিৰ্মাণ কৰোঁ আহক।',

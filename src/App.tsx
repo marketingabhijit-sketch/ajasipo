@@ -1,34 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { KaryoProvider, useKaryo } from './store/useKaryoStore';
-import { DesktopShell } from './components/layout/DesktopShell';
-import { MobileShell } from './components/layout/MobileShell';
-import { CommandPalette } from './components/layout/CommandPalette';
-import { InboxDrawer } from './components/layout/InboxDrawer';
-import { ToastStack } from './components/ui';
-import { LoginOnboarding } from './views/LoginOnboarding';
-import { OwnerDashboard } from './views/OwnerDashboard';
-import { ProjectsList } from './views/ProjectsList';
-import { ProjectDetails } from './views/ProjectDetails';
-import { VendorManagement } from './views/VendorManagement';
-import { ProcurementView } from './views/ProcurementView';
-import { DispatchTracker } from './views/DispatchTracker';
-import { DocumentsView } from './views/DocumentsView';
-import { FinanceLedgerView } from './views/FinanceLedgerView';
-import { ReportsView } from './views/ReportsView';
-import { NotificationsWhatsAppView } from './views/NotificationsWhatsAppView';
-import { TeamSettingsView } from './views/TeamSettingsView';
-import { KaryoIntroVideo } from './components/intro/KaryoIntroVideo';
-import { SupervisorHome } from './views/mobile/SupervisorHome';
-import { SmartDeliveryConfirm } from './views/mobile/SmartDeliveryConfirm';
-import { SupervisorDeliveries } from './views/mobile/SupervisorDeliveries';
-import { SupervisorUploads } from './views/mobile/SupervisorUploads';
-import { SupervisorUpdates } from './views/mobile/SupervisorUpdates';
 import { AjasipoSite } from './ajasipo/AjasipoSite';
 import { LanguageProvider } from './ajasipo/i18n/LanguageContext';
-import { DiscoverySurvey } from './ajasipo/survey/DiscoverySurvey';
-import { AdminDashboard } from './ajasipo/admin/AdminDashboard';
-import { BrandSystemShowcase } from './ajasipo/design/BrandSystemShowcase';
+
+const DiscoverySurvey = React.lazy(() =>
+  import('./ajasipo/survey/DiscoverySurvey').then((m) => ({ default: m.DiscoverySurvey }))
+);
+const AdminDashboard = React.lazy(() =>
+  import('./ajasipo/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const BrandSystemShowcase = React.lazy(() =>
+  import('./ajasipo/design/BrandSystemShowcase').then((m) => ({ default: m.BrandSystemShowcase }))
+);
+const KaryoLazyApp = React.lazy(() =>
+  import('./KaryoLazyApp').then((m) => ({ default: m.KaryoLazyApp }))
+);
 
 type AppRoute = 'studio' | 'start' | 'admin' | 'brand' | 'karyo';
 
@@ -54,93 +40,14 @@ const getInitialIntroFlag = () => {
   }
 };
 
-const KaryoAppInner: React.FC<{ initialIntro?: boolean }> = ({ initialIntro = false }) => {
-  const {
-    isAuthenticated,
-    isMobilePreview,
-    route,
-    mobileTab,
-    confirmingDispatchId,
-    quickModal,
-    setQuickModal,
-    navigate,
-    toasts,
-    dismissToast,
-  } = useKaryo();
-
-  const [introOpen, setIntroOpen] = React.useState(initialIntro || getInitialIntroFlag());
-
-  React.useEffect(() => {
-    const handler = () => setIntroOpen(true);
-    window.addEventListener('karyo:open-intro', handler);
-    return () => window.removeEventListener('karyo:open-intro', handler);
-  }, []);
-
-  React.useEffect(() => {
-    if (quickModal === 'new-po') navigate('procurement');
-    if (quickModal === 'new-project') navigate('projects');
-    if (quickModal === 'record-payment') navigate('finance');
-    if (quickModal === 'upload-doc') navigate('documents');
-  }, [quickModal, navigate]);
-
-  if (!isAuthenticated) {
-    return (
-      <>
-        <LoginOnboarding />
-        {introOpen && <KaryoIntroVideo onClose={() => setIntroOpen(false)} />}
-        <ToastStack toasts={toasts} onDismiss={dismissToast} />
-      </>
-    );
-  }
-
-  if (isMobilePreview) {
-    return (
-      <>
-        {confirmingDispatchId ? (
-          <SmartDeliveryConfirm />
-        ) : (
-          <MobileShell>
-            {mobileTab === 'home' && <SupervisorHome />}
-            {mobileTab === 'deliveries' && <SupervisorDeliveries />}
-            {mobileTab === 'uploads' && <SupervisorUploads />}
-            {mobileTab === 'updates' && <SupervisorUpdates />}
-          </MobileShell>
-        )}
-        <ToastStack toasts={toasts} onDismiss={dismissToast} />
-      </>
-    );
-  }
-
-  return (
-    <>
-      <DesktopShell>
-        {route === 'overview' && <OwnerDashboard />}
-        {route === 'projects' && (
-          <ProjectsList forceCreateModal={quickModal === 'new-project'} onModalClosed={() => setQuickModal(null)} />
-        )}
-        {route === 'project-detail' && <ProjectDetails />}
-        {route === 'vendors' && <VendorManagement />}
-        {route === 'procurement' && (
-          <ProcurementView forceCreateModal={quickModal === 'new-po'} onModalClosed={() => setQuickModal(null)} />
-        )}
-        {route === 'dispatch' && <DispatchTracker />}
-        {route === 'finance' && (
-          <FinanceLedgerView forcePayModal={quickModal === 'record-payment'} onModalClosed={() => setQuickModal(null)} />
-        )}
-        {route === 'documents' && (
-          <DocumentsView forceUploadModal={quickModal === 'upload-doc'} onModalClosed={() => setQuickModal(null)} />
-        )}
-        {route === 'reports' && <ReportsView />}
-        {route === 'notifications' && <NotificationsWhatsAppView />}
-        {route === 'settings' && <TeamSettingsView />}
-      </DesktopShell>
-      <CommandPalette />
-      <InboxDrawer />
-      {introOpen && <KaryoIntroVideo onClose={() => setIntroOpen(false)} />}
-      <ToastStack toasts={toasts} onDismiss={dismissToast} />
-    </>
-  );
-};
+const RouteFallback: React.FC = () => (
+  <div className="min-h-screen w-full bg-ajasipo-cream text-ajasipo-muted flex items-center justify-center">
+    <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em]">
+      <span className="w-2 h-2 rounded-full bg-ajasipo-teal animate-pulse" />
+      <span>Loading AJASIPO…</span>
+    </div>
+  </div>
+);
 
 export function App() {
   const [appRoute, setAppRoute] = useState<AppRoute>(resolveRoute);
@@ -192,33 +99,36 @@ export function App() {
 
   if (appRoute === 'karyo') {
     return (
-      <KaryoProvider>
-        <KaryoAppInner initialIntro={openIntroOnEnter} />
-      </KaryoProvider>
+      <Suspense fallback={<RouteFallback />}>
+        <KaryoLazyApp initialIntro={openIntroOnEnter} />
+      </Suspense>
     );
   }
 
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        {appRoute === 'studio' && (
-          <AjasipoSite
-            onOpenKaryo={handleOpenKaryo}
-            onOpenSurvey={() => navigateTo('/start', 'start')}
-          />
-        )}
-        {appRoute === 'start' && (
-          <DiscoverySurvey onGoHome={() => navigateTo('/', 'studio')} />
-        )}
-        {appRoute === 'admin' && (
-          <AdminDashboard
-            onGoHome={() => navigateTo('/', 'studio')}
-            onOpenSurvey={() => navigateTo('/start', 'start')}
-          />
-        )}
-        {appRoute === 'brand' && (
-          <BrandSystemShowcase onGoHome={() => navigateTo('/', 'studio')} />
-        )}
+        <Suspense fallback={<RouteFallback />}>
+          {appRoute === 'studio' && (
+            <AjasipoSite
+              onOpenKaryo={handleOpenKaryo}
+              onOpenSurvey={() => navigateTo('/start', 'start')}
+              onOpenBrand={() => navigateTo('/brand', 'brand')}
+            />
+          )}
+          {appRoute === 'start' && (
+            <DiscoverySurvey onGoHome={() => navigateTo('/', 'studio')} />
+          )}
+          {appRoute === 'admin' && (
+            <AdminDashboard
+              onGoHome={() => navigateTo('/', 'studio')}
+              onOpenSurvey={() => navigateTo('/start', 'start')}
+            />
+          )}
+          {appRoute === 'brand' && (
+            <BrandSystemShowcase onGoHome={() => navigateTo('/', 'studio')} />
+          )}
+        </Suspense>
       </LanguageProvider>
     </MotionConfig>
   );
