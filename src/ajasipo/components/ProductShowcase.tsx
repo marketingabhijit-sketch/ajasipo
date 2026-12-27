@@ -6,10 +6,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { AJASIPO_MOTION } from '../design/tokens';
 
 /**
- * ProductShowcase — Phone-readable KARYO showcase inside the calm #141D2E band.
- * - Defaults to the crisp mobile phone screen on small viewports (< 768px)
- *   so phone visitors never squint at a shrunk desktop dashboard.
- * - Includes a zoomed-in Budget vs. Paid card right above the preview.
+ * ProductShowcase — Framed as a consultancy CASE EXAMPLE inside #141D2E.
+ * Defaults to the crisp mobile phone app screen on small screens (< 768px)
+ * so phone visitors can read real screens clearly without squinting.
  */
 export const ProductShowcase: React.FC<{
   product: ProductEntry;
@@ -31,7 +30,6 @@ export const ProductShowcase: React.FC<{
 
   const [activeMediaId, setActiveMediaId] = useState<string>(pickDefaultId);
 
-  // If viewport starts narrow or user switches language while viewing mobile tab, stay readable
   useEffect(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       const target = lang === 'as' ? 'mobile-as' : 'mobile-home';
@@ -46,49 +44,51 @@ export const ProductShowcase: React.FC<{
 
   const activeMedia = product.media.find((m) => m.id === activeMediaId) ?? product.media[0];
 
-  const budgetCard =
+  const caseBrief =
     lang === 'as'
-      ? {
-          eyebrow: 'নমুনা ছবি · বাজেট বনাম পেমেণ্ট',
-          budgetLabel: 'মঞ্জুৰ বাজেট',
-          paidLabel: 'পৰিশোধ হ’ল',
-          dueLabel: 'বাকী থকা',
-          note: 'এটা দৃষ্টিতেই গম পাব — কিমান খৰচ হ’ল আৰু কিমান বাকী।',
-        }
-      : {
-          eyebrow: 'Zoomed preview · Budget vs. Paid',
-          budgetLabel: 'Approved Budget',
-          paidLabel: 'Paid So Far',
-          dueLabel: 'Balance Left',
-          note: 'See exactly what is approved, paid, and still remaining at a glance.',
-        };
+      ? [
+          {
+            label: 'সমস্যা',
+            text: 'অৰ্ডাৰ, চালান আৰু পেমেণ্ট ফোন কল, কাগজ আৰু বেলেগ এক্সেলত ছটিয়াই আছিল।',
+          },
+          {
+            label: 'আমাৰ পদ্ধতি',
+            text: 'প্ৰথমে চাইটৰ মানুহৰ কাম বুজি লৈ, সৰল ফোন-প্ৰথম অনুমোদন আৰু বিল-মিলোৱা ব্যৱস্থা সাজিলোঁ।',
+          },
+          {
+            label: 'ফলাফল',
+            text: 'ছাইটৰ কৰ্মীয়ে ইংৰাজী বা অসমীয়াত ফোনতে চালান নিশ্চিত কৰে — মালিকৰ ওচৰত স্পষ্ট খৰচৰ ছবি।',
+          },
+        ]
+      : [
+          {
+            label: 'Challenge',
+            text: 'Orders, delivery slips, and vendor bills were split across calls, paper pads, and Excel sheets.',
+          },
+          {
+            label: 'Our Approach',
+            text: 'Mapped how site supervisors and owners actually worked first, then built a calm approval and matching flow.',
+          },
+          {
+            label: 'Result',
+            text: 'Field staff confirm deliveries in English or অসমীয়া on their phone; owners see verified spend clearly.',
+          },
+        ];
 
   return (
-    <article className="space-y-7">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-2">
-        <div className="lg:col-span-7 space-y-3 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[12px] font-medium tracking-[0.1em] text-[#9DC1EC] uppercase">
-              {product.badge}
-            </span>
-            <span className="text-white/40" aria-hidden="true">·</span>
-            <span className="text-[13.5px] font-medium text-slate-200">{product.category}</span>
-          </div>
-
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h3
-              className="font-display text-[36px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-none text-white"
-              translate="no"
-            >
-              {product.name}
-            </h3>
-            <p className="text-[18px] sm:text-[20px] font-medium text-slate-200 leading-snug">
-              {product.tagline}
-            </p>
-          </div>
-
+    <article className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-1">
+        <div className="lg:col-span-7 space-y-2.5 min-w-0">
+          <p className="font-mono text-[12px] font-medium tracking-[0.1em] text-[#A8CAF0] uppercase">
+            {lang === 'as' ? 'কেছ উদাহৰণ · KARYO' : 'Case Example · KARYO'}
+          </p>
+          <h3 className="font-display text-[32px] sm:text-[42px] font-semibold tracking-[-0.025em] leading-[1.08] text-white" translate="no">
+            {product.name}
+          </h3>
           <p className="text-[15.5px] leading-[1.62] text-slate-200 max-w-[56ch]">
-            {product.description}
+            {lang === 'as'
+              ? 'ঠিকাদাৰ আৰু প্ৰকল্প-ভিত্তিক ব্যৱসায়ৰ বাবে আমি কেনেকৈ জটিল কাম সহজ চফটৱেৰলৈ সলনি কৰিলোঁ তাৰ এটা বাস্তৱ উদাহৰণ।'
+              : 'One example of how we turned messy project buying, site deliveries, and bill checking into calm software for contractors and growing businesses.'}
           </p>
         </div>
 
@@ -97,9 +97,9 @@ export const ProductShowcase: React.FC<{
             <button
               type="button"
               onClick={() => onLaunchDemo(false)}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#2553EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#EBF0F5] text-[#141D2E] text-[14.5px] font-semibold transition-colors whitespace-nowrap"
             >
-              {product.demoLabel}
+              {lang === 'as' ? 'নমুনা এপ চাওক' : 'Explore Prototype'}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
             {product.secondaryLabel && (
@@ -108,7 +108,7 @@ export const ProductShowcase: React.FC<{
                 onClick={() => onLaunchDemo(true)}
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-white/10 border border-white/25 text-white text-[14px] font-medium hover:bg-white/18 transition-colors whitespace-nowrap"
               >
-                <PlayCircle className="w-4 h-4 text-[#9DC1EC]" aria-hidden="true" />
+                <PlayCircle className="w-4 h-4 text-[#A8CAF0]" aria-hidden="true" />
                 {product.secondaryLabel}
               </button>
             )}
@@ -117,43 +117,19 @@ export const ProductShowcase: React.FC<{
         </div>
       </div>
 
-      {/* Zoomed-In Budget vs. Paid Card (crystal-clear on small phones!) */}
-      <div className="rounded-2xl bg-white text-[#161F2E] border border-white/15 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#2B4C7E]">
-            {budgetCard.eyebrow}
-          </span>
-          <span className="text-[13.5px] text-[#4A5568]">{budgetCard.note}</span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-3 sm:gap-5">
-          <div>
-            <p className="text-[12px] sm:text-[13px] text-[#4A5568]">{budgetCard.budgetLabel}</p>
-            <p className="text-[20px] sm:text-[28px] font-semibold text-[#161F2E] tnum mt-0.5">
-              ₹18.0L
+      {/* Clean Consultancy Challenge / Approach / Result Brief */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 border-y border-white/15 py-6">
+        {caseBrief.map((item) => (
+          <div key={item.label} className="space-y-1.5">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#A8CAF0]">
+              {item.label}
             </p>
+            <p className="text-[15px] leading-[1.6] text-slate-100">{item.text}</p>
           </div>
-          <div>
-            <p className="text-[12px] sm:text-[13px] text-[#4A5568]">{budgetCard.paidLabel}</p>
-            <p className="text-[20px] sm:text-[28px] font-semibold text-[#2A6F5B] tnum mt-0.5">
-              ₹11.4L
-            </p>
-          </div>
-          <div>
-            <p className="text-[12px] sm:text-[13px] text-[#4A5568]">{budgetCard.dueLabel}</p>
-            <p className="text-[20px] sm:text-[28px] font-semibold text-[#2B4C7E] tnum mt-0.5">
-              ₹6.6L
-            </p>
-          </div>
-        </div>
-
-        <div className="h-3 w-full rounded-full bg-[#EBF0F5] overflow-hidden flex" aria-hidden="true">
-          <div className="h-full bg-[#2A6F5B]" style={{ width: '63%' }} />
-          <div className="h-full bg-[#2B4C7E]/25" style={{ width: '37%' }} />
-        </div>
+        ))}
       </div>
 
-      {/* Screenshot Stage — defaults to crisp phone screen on mobile */}
+      {/* Readable Screenshot Stage — defaults to crisp phone app screen on mobile */}
       <div className="rounded-2xl bg-[#1E2B42] border border-white/12 overflow-hidden">
         <div className="px-4 sm:px-6 py-3.5 border-b border-white/12 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div
