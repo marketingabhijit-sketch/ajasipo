@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   Download,
-  Mail,
   Mic,
   RotateCcw,
   Share2,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SURVEY_COPY } from '../i18n/survey';
-import { STUDIO_CONTACT_EMAIL } from '../data';
 import { isBackendConfigured, submitDiscoveryInquiry, SubmitResult } from '../lib/backend';
 import { AjasipoMark, AjasipoWordmark } from '../components/AjasipoMark';
 import { LanguageToggle } from '../components/LanguageToggle';
@@ -451,18 +449,6 @@ export const DiscoverySurvey: React.FC<{ onGoHome: () => void }> = ({ onGoHome }
               )}
 
               <div className="mt-6 flex flex-wrap gap-2.5">
-                {submitResult.mode === 'unconfigured' && (
-                  <a
-                    href={`mailto:${STUDIO_CONTACT_EMAIL}?subject=${encodeURIComponent(
-                      `AJASIPO Brief — ${answers.businessName || answers.fullName}`
-                    )}&body=${encodeURIComponent(buildSummaryText)}`}
-                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#2B4C7E] text-white text-[14px] font-semibold hover:bg-[#1F3A63] transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                    {c.confirm.emailFallbackBtn}
-                  </a>
-                )}
-
                 <button
                   type="button"
                   onClick={handleCopySummary}

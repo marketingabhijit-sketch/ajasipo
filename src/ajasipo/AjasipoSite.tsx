@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Globe,
-  Mail,
   MessageSquareText,
   Mic,
+  Minus,
+  Plus,
 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { STUDIO_CONTACT_EMAIL } from './data';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from './i18n/LanguageContext';
 import { SITE_COPY } from './i18n/site';
 import { Navbar } from './components/Navbar';
@@ -23,7 +22,7 @@ interface AjasipoSiteProps {
   onOpenBrand?: () => void;
 }
 
-/** Quiet, dignified dual-part button — single consistent CTA label site-wide */
+/** Dual-part button — single consistent CTA label site-wide */
 const DualPillButton: React.FC<{
   label: string;
   onClick: () => void;
@@ -43,34 +42,6 @@ const DualPillButton: React.FC<{
   </button>
 );
 
-/** Crisp editorial rule bar with readable index markers */
-const SectionRuleHeader: React.FC<{
-  index: string;
-  label: string;
-  inverted?: boolean;
-}> = ({ index, label, inverted = false }) => (
-  <div
-    className={`flex items-center justify-between gap-4 pb-3.5 border-b font-mono text-[12px] sm:text-[12.5px] font-medium uppercase tracking-[0.09em] ${
-      inverted
-        ? 'border-white/20 text-[#A8CAF0]'
-        : 'border-[#DCE3EC] text-[#4A5568]'
-    }`}
-  >
-    <span className="inline-flex items-center gap-2 min-w-0">
-      <span
-        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-          inverted ? 'bg-[#A8CAF0]' : 'bg-[#2A6F5B]'
-        }`}
-        aria-hidden="true"
-      />
-      <span>{label}</span>
-    </span>
-    <span className={inverted ? 'text-slate-300 shrink-0' : 'text-[#4A5568] shrink-0'}>
-      {`{${index}}`}
-    </span>
-  </div>
-);
-
 export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
   onOpenKaryo,
   onOpenSurvey,
@@ -80,6 +51,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
   const t = SITE_COPY[lang];
   const prefersReduced = useReducedMotion();
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   useEffect(() => {
     document.title = t.metaTitle;
@@ -111,140 +83,180 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
   const copy =
     lang === 'as'
       ? {
-          eyebrow: 'ব্যৱসায়িক প্ৰযুক্তি পৰামৰ্শ',
-          headlineStart: 'আমি প্ৰথমে আপোনাৰ ',
-          headlineAccent: 'কাম-কাজ',
-          headlineEnd: ' বুজি লওঁ — তাৰ পাছতহে চফটৱেৰ।',
-          sub: 'আমি ব্যৱসায়ৰ মালিক আৰু ঠিকাদাৰৰ সৈতে বহি ক’ত সময় আৰু ধন নষ্ট হয় বিচাৰি উলিয়াওঁ। প্ৰথমে পদ্ধতি সহজ কৰোঁ, আৰু য’ত প্ৰয়োজন তাতহে সহজ এপ সাজোঁ।',
+          eyebrow: 'ভাৰতীয় ব্যৱসায় আৰু ঠিকাদাৰৰ বাবে প্ৰযুক্তি পৰামৰ্শ',
+          headline: 'ভঙা-ছিঙা প্ৰক্ৰিয়াৰ বাবে সময় আৰু ধন নষ্ট নকৰিব।',
+          subhead:
+            'কোনো চফটৱেৰৰ পৰামৰ্শ দিয়াৰ আগতে আমি আপোনাৰ কাম কেনেকৈ চলে সেইটো ঠিক কৰোঁ। প্ৰথমে পদ্ধতি সহজ কৰোঁ; য’ত সঁচাকৈ সহায় হয়, তাতেই মাত্ৰ সৰল সঁজুলি সাজোঁ।',
           secondary: 'আমি কেনেকৈ কাম কৰোঁ',
-          trust: 'প্ৰথম আলোচনা বিনামূলীয়া · ১ মিনিটত পঠাওক · গোপনীয় তথ্য',
-          heroCaption: 'বাস্তৱ কথা-বতৰাৰে আৰম্ভণি — কোনো জটিল বিক্ৰী ভাষণ নাই।',
-          howEyebrow: 'আমাৰ পদ্ধতি',
-          howTitle: 'তিনিটা শান্ত, বাস্তৱ ধাপ।',
-          howSub: 'কোনো ডাঙৰ খৰচৰ আগতে আমি প্ৰথমে আপোনাৰ দৈনন্দিন কাম বুজি লওঁ।',
+          trust: 'প্ৰথম আলোচনা বিনামূলীয়া · ১ মিনিট সময় · গোপনীয় তথ্য',
+          heroCaption: 'বাস্তৱ কথা-বতৰাৰে আৰম্ভণি।',
+
+          interestTitle: 'নতুন চফটৱেৰ কিনিলেই অগোছালো কাম ঠিক নহয়।',
+          interestParas: [
+            'বহু ব্যৱসায়ে ভাবে নতুন এটা এপ কিনিলেই সকলো সমস্যা শেষ হ’ব। কিন্তু আগৰ মেনুৱেল ধাপ, দুবাৰ টাইপ কৰা আৰু ছটিয়াই থকা বাৰ্তাবোৰ আগৰ দৰেই ৰৈ যায়, মাথোঁ এতিয়া তাৰ বাবে মাহে মাহে খৰচ বাঢ়ে।',
+            'মালিকসকলে সন্ধিয়া সময়ত এক্সেল মিলাই, অনুমোদনৰ বাবে ফোন কৰি আৰু একেটা প্ৰশ্নৰ উত্তৰ বাৰে বাৰে দি কটায়। ঠিকাদাৰে কাগজ-পত্ৰ আৰু পাহৰি যোৱা ফ’ল’-আপত নিজৰ কামৰ সময় হেৰুৱায়।',
+            'আমি প্ৰথমে আপোনাৰ দৈনন্দিন কাম-কাজ অধ্যয়ন কৰোঁ, ক’ত পলম হয় দেখুৱাওঁ আৰু পদ্ধতি সহজ কৰোঁ। তাৰ পাছতহে সিদ্ধান্ত লওঁ কোনো নতুন সঁজুলি সঁচাকৈ প্ৰয়োজন আছেনে নাই।',
+          ],
+          deskCaption: 'খাতা বহী, চালান আৰু দৈনিক হিচাপৰ বাস্তৱ ছবি।',
+
+          benefitsTitle: 'এই পদ্ধতিত আপুনি কি লাভ কৰে',
+          benefits: [
+            'বাৰে বাৰে কৰা মেনুৱেল কামৰ পৰা প্ৰতি সপ্তাহে সময় বচাওক',
+            'দুবাৰ লিখা বা হেৰাই যোৱা তথ্যৰ ভুল কমাওক',
+            'প্ৰমাণিত সমস্যা সমাধান কৰা সঁজুলিতহে ধন খৰচ কৰক',
+            'দলৰ বাবে সহজ আৰু স্পষ্ট কামৰ ধাপ বনাওক',
+            'অতিৰিক্ত জটিলতা নোহোৱাকৈ কামৰ পৰিসৰ বঢ়াওক',
+          ],
+
+          howTitle: 'আমি কেনেকৈ কাম কৰোঁ',
+          howSub:
+            'প্ৰথমে আপোনাৰ দৈনন্দিন কামৰ বিষয়ে কথা পাতোঁ। তাৰ পাছত প্ৰতিটো ধাপ নক্সা কৰি ক’ত পলম হয় দেখা পাওঁ। শূন্য খৰচৰ সহজ শুধৰণিৰে আৰম্ভ কৰি, য’ত প্ৰয়োজন তাতহে সৰল এপ যোগ দিওঁ।',
           howSteps: [
             {
               num: '01',
-              title: 'আপোনাৰ কাম অধ্যয়ন কৰোঁ',
-              desc: 'অৰ্ডাৰ, বিল, অনুমোদন আৰু ডেলিভাৰী আজি কেনেকৈ চলে — আপোনাৰ দলৰ লগত কথা পাতি স্পষ্ট ছবি বনাওঁ।',
+              title: 'কামৰ প্ৰকৃত ছবি বুজোঁ',
+              desc: 'অৰ্ডাৰ, বিল, অনুমোদন আৰু ডেলিভাৰী আজি কেনেকৈ চলে — আপোনাৰ দলৰ লগত বহি লিখি উলিয়াওঁ।',
             },
             {
               num: '02',
-              title: 'প্ৰথমে পদ্ধতি সহজ কৰোঁ',
-              desc: 'বহু সময় নতুন চফটৱেৰৰ প্ৰয়োজনেই নাথাকে। দুবাৰ টাইপ কৰা, ফোন ফ’ল’-আপ আৰু কাগজৰ জঞ্জাল কমাওঁ।',
+              title: 'শূন্য খৰচৰ শুধৰণিৰে আৰম্ভ কৰোঁ',
+              desc: 'অপ্ৰয়োজনীয় ধাপ, দুবাৰ এণ্ট্ৰি আৰু বাৰে বাৰে ফোন কৰা অভ্যাস আঁতৰাওঁ।',
             },
             {
               num: '03',
-              title: 'কেৱল উপযুক্ত সমাধান নিৰ্মাণ কৰোঁ',
-              desc: 'য’ত প্ৰযুক্তিয়ে সঁচাকৈ সহায় কৰে, তাত ইংৰাজী আৰু অসমীয়াত ফোনত সহজে চলা সৰল ব্যৱস্থা সাজোঁ।',
-            },
-          ],
-          deskCaption: 'খাতা বহী, চালান আৰু দৈনিক হিচাপ — বাস্তৱ ব্যৱসায়ৰ আধাৰত পৰামৰ্শ।',
-          scopeEyebrow: 'আমি ক’ত সহায় কৰোঁ',
-          scopeTitle: 'বেছিভাগ ব্যৱসায়ে আমাৰ ওচৰলৈ অহা ৪টা কাৰণ।',
-          scopeRows: [
-            {
-              num: '01',
-              problem: 'তথ্য সকলোতে ছটিয়াই থকা',
-              fix: 'অৰ্ডাৰ, বিল আৰু ষ্টক এটা স্পষ্ট ব্যৱস্থালৈ অনাৰ পৰিকল্পনা।',
-            },
-            {
-              num: '02',
-              problem: 'একেটা কথা দুবাৰ টাইপ কৰা',
-              fix: 'কাগজ, WhatsApp আৰু Excel-ৰ মাজত দুবাৰ এণ্ট্ৰি বন্ধ কৰা।',
-            },
-            {
-              num: '03',
-              problem: 'আপডেটৰ বাবে ফোন কৰি থকা',
-              fix: 'মালিক আৰু ছাইটৰ বাবে ফোনতে লগে লগে স্পষ্ট হিচাপ।',
+              title: 'য’ত প্ৰয়োজন তাতহে সৰল সঁজুলি সাজোঁ',
+              desc: 'আপোনাৰ দলে ইংৰাজী বা অসমীয়াত ফোনতে সহজে চলাব পৰা সমাধান নিৰ্মাণ কৰোঁ।',
             },
             {
               num: '04',
-              problem: 'কৰ্মীয়ে এপ ব্যৱহাৰ নকৰা',
-              fix: 'জটিল চফটৱেৰৰ সলনি সহজ, স্থানীয় ভাষাত চলা সঁজুলি।',
+              title: 'নিয়মীয়া সহায়তা',
+              desc: 'পৰিৱৰ্তনবোৰ যাতে দীৰ্ঘদিন কাম কৰে তাৰ বাবে আমি আপোনাৰ লগত থাকোঁ।',
             },
           ],
-          fieldTitle: 'কেৱল অফিচৰ মেজত নহয় — ছাইট আৰু গুদামৰ বাস্তৱতাৰ আধাৰত।',
-          fieldCaption1: 'ঠিকাদাৰ আৰু প্ৰকল্পৰ দৈনিক দায়িত্ব বুজি সমাধান।',
-          fieldCaption2: 'গুদাম আৰু দোকানৰ কৰ্মীয়ে ফোনৰ পৰাই সহজে চলায়।',
-          workEyebrow: 'আমাৰ কামৰ উদাহৰণ',
-          workTitle: 'এটা ব্যৱসায়িক সমস্যাৰ পৰা আমি কেনেকৈ সমাধান সাজিলোঁ।',
-          workSub: 'AJASIPO এটা পৰামৰ্শ আৰু নিৰ্মাণ ষ্টুডিঅ’ — আমি বিভিন্ন ব্যৱসায়ৰ বাবে ভিন্ন সমাধান গঢ়োঁ।',
-          contactEyebrow: 'আলোচনা আৰম্ভ কৰক',
-          contactTitle: 'আপোনাৰ ব্যৱসায়ত কিহে সময় নষ্ট কৰিছে আমাক জনাওক।',
-          contactSub: 'কোনো কাৰিকৰী শব্দ বা সাজু পৰিকল্পনা নালাগে। এটা চুটি ভইচ নোট পঠাওক বা সহজ ভাষাত লিখক — আমি নিজে শুনি উত্তৰ দিম।',
-          directLabel: 'পোনপটীয়া যোগাযোগ',
-          directTitle: 'ইমেইল কৰিব বিচাৰে নেকি?',
-          directSub: 'কোনো অট’মেটেড চেলছ মেইল নহয় — আমি পোনপটীয়াকৈ আপোনাৰ লগত কথা পাতোঁ।',
-          demoLink: 'KARYO উদাহৰণ চাওক',
+
+          fieldCaption1: 'ঠিকাদাৰ আৰু ছাইটৰ বাস্তৱ দায়িত্ব বুজি সমাধান।',
+          fieldCaption2: 'গুদাম আৰু ফিল্ডৰ কৰ্মীয়ে পোনপটীয়াকৈ ফোনত চলায়।',
+
+          workTitle: 'এটা ব্যৱসায়িক সমস্যাৰ পৰা নিৰ্মিত উদাহৰণ',
+          workSub:
+            'AJASIPO এটা পৰামৰ্শ ষ্টুডিঅ’। যেতিয়া কোনো ব্যৱসায়ত কাষ্টম চফটৱেৰৰ সঁচা প্ৰয়োজন হয়, আমি কেনেকৈ গঢ়োঁ তাৰ এটা উদাহৰণ হৈছে KARYO।',
+
+          actionTitle: 'প্ৰথম খোজটো লওক',
+          actionSub:
+            'আপোনাৰ আটাইতকৈ ডাঙৰ দৈনন্দিন সমস্যাটো কওক। সময় আৰু ধন ক’ত নষ্ট হৈছে বিচাৰি উলিয়াবলৈ আমি সহায় কৰিম। আৰম্ভ কৰিবলৈ কোনো চফটৱেৰ কিনিব নালাগে।',
+          actionDemo: 'KARYO উদাহৰণ চাওক',
+
+          faqTitle: 'সঘনাই সোধা প্ৰশ্ন',
+          faqs: [
+            {
+              q: 'আপোনালোকৰ সৈতে কাম কৰিবলৈ নতুন চফটৱেৰ কিনিব লাগিবনে?',
+              a: 'নালাগে। আমি আপোনাৰ বৰ্তমানৰ কামৰ পদ্ধতি উন্নত কৰি আৰম্ভ কৰোঁ, বহুসময়ত আপোনাৰ হাতত থকা সঁজুলিৰেই। য’ত প্ৰক্ৰিয়া সলনি কৰি সমাধান নহয়, তাতহে নতুন চফটৱেৰৰ পৰামৰ্শ দিওঁ।',
+            },
+            {
+              q: 'আপোনালোকে কোন ধৰণৰ ব্যৱসায়ত সহায় কৰে?',
+              a: 'আমি বহু ক্ষেত্ৰৰ ব্যৱসায়ৰ মালিক আৰু ঠিকাদাৰৰ সৈতে কাম কৰোঁ। বিশেষকৈ য’ত দৈনন্দিন কাম, সময়-সূচী, বিলিং বা যোগাযোগে ব্যৱসায় আগবঢ়াত বাধা দিছে।',
+            },
+            {
+              q: 'এই প্ৰক্ৰিয়াত কিমান সময় লাগে?',
+              a: 'প্ৰথম আলোচনাৰ পাছতেই আমি আপোনাক স্পষ্ট সময়সূচী দিম। মুঠ সময় আপোনাৰ ব্যৱসায়ৰ আকাৰ আৰু কামৰ জটিলতাৰ ওপৰত নিৰ্ভৰ কৰে।',
+            },
+            {
+              q: 'মোৰ দলে এই পৰিৱৰ্তনবোৰ ব্যৱহাৰ কৰিব পাৰিবনে?',
+              a: 'পাৰিব। আমি আপোনাৰ দলক প্ৰথমৰে পৰা জড়িত ৰাখোঁ যাতে প্ৰতিটো শুধৰণি তেওঁলোকৰ দৈনন্দিন অভ্যাসৰ লগত সহজে খাপ খায়।',
+            },
+            {
+              q: 'আৰম্ভ কৰিবলৈ কিমান খৰচ হয়?',
+              a: 'খৰচ আপোনাৰ প্ৰয়োজনীয়তাৰ পৰিসৰৰ ওপৰত নিৰ্ভৰ কৰে। আমি প্ৰথমে কথা পাতি অৱস্থাটো বুজি লওঁ, তাৰ পাছত কোনো কাম আৰম্ভ কৰাৰ আগতে স্পষ্ট প্ৰস্তাৱ দিওঁ।',
+            },
+          ],
         }
       : {
-          eyebrow: 'Business Technology Consultancy',
-          headlineStart: 'We fix how your ',
-          headlineAccent: 'business runs',
-          headlineEnd: ' — before recommending any software.',
-          sub: 'We sit with business owners and contractors to find where time and money leak each day. First we simplify the process; only where it truly helps do we build simple tools your team uses.',
+          eyebrow: 'Business technology consultancy for owners and contractors',
+          headline: 'Stop losing time and money to broken processes.',
+          subhead:
+            'We fix how your business runs before recommending any software. Our consultants sit down with you, simplify the daily process first, and build simple tools only where they help.',
           secondary: 'How we work',
-          trust: 'First conversation is free · English & অসমীয়া · Kept private',
-          heroCaption: 'Every engagement begins with listening — not a software pitch.',
-          howEyebrow: 'How We Work',
-          howTitle: 'Three calm, practical steps.',
-          howSub: 'Before you spend on any app or software, we understand your day-to-day reality.',
+          trust: 'First conversation is free · Takes 1 minute · Kept private',
+          heroCaption: 'Every job starts with listening to how your team runs today.',
+
+          interestTitle: 'Buying new software rarely fixes a messy process.',
+          interestParas: [
+            'Many businesses expect a new app to clear up daily headaches. Instead, the same manual steps, duplicate typing, and scattered WhatsApp threads continue inside a costlier tool that staff avoid.',
+            'Owners spend evenings matching Excel sheets, chasing approvals, and answering the same status calls. Contractors lose billable site hours to challan slips and missed follow-ups. Every new project adds more confusion.',
+            'We study how work moves through your business first, mark the exact delays, and redesign the steps so your team does less repeat work. Only after that do we decide whether a custom tool is worth building.',
+          ],
+          deskCaption: 'Real khata ledgers, challan books, and daily site paperwork.',
+
+          benefitsTitle: 'What changes when the process fits your team',
+          benefits: [
+            'Win back hours lost to repetitive manual work every week',
+            'Cut billing and order mistakes caused by duplicate or missing entries',
+            'Spend money only on tools that solve a verified problem',
+            'Give staff clear, simple steps they can follow right away',
+            'Take on more projects without adding daily confusion',
+          ],
+
+          howTitle: 'How we work',
+          howSub:
+            'We start by talking through your daily work. Then we map every step so delays and handoffs are plain to see. We begin with free process fixes and build custom tools only where they earn their place.',
           howSteps: [
             {
               num: '01',
-              title: 'Study how work runs today',
-              desc: 'We sit with you and your staff to trace how orders, bills, approvals, and deliveries actually move.',
+              title: 'Process review tailored to your trade',
+              desc: 'We trace how orders, bills, approvals, and site deliveries move across your actual team.',
             },
             {
               num: '02',
-              title: 'Simplify the process first',
-              desc: 'Often you do not need new software yet — just fewer follow-up calls, clearer ownership, and zero double entry.',
+              title: 'Clear visual workflow maps',
+              desc: 'Every delay and repeat step goes on one plain sheet your whole team can read.',
             },
             {
               num: '03',
-              title: 'Build only what fits your team',
-              desc: 'Where custom tools truly help, we build calm, phone-first systems in English and অসমীয়া.',
-            },
-          ],
-          deskCaption: 'Grounded in real ledgers, challan books, and daily site realities.',
-          scopeEyebrow: 'Where We Advise & Help',
-          scopeTitle: 'Four common problems businesses bring to us.',
-          scopeRows: [
-            {
-              num: '01',
-              problem: 'Everything is scattered',
-              fix: 'We bring orders, bills, and stock into one clear way of working.',
-            },
-            {
-              num: '02',
-              problem: 'Typing everything twice',
-              fix: 'We cut repeat entries across notebooks, WhatsApp, and Excel.',
-            },
-            {
-              num: '03',
-              problem: 'Calling around for updates',
-              fix: 'We give owners and supervisors a clear daily view on their phone.',
+              title: 'Fixes ranked by cost and impact',
+              desc: 'Start with changes that cost nothing. Build custom tools only where a clear gap remains.',
             },
             {
               num: '04',
-              problem: 'Apps your staff avoid',
-              fix: 'We replace confusing software with simple tools built around your team.',
+              title: 'Ongoing support after rollout',
+              desc: 'We stay available as your workload grows so improvements keep sticking.',
             },
           ],
-          fieldTitle: 'Built for real sites, stores, and teams — not boardroom slides.',
-          fieldCaption1: 'Practical advice shaped around Indian contractors and MSE owners.',
-          fieldCaption2: 'Simple enough for godown and field staff to use right from their phone.',
-          workEyebrow: 'Selected Engagement',
-          workTitle: 'One example of a system we built after studying the work.',
-          workSub: 'We are a consultancy first — KARYO is just one example of custom software shaped around a real operational problem.',
-          contactEyebrow: 'Start a Conversation',
-          contactTitle: 'Tell us what takes too much time in your business.',
-          contactSub: 'No technical language or finished plan needed. Record a quick voice note or write a few lines — we listen personally and reply with honest next steps.',
-          directLabel: 'Direct Contact',
-          directTitle: 'Prefer to write an email?',
-          directSub: 'No aggressive sales pitches or forced software subscriptions. Just a straight conversation about your work.',
-          demoLink: 'Open KARYO example',
+
+          fieldCaption1: 'Shaped around real Indian contractors and project owners.',
+          fieldCaption2: 'Simple enough for godown and site staff to run from their phone.',
+
+          workTitle: 'One example of what we built after studying the work',
+          workSub:
+            'AJASIPO is a consultancy first. KARYO is one example of custom software built when a real workflow needed its own tool.',
+
+          actionTitle: 'Take the first step',
+          actionSub:
+            'Tell us what slows your business down, and we will help trace where the time and money go. Start with a plain conversation by voice note or text.',
+          actionDemo: 'Explore KARYO example',
+
+          faqTitle: 'Frequently asked questions',
+          faqs: [
+            {
+              q: 'Do I need to buy new software to work with you?',
+              a: 'No. We start by improving your process, often using the tools you already have. We suggest new software only when a process change alone cannot fix the problem.',
+            },
+            {
+              q: 'What types of businesses do you help?',
+              a: 'We work with business owners and contractors across trades where daily operations, scheduling, billing, or team communication slow down growth.',
+            },
+            {
+              q: 'How long does the process take?',
+              a: 'The schedule depends on how large and complex your operations are. After our first conversation, we share a clear timeline before any work starts.',
+            },
+            {
+              q: 'Will my team be able to use the changes?',
+              a: 'Yes. We involve your staff while mapping the work so every change is plain, practical, and built around how they already work.',
+            },
+            {
+              q: 'How much does it cost to get started?',
+              a: 'The first conversation is free. Full project costs depend on scope, and you get a clear written proposal before anything begins.',
+            },
+          ],
         };
 
   const revealInitial = prefersReduced ? false : { opacity: 0, y: 12 };
@@ -271,7 +283,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
       />
 
       <main id="main">
-        {/* ═══ HERO — Human Consultancy Partnership (NOT a SaaS widget) ═══ */}
+        {/* ═══ HERO — Attention ═══ */}
         <section className="pt-24 sm:pt-30 pb-14 sm:pb-22">
           <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
@@ -281,7 +293,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 transition={{ duration: 0.42, ease: AJASIPO_MOTION.ease }}
                 className="lg:col-span-6 space-y-5 text-center lg:text-left"
               >
-                <p className="inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-[#2B4C7E]">
+                <p className="inline-flex items-center gap-2 text-[13px] font-medium text-[#2B4C7E]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2A6F5B]" aria-hidden="true" />
                   {copy.eyebrow}
                 </p>
@@ -289,17 +301,15 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 <h1
                   className={
                     lang === 'as'
-                      ? 'text-[29px] sm:text-[40px] lg:text-[46px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#161F2E] text-balance'
-                      : 'text-[32px] sm:text-[44px] lg:text-[48px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#161F2E] text-balance'
+                      ? 'text-[30px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.28] tracking-[-0.01em] text-[#161F2E] text-balance'
+                      : 'text-[34px] sm:text-[46px] lg:text-[52px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#161F2E] text-balance'
                   }
                 >
-                  {copy.headlineStart}
-                  <span className="text-[#2B4C7E]">{copy.headlineAccent}</span>
-                  {copy.headlineEnd}
+                  {copy.headline}
                 </h1>
 
                 <p className="text-[16px] sm:text-[17.5px] leading-[1.64] text-[#4A5568] max-w-[48ch] mx-auto lg:mx-0 text-pretty">
-                  {copy.sub}
+                  {copy.subhead}
                 </p>
 
                 <div className="pt-1 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3">
@@ -309,7 +319,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                     fullWidthMobile
                   />
                   <a
-                    href="#friction"
+                    href="#capabilities"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-12 px-6 rounded-full bg-white hover:bg-[#EBF0F5] border border-[#DCE3EC] text-[#161F2E] text-[14.5px] font-medium transition-colors whitespace-nowrap"
                   >
                     <span>{copy.secondary}</span>
@@ -335,7 +345,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                       alt={
                         lang === 'as'
                           ? 'ভাৰতীয় ব্যৱসায়ৰ মালিক আৰু ছাইট ইঞ্জিনিয়াৰে একেলগে ভৱনৰ নক্সা আৰু ফোন চাই আলোচনা কৰিছে'
-                          : 'Indian business owner and site engineer calmly reviewing plans and phone updates together'
+                          : 'Indian business owner and site engineer calmly reviewing plans together at a table'
                       }
                       className="w-full aspect-[4/3] object-cover object-[center_22%] block"
                     />
@@ -349,58 +359,37 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
           </div>
         </section>
 
-        {/* ═══ {01} HOW WE WORK — Advisory-Led Editorial Rows ═══ */}
+        {/* ═══ INTEREST — Honest Diagnosis + Benefits ═══ */}
         <section
           id="friction"
-          className="py-14 sm:py-22 bg-white border-y border-[#DCE3EC] scroll-mt-20"
+          className="py-16 sm:py-22 bg-white border-y border-[#DCE3EC] scroll-mt-20"
         >
-          <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-10">
-            <SectionRuleHeader index="01" label={copy.howEyebrow} />
-
+          <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-start">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="space-y-2.5">
-                  <h2
-                    className={
-                      lang === 'as'
-                        ? 'text-[26px] sm:text-[36px] font-semibold leading-[1.28] text-[#161F2E]'
-                        : 'text-[28px] sm:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#161F2E]'
-                    }
-                  >
-                    {copy.howTitle}
-                  </h2>
-                  <p className="text-[15.5px] leading-[1.6] text-[#4A5568] max-w-[50ch]">
-                    {copy.howSub}
-                  </p>
-                </div>
-
-                <div className="divide-y divide-[#DCE3EC] border-y border-[#DCE3EC]">
-                  {copy.howSteps.map((s) => (
-                    <motion.div
-                      key={s.num}
-                      initial={revealInitial}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={revealViewport}
-                      transition={{ duration: 0.36, ease: AJASIPO_MOTION.ease }}
-                      className="py-6 flex gap-4 sm:gap-6 items-start"
-                    >
-                      <span className="font-mono text-[13px] font-semibold text-[#2B4C7E] pt-1 shrink-0">
-                        {s.num}
-                      </span>
-                      <div className="space-y-1.5 min-w-0">
-                        <h3 className="text-[19px] sm:text-[21px] font-semibold text-[#161F2E] leading-snug">
-                          {s.title}
-                        </h3>
-                        <p className="text-[15px] leading-[1.62] text-[#4A5568] max-w-[54ch]">
-                          {s.desc}
-                        </p>
-                      </div>
-                    </motion.div>
+              <motion.div
+                initial={revealInitial}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={revealViewport}
+                transition={{ duration: 0.4, ease: AJASIPO_MOTION.ease }}
+                className="lg:col-span-7 space-y-5"
+              >
+                <h2
+                  className={
+                    lang === 'as'
+                      ? 'text-[26px] sm:text-[36px] font-semibold leading-[1.28] text-[#161F2E]'
+                      : 'text-[28px] sm:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#161F2E]'
+                  }
+                >
+                  {copy.interestTitle}
+                </h2>
+                <div className="space-y-4 text-[16px] leading-[1.68] text-[#4A5568] max-w-[58ch]">
+                  {copy.interestParas.map((p, i) => (
+                    <p key={i}>{p}</p>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-5 lg:pt-2">
+              <div className="lg:col-span-5 space-y-6">
                 <figure className="space-y-2.5">
                   <div className="rounded-2xl overflow-hidden border border-[#DCE3EC] bg-[#F4F6F9]">
                     <img
@@ -408,7 +397,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                       alt={
                         lang === 'as'
                           ? 'খাতা বহী, চালানৰ বান্ডিল, কেলকুলেটৰ, ফোন আৰু চাহৰ কাপেৰে ভৰা ঠিকাদাৰৰ মেজ'
-                          : 'Indian contractor desk with open account ledger, twine-tied challan books, calculator, and chai cup'
+                          : 'Indian contractor desk with open ledger, twine-tied challan books, calculator, and chai cup'
                       }
                       loading="lazy"
                       className="w-full aspect-[4/3] object-cover object-center block"
@@ -420,113 +409,114 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 </figure>
               </div>
             </div>
+
+            {/* Key Benefits — clean flat hairline list */}
+            <div className="pt-8 border-t border-[#DCE3EC] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <h3 className="lg:col-span-4 text-[21px] sm:text-[24px] font-semibold text-[#161F2E] leading-snug">
+                {copy.benefitsTitle}
+              </h3>
+              <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                {copy.benefits.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-start gap-3 text-[15.5px] leading-[1.55] text-[#161F2E]"
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full bg-[#2A6F5B] mt-2 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* ═══ {02} WHERE WE ADVISE & HELP — Clean Scannable Ledger ═══ */}
+        {/* ═══ DESIRE — How We Work + What Our Consultancy Covers ═══ */}
         <section
           id="capabilities"
-          className="py-14 sm:py-22 bg-[#F4F6F9] scroll-mt-20"
+          className="py-16 sm:py-22 bg-[#F4F6F9] scroll-mt-20"
         >
-          <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-10">
-            <SectionRuleHeader index="02" label={copy.scopeEyebrow} />
-
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-12">
+            <div className="max-w-[680px] space-y-3">
               <h2
                 className={
                   lang === 'as'
-                    ? 'text-[26px] sm:text-[36px] font-semibold leading-[1.28] text-[#161F2E] max-w-[24ch]'
-                    : 'text-[28px] sm:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#161F2E] max-w-[24ch]'
+                    ? 'text-[26px] sm:text-[36px] font-semibold leading-[1.28] text-[#161F2E]'
+                    : 'text-[28px] sm:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#161F2E]'
                 }
               >
-                {copy.scopeTitle}
+                {copy.howTitle}
               </h2>
-              <button
-                type="button"
-                onClick={onOpenSurvey}
-                className="self-start lg:self-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#2B4C7E] hover:underline whitespace-nowrap"
-              >
-                <span>{primaryLabel}</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <p className="text-[16px] leading-[1.64] text-[#4A5568]">
+                {copy.howSub}
+              </p>
             </div>
 
-            {/* Clean Editorial Problem → Advisory Help Table */}
             <div className="rounded-2xl bg-white border border-[#DCE3EC] divide-y divide-[#DCE3EC] overflow-hidden">
-              {copy.scopeRows.map((row) => (
+              {copy.howSteps.map((step) => (
                 <div
-                  key={row.num}
-                  className="px-5 sm:px-7 py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline"
+                  key={step.num}
+                  className="px-5 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
                 >
                   <div className="md:col-span-5 flex items-baseline gap-3.5 min-w-0">
-                    <span className="font-mono text-[12.5px] font-semibold text-[#2B4C7E] shrink-0">
-                      {row.num}
+                    <span className="font-mono text-[13px] font-semibold text-[#2B4C7E] shrink-0">
+                      {step.num}
                     </span>
-                    <h3 className="text-[18px] sm:text-[19px] font-semibold text-[#161F2E] leading-snug">
-                      {row.problem}
+                    <h3 className="text-[18.5px] font-semibold text-[#161F2E] leading-snug">
+                      {step.title}
                     </h3>
                   </div>
-
-                  <div className="md:col-span-7 flex items-baseline gap-2.5 pl-8 md:pl-0">
-                    <ArrowRight className="w-4 h-4 text-[#2A6F5B] shrink-0 translate-y-[2px]" aria-hidden="true" />
-                    <p className="text-[15px] leading-[1.58] text-[#4A5568]">
-                      {row.fix}
-                    </p>
-                  </div>
+                  <p className="md:col-span-7 text-[15px] leading-[1.6] text-[#4A5568] pl-8 md:pl-0">
+                    {step.desc}
+                  </p>
                 </div>
               ))}
             </div>
 
-            {/* Grounded Field Reality Pair */}
-            <div className="space-y-4 pt-2">
-              <p className="text-[16px] sm:text-[17px] font-semibold text-[#161F2E]">
-                {copy.fieldTitle}
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
-                  <img
-                    src="/assets/ajasipo/studio-hero.jpg"
-                    alt={
-                      lang === 'as'
-                        ? 'এগৰাকী অভিজ্ঞ ভাৰতীয় চিভিল ঠিকাদাৰে নিৰ্মাণস্থলীত হেলমেট আৰু নক্সা লৈ কামৰ পৰিদৰ্শন কৰিছে'
-                        : 'Indian civil contractor holding a safety helmet and rolled building plan on site'
-                    }
-                    loading="lazy"
-                    className="w-full aspect-[16/10] object-cover object-[center_20%] block"
-                  />
-                  <figcaption className="px-5 py-3.5 text-[14px] text-[#4A5568]">
-                    {copy.fieldCaption1}
-                  </figcaption>
-                </figure>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
+                <img
+                  src="/assets/ajasipo/studio-hero.jpg"
+                  alt={
+                    lang === 'as'
+                      ? 'এগৰাকী অভিজ্ঞ ভাৰতীয় চিভিল ঠিকাদাৰে নিৰ্মাণস্থলীত হেলমেট আৰু নক্সা লৈ কামৰ পৰিদৰ্শন কৰিছে'
+                      : 'Indian civil contractor holding a safety helmet and rolled building plan on site'
+                  }
+                  loading="lazy"
+                  className="w-full aspect-[16/10] object-cover object-[center_20%] block"
+                />
+                <figcaption className="px-5 py-3.5 text-[14px] text-[#4A5568]">
+                  {copy.fieldCaption1}
+                </figcaption>
+              </figure>
 
-                <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
-                  <img
-                    src="/assets/ajasipo/mobile-field.jpg"
-                    alt={
-                      lang === 'as'
-                        ? 'গুদাম চুপাৰভাইজাৰে চিমেণ্টৰ বস্তাৰ কাষত ফোনত দৈনিক তথ্য পৰীক্ষা কৰিছে'
-                        : 'Indian godown supervisor checking updates on a smartphone beside cement sacks'
-                    }
-                    loading="lazy"
-                    className="w-full aspect-[16/10] object-cover object-[center_20%] block"
-                  />
-                  <figcaption className="px-5 py-3.5 text-[14px] text-[#4A5568]">
-                    {copy.fieldCaption2}
-                  </figcaption>
-                </figure>
-              </div>
+              <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
+                <img
+                  src="/assets/ajasipo/mobile-field.jpg"
+                  alt={
+                    lang === 'as'
+                      ? 'গুদাম চুপাৰভাইজাৰে চিমেণ্টৰ বস্তাৰ কাষত ফোনত দৈনিক তথ্য পৰীক্ষা কৰিছে'
+                      : 'Indian godown supervisor checking updates on a smartphone beside cement sacks'
+                  }
+                  loading="lazy"
+                  className="w-full aspect-[16/10] object-cover object-[center_20%] block"
+                />
+                <figcaption className="px-5 py-3.5 text-[14px] text-[#4A5568]">
+                  {copy.fieldCaption2}
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
-        {/* ═══ {03} CASE EXAMPLE: KARYO (Consultancy Proof, Not Storefront) ═══ */}
+        {/* ═══ PROOF — Case Example: KARYO (Replaces Unverified Testimonials) ═══ */}
         <section
           id="work"
-          className="py-14 sm:py-22 bg-[#141D2E] text-white scroll-mt-20"
+          className="py-16 sm:py-22 bg-[#141D2E] text-white scroll-mt-20"
         >
           <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-8">
-            <SectionRuleHeader index="03" label={copy.workEyebrow} inverted />
-
             <div className="max-w-2xl space-y-2.5">
               <h2
                 className={
@@ -552,94 +542,125 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
           </div>
         </section>
 
-        {/* ═══ {04} START A CONVERSATION — Warm Personal Consultancy Close ═══ */}
+        {/* ═══ ACTION — Single Clear Path (No Email ID) ═══ */}
         <section
           id="contact"
-          className="py-14 sm:py-22 bg-[#F4F6F9] scroll-mt-20"
+          className="py-16 sm:py-22 bg-white border-b border-[#DCE3EC] scroll-mt-20"
         >
-          <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 space-y-8">
-            <SectionRuleHeader index="04" label={copy.contactEyebrow} />
+          <div className="w-full max-w-[820px] mx-auto px-5 sm:px-8">
+            <div className="rounded-2xl bg-[#F4F6F9] border border-[#DCE3EC] p-7 sm:p-11 text-center space-y-5">
+              <h2
+                className={
+                  lang === 'as'
+                    ? 'text-[26px] sm:text-[36px] font-semibold leading-[1.28] text-[#161F2E] text-balance'
+                    : 'text-[28px] sm:text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#161F2E] text-balance'
+                }
+              >
+                {copy.actionTitle}
+              </h2>
+              <p className="text-[16px] leading-[1.64] text-[#4A5568] max-w-[52ch] mx-auto">
+                {copy.actionSub}
+              </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-7 rounded-2xl bg-white border border-[#DCE3EC] p-6 sm:p-9 flex flex-col justify-between gap-6">
-                <div className="space-y-3.5">
-                  <h2
-                    className={
-                      lang === 'as'
-                        ? 'text-[26px] sm:text-[34px] font-semibold leading-[1.28] text-[#161F2E]'
-                        : 'text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#161F2E]'
-                    }
-                  >
-                    {copy.contactTitle}
-                  </h2>
-                  <p className="text-[15.5px] leading-[1.62] text-[#4A5568] max-w-[48ch]">
-                    {copy.contactSub}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[13.5px] font-medium text-[#161F2E]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Mic className="w-4 h-4 text-[#2A6F5B]" /> {t.discoveryCta.voiceChip}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MessageSquareText className="w-4 h-4 text-[#2B4C7E]" /> {t.discoveryCta.textChip}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Globe className="w-4 h-4 text-[#2A6F5B]" /> {t.discoveryCta.langChip}
-                    </span>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-[#161F2E]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Mic className="w-4 h-4 text-[#2A6F5B]" /> {t.discoveryCta.voiceChip}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MessageSquareText className="w-4 h-4 text-[#2B4C7E]" /> {t.discoveryCta.textChip}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe className="w-4 h-4 text-[#2A6F5B]" /> {t.discoveryCta.langChip}
+                </span>
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <DualPillButton
+                  label={primaryLabel}
+                  onClick={onOpenSurvey}
+                  fullWidthMobile
+                />
+                <button
+                  type="button"
+                  onClick={() => onOpenKaryo(false)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-12 px-6 rounded-full bg-white hover:bg-[#EBF0F5] border border-[#DCE3EC] text-[#161F2E] text-[14.5px] font-medium transition-colors whitespace-nowrap"
+                >
+                  <span>{copy.actionDemo}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#2B4C7E]" aria-hidden="true" />
+                </button>
+              </div>
+
+              <p className="text-[13.5px] font-medium text-[#4A5568]">{copy.trust}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══ FAQ — Objection Handling ═══ */}
+        <section id="faq" className="py-16 sm:py-22 bg-[#F4F6F9] scroll-mt-20">
+          <div className="w-full max-w-[820px] mx-auto px-5 sm:px-8 space-y-8">
+            <h2
+              className={
+                lang === 'as'
+                  ? 'text-[26px] sm:text-[34px] font-semibold leading-[1.28] text-[#161F2E]'
+                  : 'text-[28px] sm:text-[36px] font-semibold leading-[1.16] tracking-[-0.02em] text-[#161F2E]'
+              }
+            >
+              {copy.faqTitle}
+            </h2>
+
+            <div className="rounded-2xl bg-white border border-[#DCE3EC] divide-y divide-[#DCE3EC] overflow-hidden">
+              {copy.faqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4C7E]"
+                    >
+                      <span className="text-[16.5px] sm:text-[17.5px] font-semibold text-[#161F2E] leading-snug">
+                        {item.q}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? 'bg-[#161F2E] border-[#161F2E] text-white'
+                            : 'bg-[#F4F6F9] border-[#C5D0DF] text-[#4A5568]'
+                        }`}
+                      >
+                        {isOpen ? (
+                          <Minus className="w-3.5 h-3.5" />
+                        ) : (
+                          <Plus className="w-3.5 h-3.5" />
+                        )}
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+                          transition={{ duration: 0.2, ease: AJASIPO_MOTION.ease }}
+                          className="overflow-hidden"
+                        >
+                          <p className="px-5 sm:px-7 pb-6 text-[15px] leading-[1.64] text-[#4A5568] max-w-[64ch]">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#EBF0F5]">
-                  <DualPillButton
-                    label={primaryLabel}
-                    onClick={onOpenSurvey}
-                    fullWidthMobile
-                  />
-                  <span className="text-[13.5px] font-medium text-[#4A5568]">
-                    {copy.trust}
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 rounded-2xl bg-[#EBF0F5] border border-[#DCE3EC] p-6 sm:p-9 flex flex-col justify-between gap-6">
-                <div className="space-y-2.5">
-                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#2B4C7E]">
-                    {copy.directLabel}
-                  </p>
-                  <h3 className="text-[22px] sm:text-[24px] font-semibold leading-[1.24] text-[#161F2E]">
-                    {copy.directTitle}
-                  </h3>
-                  <p className="text-[14.5px] leading-[1.6] text-[#4A5568]">
-                    {copy.directSub}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-2.5">
-                  <a
-                    href={`mailto:${STUDIO_CONTACT_EMAIL}`}
-                    className="inline-flex items-center justify-between h-12 px-5 rounded-full bg-white border border-[#DCE3EC] hover:border-[#2B4C7E] text-[#161F2E] text-[14.5px] font-medium transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2 min-w-0 truncate">
-                      <Mail className="w-4 h-4 text-[#2B4C7E] shrink-0" />
-                      <span className="truncate">{STUDIO_CONTACT_EMAIL}</span>
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#4A5568] shrink-0" aria-hidden="true" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => onOpenKaryo(false)}
-                    className="inline-flex items-center justify-between h-12 px-5 rounded-full bg-transparent border border-[#C5D0DF] hover:bg-white text-[#161F2E] text-[14.5px] font-medium transition-colors"
-                  >
-                    <span>{copy.demoLink}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#2B4C7E] shrink-0" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>
       </main>
 
-      {/* Clean Minimal Footer */}
+      {/* Minimal Footer — No Email ID */}
       <footer className="bg-white border-t border-[#DCE3EC] py-7 sm:py-9">
         <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[#4A5568]">
           <div className="flex items-center gap-4">
@@ -653,18 +674,14 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
           >
             <a href="#friction" className="hover:text-[#161F2E] transition-colors">
-              {copy.howEyebrow}
+              {t.nav.solutions}
             </a>
             <a href="#capabilities" className="hover:text-[#161F2E] transition-colors">
-              {copy.scopeEyebrow}
+              {copy.howTitle}
             </a>
-            <button
-              type="button"
-              onClick={() => onOpenKaryo(false)}
-              className="hover:text-[#161F2E] transition-colors"
-            >
-              KARYO
-            </button>
+            <a href="#faq" className="hover:text-[#161F2E] transition-colors">
+              FAQ
+            </a>
             <button
               type="button"
               onClick={onOpenSurvey}
@@ -683,7 +700,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
         </div>
       </footer>
 
-      {/* Small Sticky Mobile Contact Pill */}
+      {/* Sticky Mobile CTA */}
       {showStickyCta && (
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pt-2 pointer-events-none">
           <div className="flex justify-center pointer-events-auto">
