@@ -10,3 +10,4 @@ export {
   type HeroVideoBackdropProps,
   type HeroFilmBeat,
 } from './HeroVideoBackdrop';
+export { CapabilityVisualMap } from './CapabilityVisualMap';

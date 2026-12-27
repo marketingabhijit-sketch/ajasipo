@@ -1,34 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* AJASIPO Business Technology & Innovation Studio — Monograph Editorial Identity */
-  --color-ajasipo-cream: #F4F1EA;
-  --color-ajasipo-paper: #EAE5DA;
-  --color-ajasipo-surface: #FCFAF6;
-  --color-ajasipo-ink: #141413;
-  --color-ajasipo-ink-soft: #1E1E1C;
-  --color-ajasipo-stone: #4B4944;
-  --color-ajasipo-muted: #6E6A61;
-  --color-ajasipo-line: #D8D2C5;
-  --color-ajasipo-line-strong: #BEB6A6;
-  --color-ajasipo-signal: #C8431F;
-  --color-ajasipo-signal-dark: #A63415;
-  --color-ajasipo-signal-soft: #F9EAE5;
-  --color-ajasipo-forest: #1E4D3B;
-  --color-ajasipo-forest-soft: #E6F0EC;
-  /* Legacy aliases mapped harmoniously so sub-pages stay clean until Phase 2 rollout */
-  --color-ajasipo-teal: #1E4D3B;
-  --color-ajasipo-teal-dark: #163A2C;
-  --color-ajasipo-teal-light: #2B6A52;
-  --color-ajasipo-teal-soft: #E6F0EC;
-  --color-ajasipo-teal-border: #B9D1C7;
-  --color-ajasipo-terracotta: #C8431F;
-  --color-ajasipo-terracotta-soft: #F9EAE5;
-  --color-ajasipo-emerald: #1E4D3B;
-  --color-ajasipo-emerald-soft: #E6F0EC;
-  --color-ajasipo-cobalt: #1E4D3B;
-  --color-ajasipo-cobalt-dark: #163A2C;
-  --color-ajasipo-cobalt-soft: #E6F0EC;
+  /* AJASIPO — Calm Executive Slate-White & Muted Navy Identity */
+  --color-ajasipo-void: #141D2E;
+  --color-ajasipo-navy: #1E2B42;
+  --color-ajasipo-plum: #2B4C7E;
+  --color-ajasipo-cream: #F4F6F9;
+  --color-ajasipo-paper: #EBF0F5;
+  --color-ajasipo-surface: #FFFFFF;
+  --color-ajasipo-ink: #161F2E;
+  --color-ajasipo-ink-soft: #1E2B42;
+  --color-ajasipo-stone: #4A5568;
+  --color-ajasipo-muted: #64748B;
+  --color-ajasipo-line: #DCE3EC;
+  --color-ajasipo-line-strong: #C5D0DF;
+  --color-ajasipo-violet: #2B4C7E;
+  --color-ajasipo-violet-dark: #1F3A63;
+  --color-ajasipo-violet-light: #4A6FA5;
+  --color-ajasipo-violet-soft: #EBF0F7;
+  --color-ajasipo-signal: #2B4C7E;
+  --color-ajasipo-signal-dark: #1F3A63;
+  --color-ajasipo-signal-soft: #EBF0F7;
+  --color-ajasipo-forest: #2A6F5B;
+  --color-ajasipo-forest-soft: #E8F3EF;
+  /* Semantic aliases */
+  --color-ajasipo-teal: #2A6F5B;
+  --color-ajasipo-teal-dark: #1E5445;
+  --color-ajasipo-teal-light: #3D8B74;
+  --color-ajasipo-teal-soft: #E8F3EF;
+  --color-ajasipo-teal-border: #BBD8CF;
+  --color-ajasipo-terracotta: #B8533A;
+  --color-ajasipo-terracotta-soft: #FAEEEA;
+  --color-ajasipo-emerald: #2A6F5B;
+  --color-ajasipo-emerald-soft: #E8F3EF;
+  --color-ajasipo-cobalt: #2B4C7E;
+  --color-ajasipo-cobalt-dark: #1F3A63;
+  --color-ajasipo-cobalt-soft: #EBF0F7;
 
   /* KARYO Architectural Neutral System (v1.0 — preserved untouched) */
   --color-karyo-obsidian: #0F172A;
@@ -69,12 +76,12 @@
   --color-finance-verified: #0F172A;
   --color-finance-paid: #059669;
 
-  /* Typography */
-  --font-serif: "Instrument Serif", "Noto Sans Assamese", Georgia, serif;
-  --font-display: "Space Grotesk", "Noto Sans Assamese", Inter, system-ui, sans-serif;
-  --font-sans: Inter, "Noto Sans Assamese", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  /* Typography — Clean medium-weight Manrope paired with Noto Sans Assamese */
+  --font-serif: "Manrope", "Noto Sans Assamese", system-ui, sans-serif;
+  --font-display: "Manrope", "Noto Sans Assamese", system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans Assamese", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-assamese: "Noto Sans Assamese", "Noto Sans Bengali", Inter, sans-serif;
+  --font-assamese: "Noto Sans Assamese", "Noto Sans Bengali", "Manrope", sans-serif;
 
   /* Shadows */
   --shadow-popover: 0 4px 16px rgba(17, 18, 20, 0.08), 0 1px 3px rgba(17, 18, 20, 0.05);
@@ -91,20 +98,21 @@
 }
 
 :root {
-  --ajasipo-canvas: #F4F1EA;
-  --ajasipo-paper: #EAE5DA;
-  --ajasipo-surface: #FCFAF6;
-  --ajasipo-ink: #141413;
-  --ajasipo-stone: #4B4944;
-  --ajasipo-muted: #6E6A61;
-  --ajasipo-line: #D8D2C5;
-  --ajasipo-signal: #C8431F;
-  --ajasipo-forest: #1E4D3B;
-  --ajasipo-teal: #1E4D3B;
-  --ajasipo-teal-dark: #163A2C;
-  --ajasipo-teal-soft: #E6F0EC;
-  --ajasipo-terracotta: #C8431F;
-  --ajasipo-emerald: #1E4D3B;
+  --ajasipo-canvas: #F4F6F9;
+  --ajasipo-navy: #141D2E;
+  --ajasipo-paper: #EBF0F5;
+  --ajasipo-surface: #FFFFFF;
+  --ajasipo-ink: #161F2E;
+  --ajasipo-stone: #4A5568;
+  --ajasipo-muted: #64748B;
+  --ajasipo-line: #DCE3EC;
+  --ajasipo-signal: #2B4C7E;
+  --ajasipo-forest: #2A6F5B;
+  --ajasipo-teal: #2A6F5B;
+  --ajasipo-teal-dark: #1E5445;
+  --ajasipo-teal-soft: #E8F3EF;
+  --ajasipo-terracotta: #B8533A;
+  --ajasipo-emerald: #2A6F5B;
 }
 
 @layer base {
@@ -122,14 +130,19 @@
     cursor: pointer;
   }
 
+  select option {
+    color: #161f2e;
+    background-color: #ffffff;
+  }
+
   html {
-    font-family: 'Inter', 'Noto Sans Assamese', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', 'Noto Sans Assamese', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     color: var(--ajasipo-ink);
     background-color: var(--ajasipo-canvas);
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
-    -webkit-tap-highlight-color: rgba(200, 67, 31, 0.14);
+    -webkit-tap-highlight-color: rgba(43, 76, 126, 0.14);
   }
 
   /* Assamese script needs generous line-height so conjuncts/vowel signs never collide */
@@ -193,8 +206,8 @@
   /* Subtle architectural drafting grid */
   .ajasipo-grid {
     background-image:
-      linear-gradient(to right, rgba(17, 18, 20, 0.042) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 18, 20, 0.042) 1px, transparent 1px);
+      linear-gradient(to right, rgba(22, 31, 46, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 31, 46, 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .ajasipo-grid-dark {

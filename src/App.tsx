@@ -41,10 +41,10 @@ const getInitialIntroFlag = () => {
 };
 
 const RouteFallback: React.FC = () => (
-  <div className="min-h-screen w-full bg-ajasipo-cream text-ajasipo-muted flex items-center justify-center">
-    <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em]">
-      <span className="w-2 h-2 rounded-full bg-ajasipo-teal animate-pulse" />
-      <span>Loading AJASIPO…</span>
+  <div className="min-h-screen w-full bg-[#F4F6F9] text-[#4A5568] flex items-center justify-center">
+    <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] text-[#4A5568]">
+      <span className="w-2 h-2 rounded-full bg-[#2B4C7E] animate-pulse" />
+      <span>Loading ajasipo…</span>
     </div>
   </div>
 );

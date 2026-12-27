@@ -10,8 +10,8 @@ export interface RecordedVoiceNote {
   sizeBytes: number;
 }
 
-const MAX_DURATION_SEC = 300; // 5 minutes max per discovery voice note
-const MAX_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB hard cap
+const MAX_DURATION_SEC = 300;
+const MAX_SIZE_BYTES = 15 * 1024 * 1024;
 
 const MIME_CANDIDATES = [
   'audio/webm;codecs=opus',
@@ -45,37 +45,37 @@ const formatBytes = (bytes: number) => {
 
 const COPY = {
   en: {
-    badge: 'Optional voice note · Record only',
-    title: 'Prefer to explain in your own words?',
+    badge: 'Voice note · Fastest way on phone',
+    title: 'Just tap and speak in your own words',
     subtitle:
-      'Record a quick audio note (up to 5 minutes) in English, Assamese, or mixed language. Our team listens directly—no automated transcription.',
+      'Record up to 5 minutes in English, Assamese, Hindi, or mixed language. Our team listens directly—no typing needed.',
     recordBtn: 'Start Recording',
     stopBtn: 'Stop Recording',
     reRecordBtn: 'Record again',
     removeBtn: 'Remove',
     recordingLabel: 'Recording',
-    readyLabel: 'Ready to attach with your submission',
+    readyLabel: 'Voice note attached — ready to send',
     maxReached: 'Maximum 5-minute length reached.',
-    unsupported: 'Audio recording is not supported in this browser. You can still submit the written form.',
-    permissionDenied: 'Microphone permission was blocked. Enable mic access in your browser settings or continue in text.',
+    unsupported: 'Audio recording is not supported in this browser. Please tap options or type below.',
+    permissionDenied: 'Microphone permission was blocked. Allow mic access in your browser settings or type below.',
     tooLarge: 'Recording exceeded the 15 MB limit. Please record a shorter clip.',
     genericErr: 'Could not start recording. Please check your microphone and try again.',
-    consentNote: 'Stored privately and accessible only to the AJASIPO review team.',
+    consentNote: 'Stored privately and accessible only to the AJASIPO team.',
   },
   as: {
-    badge: 'ঐচ্ছিক কণ্ঠস্বৰ টোকা · কেৱল ৰেকৰ্ডিং',
-    title: 'নিজৰ ভাষাত বুজাই ক’বলৈ পছন্দ কৰেনে?',
+    badge: 'কণ্ঠস্বৰ টোকা · ফোনত আটাইতকৈ সহজ উপায়',
+    title: 'কেৱল টেপ কৰি নিজৰ ভাষাত কওক',
     subtitle:
-      'ইংৰাজী বা অসমীয়াত ৫ মিনিটলৈকে এটা চুটি অডিঅ’ বাৰ্তা ৰেকৰ্ড কৰক। আমাৰ দলে পোনপটীয়াকৈ শুনিব — কোনো স্বয়ংক্ৰিয় ট্ৰান্সক্ৰিপশ্বন নাই।',
+      'অসমীয়া, ইংৰাজী বা হিন্দীত ৫ মিনিটলৈকে এটা চুটি অডিঅ’ বাৰ্তা ৰেকৰ্ড কৰক। লিখাৰ প্ৰয়োজন নাই — আমাৰ দলে পোনপটীয়াকৈ শুনিব।',
     recordBtn: 'ৰেকৰ্ডিং আৰম্ভ কৰক',
     stopBtn: 'ৰেকৰ্ডিং বন্ধ কৰক',
     reRecordBtn: 'পুনৰ ৰেকৰ্ড কৰক',
     removeBtn: 'মচি পেলাওক',
     recordingLabel: 'ৰেকৰ্ডিং চলি আছে',
-    readyLabel: 'আপোনাৰ প্ৰ-পত্ৰৰ সৈতে সংযুক্ত হ’বলৈ সাজু',
+    readyLabel: 'ভইচ নোট সংযুক্ত হ’ল — পঠাবলৈ সাজু',
     maxReached: 'সৰ্বোচ্চ ৫ মিনিটৰ সময়সীমা সম্পূৰ্ণ হৈছে।',
-    unsupported: 'এই ব্ৰাউজাৰত অডিঅ’ ৰেকৰ্ডিং সমৰ্থিত নহয়। আপুনি লিখিত প্ৰ-পত্ৰ দাখিল কৰিব পাৰে।',
-    permissionDenied: 'মাইক্ৰ’ফ’নৰ অনুমতি বন্ধ আছে। ব্ৰাউজাৰ ছেটিঙত অনুমতি দিয়ক বা লিখি আগবাঢ়ক।',
+    unsupported: 'এই ব্ৰাউজাৰত অডিঅ’ ৰেকৰ্ডিং সমৰ্থিত নহয়। অনুগ্ৰহ কৰি তলত নিৰ্বাচন কৰক বা লিখক।',
+    permissionDenied: 'মাইক্ৰ’ফ’নৰ অনুমতি বন্ধ আছে। ব্ৰাউজাৰ ছেটিঙত অনুমতি দিয়ক বা তলত লিখি আগবাঢ়ক।',
     tooLarge: 'ৰেকৰ্ডিং ১৫ MB সীমাতকৈ ডাঙৰ হৈছে। অনুগ্ৰহ কৰি এটা চুটি বাৰ্তা ৰেকৰ্ড কৰক।',
     genericErr: 'ৰেকৰ্ডিং আৰম্ভ কৰিব পৰা নগ’ল। অনুগ্ৰহ কৰি মাইক্ৰ’ফ’ন পৰীক্ষা কৰক।',
     consentNote: 'এই বাৰ্তা গোপনীয়ভাৱে সংৰক্ষিত হয় আৰু কেৱল AJASIPO দলেহে শুনিব পাৰিব।',
@@ -231,13 +231,13 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
   };
 
   return (
-    <div className="rounded-2xl border border-ajasipo-teal-border bg-ajasipo-teal-soft/45 p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#BBD8CF] bg-[#E8F3EF] p-4 sm:p-5 space-y-4">
       <div className="space-y-1">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ajasipo-teal font-semibold">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#2A6F5B] font-semibold">
           {c.badge}
         </p>
-        <h3 className="text-[15.5px] font-semibold text-ajasipo-ink">{c.title}</h3>
-        <p className="text-[13px] leading-relaxed text-ajasipo-stone">{c.subtitle}</p>
+        <h3 className="text-[15.5px] font-semibold text-[#161F2E]">{c.title}</h3>
+        <p className="text-[13px] leading-relaxed text-[#4A5568]">{c.subtitle}</p>
       </div>
 
       {!canRecord && (
@@ -255,7 +255,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
       )}
 
       {notice && (
-        <p className="text-[12.5px] font-medium text-ajasipo-teal">{notice}</p>
+        <p className="text-[12.5px] font-medium text-[#2A6F5B]">{notice}</p>
       )}
 
       {canRecord && !value && (
@@ -265,7 +265,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
               type="button"
               onClick={startRecording}
               disabled={disabled}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-ajasipo-teal text-white text-[13.5px] font-medium hover:bg-ajasipo-teal-dark disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#2A6F5B] text-white text-[14px] font-semibold hover:bg-[#1E5445] disabled:opacity-50 transition-colors"
             >
               <Mic className="w-4 h-4" />
               {c.recordBtn}
@@ -275,7 +275,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
               <button
                 type="button"
                 onClick={stopRecording}
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-red-600 text-white text-[13.5px] font-medium hover:bg-red-700 transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-red-600 text-white text-[13.5px] font-semibold hover:bg-red-700 transition-colors"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
                 {c.stopBtn}
@@ -291,13 +291,13 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
       )}
 
       {value && (
-        <div className="space-y-3 rounded-xl bg-white border border-ajasipo-line p-3.5">
+        <div className="space-y-3 rounded-xl bg-white border border-[#DCE3EC] p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
-            <div className="inline-flex items-center gap-2 text-ajasipo-emerald font-medium">
+            <div className="inline-flex items-center gap-2 text-[#2A6F5B] font-semibold">
               <Volume2 className="w-4 h-4" />
               <span>{c.readyLabel}</span>
             </div>
-            <span className="font-mono text-[11.5px] text-ajasipo-muted">
+            <span className="font-mono text-[11.5px] text-[#64748B]">
               {formatTime(value.durationSec)} · {formatBytes(value.sizeBytes)}
             </span>
           </div>
@@ -309,7 +309,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
               type="button"
               onClick={startRecording}
               disabled={disabled}
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-ajasipo-line-strong text-[12px] font-medium text-ajasipo-ink hover:border-ajasipo-teal hover:text-ajasipo-teal transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#DCE3EC] bg-white text-[12px] font-medium text-[#161F2E] hover:border-[#2B4C7E] transition-colors"
             >
               <Mic className="w-3.5 h-3.5" />
               {c.reRecordBtn}
@@ -318,7 +318,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
               type="button"
               onClick={clearCurrent}
               disabled={disabled}
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-ajasipo-line text-[12px] font-medium text-ajasipo-stone hover:text-red-700 hover:border-red-200 transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#DCE3EC] text-[12px] font-medium text-[#4A5568] hover:text-red-700 hover:border-red-300 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               {c.removeBtn}
@@ -327,7 +327,7 @@ export const VoiceNoteRecorder: React.FC<VoiceNoteRecorderProps> = ({
         </div>
       )}
 
-      <p className="text-[11.5px] text-ajasipo-muted">{c.consentNote}</p>
+      <p className="text-[11.5px] text-[#4A5568]">{c.consentNote}</p>
     </div>
   );
 };

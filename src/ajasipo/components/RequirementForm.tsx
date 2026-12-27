@@ -70,8 +70,8 @@ export const RequirementForm: React.FC = () => {
   };
 
   const fieldCls = (hasErr?: string) =>
-    `w-full bg-transparent border-b py-2.5 text-[15px] text-ajasipo-ink placeholder:text-ajasipo-muted focus:outline-none transition-colors ${
-      hasErr ? 'border-red-600 focus:border-red-600' : 'border-ajasipo-line-strong focus:border-ajasipo-cobalt'
+    `w-full bg-transparent border-b py-2.5 text-[15px] text-[#161F2E] placeholder:text-[#94A3B8] focus:outline-none transition-colors ${
+      hasErr ? 'border-red-500 focus:border-red-600' : 'border-[#C5D0DF] focus:border-[#2B4C7E]'
     }`;
 
   return (
@@ -87,8 +87,8 @@ export const RequirementForm: React.FC = () => {
               onClick={() => setForm((f) => ({ ...f, category: active ? '' : cat }))}
               className={`px-3 py-1.5 rounded-full text-[12.5px] font-medium border transition-colors ${
                 active
-                  ? 'bg-ajasipo-cobalt text-white border-ajasipo-cobalt'
-                  : 'bg-white text-ajasipo-stone border-ajasipo-line hover:border-ajasipo-ink/40 hover:text-ajasipo-ink'
+                  ? 'bg-[#2B4C7E] text-white border-[#2B4C7E]'
+                  : 'bg-[#F4F6F9] text-[#4A5568] border-[#DCE3EC] hover:border-[#2B4C7E] hover:text-[#161F2E]'
               }`}
             >
               {cat}
@@ -99,7 +99,7 @@ export const RequirementForm: React.FC = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="aj-name" className="block text-[12px] font-medium text-ajasipo-stone">
+          <label htmlFor="aj-name" className="block text-[12px] font-medium text-[#4A5568]">
             {c.fields.nameLabel}
           </label>
           <input
@@ -121,7 +121,7 @@ export const RequirementForm: React.FC = () => {
         </div>
 
         <div>
-          <label htmlFor="aj-org" className="block text-[12px] font-medium text-ajasipo-stone">
+          <label htmlFor="aj-org" className="block text-[12px] font-medium text-[#4A5568]">
             {c.fields.orgLabel}
           </label>
           <input
@@ -144,7 +144,7 @@ export const RequirementForm: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="aj-email" className="block text-[12px] font-medium text-ajasipo-stone">
+        <label htmlFor="aj-email" className="block text-[12px] font-medium text-[#4A5568]">
           {c.fields.emailLabel}
         </label>
         <input
@@ -166,7 +166,7 @@ export const RequirementForm: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="aj-desc" className="block text-[12px] font-medium text-ajasipo-stone">
+        <label htmlFor="aj-desc" className="block text-[12px] font-medium text-[#4A5568]">
           {c.fields.descLabel}
         </label>
         <textarea
@@ -191,7 +191,7 @@ export const RequirementForm: React.FC = () => {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[14px] font-medium hover:bg-ajasipo-cobalt transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#2B4C7E] text-white text-[14px] font-semibold hover:bg-[#1F3A63] transition-colors"
           >
             <Mail className="w-4 h-4" />
             {c.submitBtn}
@@ -199,22 +199,22 @@ export const RequirementForm: React.FC = () => {
           <button
             type="button"
             onClick={handleCopyBrief}
-            className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-ajasipo-line-strong bg-white text-ajasipo-ink text-[14px] font-medium hover:border-ajasipo-ink transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#DCE3EC] bg-white text-[#161F2E] text-[14px] font-medium hover:bg-[#EBF0F5] transition-colors"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-[#2A6F5B]" /> : <Copy className="w-4 h-4" />}
             {copied ? c.copiedBtn : c.copyBtn}
           </button>
         </div>
 
-        <p className="text-[12px] leading-relaxed text-ajasipo-muted">
+        <p className="text-[12px] leading-relaxed text-[#64748B]">
           {c.fallbackNoteBefore}{' '}
-          <a href={`mailto:${STUDIO_CONTACT_EMAIL}`} className="underline text-ajasipo-stone hover:text-ajasipo-cobalt">
+          <a href={`mailto:${STUDIO_CONTACT_EMAIL}`} className="underline text-[#4A5568] hover:text-[#2B4C7E]">
             {STUDIO_CONTACT_EMAIL}
           </a>{' '}
           {c.fallbackNoteAfter}
         </p>
 
-        {draftOpened && <p className="text-[12px] text-ajasipo-cobalt font-medium">{c.draftReady}</p>}
+        {draftOpened && <p className="text-[12px] text-[#2B4C7E] font-medium">{c.draftReady}</p>}
       </div>
     </form>
   );

@@ -7,12 +7,12 @@ export const StudioContainer: React.FC<React.HTMLAttributes<HTMLDivElement>> = (
   ...props
 }) => (
   <div
-    className={cn('w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10', className)}
+    className={cn('w-full max-w-[1240px] mx-auto px-5 sm:px-8', className)}
     {...props}
   />
 );
 
-/** Restrained monospace eyebrow paired with a Mineral Teal signal dot */
+/** Restrained monospace eyebrow paired with a quiet signal dot */
 export const StudioSectionEyebrow: React.FC<{
   index?: string;
   label: string;
@@ -22,14 +22,14 @@ export const StudioSectionEyebrow: React.FC<{
   <div
     className={cn(
       'inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em]',
-      inverted ? 'text-[#89C2BF]' : 'text-ajasipo-teal',
+      inverted ? 'text-[#8CB3E2]' : 'text-[#2B4C7E]',
       className
     )}
   >
     <span
       className={cn(
         'w-1.5 h-1.5 rounded-full shrink-0',
-        inverted ? 'bg-[#56A8A4]' : 'bg-ajasipo-teal'
+        inverted ? 'bg-[#8CB3E2]' : 'bg-[#2A6F5B]'
       )}
     />
     {index && <span className="opacity-75">{index}</span>}
@@ -49,15 +49,15 @@ export const StudioButton: React.FC<
 > = ({ variant = 'primary', size = 'md', className, ...props }) => {
   const variants: Record<StudioButtonVariant, string> = {
     primary:
-      'bg-ajasipo-ink text-ajasipo-cream border border-transparent hover:bg-ajasipo-teal',
+      'bg-[#2B4C7E] text-white border border-transparent hover:bg-[#1F3A63]',
     accent:
-      'bg-ajasipo-teal text-white border border-transparent hover:bg-ajasipo-teal-dark',
+      'bg-[#2A6F5B] text-white border border-transparent hover:bg-[#1E5445]',
     secondary:
-      'bg-white text-ajasipo-ink border border-ajasipo-line-strong hover:border-ajasipo-ink',
+      'bg-white text-[#161F2E] border border-[#DCE3EC] hover:bg-[#EBF0F5] hover:border-[#C5D0DF]',
     ghost:
-      'bg-transparent text-ajasipo-stone border border-transparent hover:text-ajasipo-ink hover:bg-ajasipo-paper/70',
+      'bg-transparent text-[#4A5568] border border-transparent hover:text-[#161F2E] hover:bg-[#EBF0F5]',
     inverted:
-      'bg-ajasipo-cream text-ajasipo-ink border border-transparent hover:bg-ajasipo-teal-soft',
+      'bg-white text-[#141D2E] border border-transparent hover:bg-[#EBF0F5]',
   };
 
   const sizes: Record<StudioButtonSize, string> = {
@@ -70,7 +70,7 @@ export const StudioButton: React.FC<
     <button
       {...props}
       className={cn(
-        'inline-flex items-center justify-center rounded-full font-medium whitespace-nowrap transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ajasipo-teal focus-visible:ring-offset-2 focus-visible:ring-offset-ajasipo-cream',
+        'inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4C7E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9]',
         variants[variant],
         sizes[size],
         className
@@ -85,11 +85,11 @@ export const StudioBadge: React.FC<{
   className?: string;
 }> = ({ tone = 'neutral', children, className }) => {
   const tones = {
-    neutral: 'bg-white text-ajasipo-stone border-ajasipo-line',
-    teal: 'bg-ajasipo-teal-soft text-ajasipo-teal border-ajasipo-teal-border',
-    terracotta: 'bg-ajasipo-terracotta-soft text-ajasipo-terracotta border-[#ECC5B7]',
-    emerald: 'bg-ajasipo-emerald-soft text-ajasipo-emerald border-[#B8E1D0]',
-    dark: 'bg-white/10 text-ajasipo-cream border-white/15',
+    neutral: 'bg-[#EBF0F5] text-[#4A5568] border-[#DCE3EC]',
+    teal: 'bg-[#EBF0F7] text-[#2B4C7E] border-[#C5D0DF]',
+    terracotta: 'bg-[#FAEEEA] text-[#B8533A] border-[#E7C9C0]',
+    emerald: 'bg-[#E8F3EF] text-[#2A6F5B] border-[#BBD8CF]',
+    dark: 'bg-white/10 text-slate-100 border-white/20',
   };
 
   return (
@@ -105,7 +105,7 @@ export const StudioBadge: React.FC<{
   );
 };
 
-/** Architectural hairline-bordered card — avoids glassmorphism & heavy shadows */
+/** Clean hairline-bordered architectural card */
 export const StudioCard: React.FC<
   React.HTMLAttributes<HTMLDivElement> & {
     tone?: 'surface' | 'canvas' | 'paper' | 'dark';
@@ -113,21 +113,21 @@ export const StudioCard: React.FC<
   }
 > = ({ tone = 'surface', interactive = false, className, ...props }) => {
   const tones = {
-    surface: 'bg-ajasipo-surface border-ajasipo-line text-ajasipo-ink',
-    canvas: 'bg-ajasipo-cream border-ajasipo-line text-ajasipo-ink',
-    paper: 'bg-ajasipo-paper border-ajasipo-line text-ajasipo-ink',
-    dark: 'bg-ajasipo-ink-soft border-white/10 text-ajasipo-cream',
+    surface: 'bg-white border-[#DCE3EC] text-[#161F2E]',
+    canvas: 'bg-[#F4F6F9] border-[#DCE3EC] text-[#161F2E]',
+    paper: 'bg-[#EBF0F5] border-[#DCE3EC] text-[#161F2E]',
+    dark: 'bg-[#141D2E] border-[#1E2B42] text-white',
   };
 
   return (
     <div
       className={cn(
-        'rounded-2xl border p-6 transition-all duration-300',
+        'rounded-2xl border p-6 transition-all duration-200',
         tones[tone],
         interactive &&
           (tone === 'dark'
-            ? 'hover:border-[#56A8A4]/60'
-            : 'hover:border-ajasipo-teal/55 hover:-translate-y-0.5 hover:shadow-editorial'),
+            ? 'hover:border-[#8CB3E2]/50'
+            : 'hover:border-[#C5D0DF] hover:shadow-[0_12px_32px_rgba(22,31,46,0.06)]'),
         className
       )}
       {...props}

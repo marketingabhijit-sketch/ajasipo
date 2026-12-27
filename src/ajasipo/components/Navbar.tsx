@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AjasipoWordmark } from './AjasipoMark';
 import { LanguageToggle } from './LanguageToggle';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -13,21 +12,20 @@ interface NavbarProps {
 }
 
 /**
- * Minimal Monograph Navbar:
- * 3 focused anchor links, bilingual toggle, 1 decisive CTA.
- * Zero dropdowns, zero crowding, clean mobile sheet.
+ * Calm, trustworthy light sticky navbar (fast, zero heavy blur lag).
  */
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSurvey }) => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { lang } = useLanguage();
   const t = SITE_COPY[lang].nav;
 
-  const { scrollYProgress } = useScroll();
-  const progressX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -45,23 +43,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSurvey }) => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-ajasipo-cream/92 backdrop-blur-md border-b border-ajasipo-line">
-      <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        scrolled || open
+          ? 'bg-white/95 backdrop-blur-sm border-b border-[#DCE3EC] shadow-[0_1px_12px_rgba(22,31,46,0.04)]'
+          : 'bg-[#F4F6F9]/88 backdrop-blur-sm border-b border-transparent'
+      }`}
+    >
+      <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
         <a
           href="#top"
           aria-label="AJASIPO Home"
-          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ajasipo-signal rounded-lg"
+          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4C7E] rounded-lg"
         >
-          <AjasipoWordmark showTag tag={t.brandTag} size="sm" />
+          <AjasipoWordmark size="sm" />
         </a>
 
-        {/* Desktop navigation — strictly 3 clear anchors */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
           {primaryLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-[13.5px] font-medium text-ajasipo-stone hover:text-ajasipo-ink transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ajasipo-signal rounded-sm"
+              className="text-[14px] font-medium text-[#4A5568] hover:text-[#161F2E] transition-colors whitespace-nowrap"
             >
               {l.label}
             </a>
@@ -73,10 +76,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSurvey }) => {
           <button
             type="button"
             onClick={onOpenSurvey}
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[13px] font-medium hover:bg-ajasipo-signal transition-colors whitespace-nowrap touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ajasipo-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ajasipo-cream"
+            className="group inline-flex items-center gap-0 h-9 rounded-full bg-[#2B4C7E] hover:bg-[#1F3A63] text-white text-[13px] font-semibold transition-colors whitespace-nowrap pr-4 pl-1"
           >
-            <span>{t.cta}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="w-7 h-7 rounded-full bg-[#161F2E] flex items-center justify-center mr-2.5 shrink-0 transition-transform duration-200 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]">
+              <ArrowUpRight className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+            </span>
+            {t.cta}
           </button>
         </div>
 
@@ -88,54 +93,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSurvey }) => {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={t.menuLabel}
-            className="w-9 h-9 rounded-full border border-ajasipo-line-strong flex items-center justify-center text-ajasipo-ink shrink-0 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ajasipo-signal"
+            className="w-10 h-10 rounded-full border border-[#DCE3EC] bg-white flex items-center justify-center text-[#161F2E] shrink-0"
           >
             {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Subtle hairline reading progress rule */}
-      <div aria-hidden="true" className="h-[1px] w-full bg-transparent overflow-hidden">
-        <motion.div
-          style={{ scaleX: progressX, transformOrigin: '0% 50%' }}
-          className="h-full w-full bg-ajasipo-signal"
-        />
-      </div>
-
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden border-t border-ajasipo-line bg-ajasipo-cream px-5 py-5 space-y-1 animate-fade-in"
+          className="md:hidden border-t border-[#DCE3EC] bg-white px-5 py-5 space-y-1 shadow-lg"
         >
           {primaryLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block py-3 text-[16px] font-medium text-ajasipo-ink border-b border-ajasipo-line/80"
+              className="block py-3.5 text-[16px] font-medium text-[#161F2E] border-b border-[#EBF0F5]"
             >
               {l.label}
             </a>
           ))}
-          <a
-            href="#start-conversation"
-            onClick={() => setOpen(false)}
-            className="block py-3 text-[16px] font-medium text-ajasipo-stone border-b border-ajasipo-line/80"
-          >
-            {t.contact}
-          </a>
           <button
             type="button"
             onClick={() => {
               setOpen(false);
               onOpenSurvey();
             }}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[14.5px] font-medium hover:bg-ajasipo-signal transition-colors"
+            className="mt-4 w-full py-3.5 rounded-full bg-[#2B4C7E] text-white text-[15px] font-semibold"
           >
             {t.cta}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </nav>
       )}

@@ -198,40 +198,15 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
 
   const handleExportCsv = () => {
     const header = [
-      'Submission ID',
-      'Date',
-      'Language',
-      'Status',
-      'Full Name',
-      'Business Name',
-      'Industry',
-      'Location',
-      'Email',
-      'Phone',
-      'Timeline',
-      'Budget Status',
-      'Budget Range',
-      'Primary Problem',
-      'Requested Solutions',
-      'Internal Notes',
+      'Submission ID', 'Date', 'Language', 'Status', 'Full Name', 'Business Name',
+      'Industry', 'Location', 'Email', 'Phone', 'Timeline', 'Budget Status',
+      'Budget Range', 'Primary Problem', 'Requested Solutions', 'Internal Notes',
     ];
     const body = filtered.map((r) => [
-      r.submission_code,
-      r.created_at,
-      r.language,
-      r.status,
-      r.full_name,
-      r.business_name,
-      r.industry,
-      r.location ?? '',
-      r.email,
-      r.phone ?? '',
-      r.timeline ?? '',
-      r.budget_status ?? '',
-      r.budget_range ?? '',
-      r.primary_problem ?? '',
-      (r.requested_solutions ?? []).join('; '),
-      r.internal_notes ?? '',
+      r.submission_code, r.created_at, r.language, r.status, r.full_name,
+      r.business_name, r.industry, r.location ?? '', r.email, r.phone ?? '',
+      r.timeline ?? '', r.budget_status ?? '', r.budget_range ?? '',
+      r.primary_problem ?? '', (r.requested_solutions ?? []).join('; '), r.internal_notes ?? '',
     ]);
     const csv = [header, ...body].map((row) => row.map(csvCell).join(',')).join('\n');
     const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
@@ -246,37 +221,29 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
   };
 
   const statusTone: Record<InquiryStatus, string> = {
-    new: 'bg-blue-50 text-blue-700 border-blue-200',
+    new: 'bg-blue-50 text-blue-800 border-blue-200',
     reviewing: 'bg-amber-50 text-amber-800 border-amber-200',
-    contacted: 'bg-purple-50 text-purple-700 border-purple-200',
-    qualified: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    archived: 'bg-neutral-100 text-neutral-600 border-neutral-200',
+    contacted: 'bg-purple-50 text-purple-800 border-purple-200',
+    qualified: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    archived: 'bg-slate-100 text-slate-700 border-slate-200',
   };
 
   return (
-    <div className="min-h-screen bg-ajasipo-cream text-ajasipo-ink flex flex-col">
-      <header className="h-16 border-b border-ajasipo-line bg-ajasipo-cream/95 backdrop-blur-md sticky top-0 z-30">
+    <div className="min-h-screen bg-[#F4F6F9] text-[#161F2E] flex flex-col">
+      <header className="h-16 border-b border-[#DCE3EC] bg-white/95 backdrop-blur-sm sticky top-0 z-30">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onGoHome}
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ajasipo-stone hover:text-ajasipo-ink"
-            >
+            <button type="button" onClick={onGoHome} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#4A5568] hover:text-[#161F2E]">
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">{c.backHome}</span>
             </button>
-            <span className="h-5 w-[1px] bg-ajasipo-line-strong hidden sm:block" />
-            <AjasipoWordmark />
+            <span className="h-5 w-[1px] bg-[#DCE3EC] hidden sm:block" />
+            <AjasipoWordmark size="sm" />
           </div>
           <div className="flex items-center gap-2.5">
             <LanguageToggle />
             {session && (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-ajasipo-line bg-white text-[12px] font-medium text-ajasipo-stone hover:text-red-700"
-              >
+              <button type="button" onClick={handleLogout} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#DCE3EC] bg-white text-[12px] font-medium text-[#4A5568] hover:text-red-700 hover:border-red-300 transition-colors">
                 <LogOut className="w-3.5 h-3.5" />
                 {c.signOutBtn}
               </button>
@@ -287,83 +254,40 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-10">
         {!configured ? (
-          <div className="max-w-xl mx-auto rounded-3xl bg-white border border-ajasipo-line p-8 space-y-5">
-            <div className="w-11 h-11 rounded-2xl bg-ajasipo-cobalt-soft text-ajasipo-cobalt flex items-center justify-center">
+          <div className="max-w-xl mx-auto rounded-2xl bg-white border border-[#DCE3EC] p-8 space-y-5 shadow-[0_8px_28px_rgba(22,31,46,0.05)]">
+            <div className="w-11 h-11 rounded-xl bg-[#EBF0F7] text-[#2B4C7E] flex items-center justify-center">
               <Database className="w-5 h-5" />
             </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ajasipo-cobalt font-semibold">
-              {c.badge}
-            </p>
-            <h1 className="font-display text-[28px] font-semibold tracking-[-0.025em]">{c.setupTitle}</h1>
-            <p className="text-[15px] text-ajasipo-stone leading-relaxed">{c.setupDesc}</p>
-            <ol className="space-y-2 text-[14px] text-ajasipo-ink/90 list-decimal pl-5">
-              {c.setupSteps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#2B4C7E] font-semibold">{c.badge}</p>
+            <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-[#161F2E]">{c.setupTitle}</h1>
+            <p className="text-[15px] text-[#4A5568] leading-relaxed">{c.setupDesc}</p>
+            <ol className="space-y-2 text-[14px] text-[#161F2E] list-decimal pl-5">
+              {c.setupSteps.map((s) => (<li key={s}>{s}</li>))}
             </ol>
             <div className="pt-2 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onOpenSurvey}
-                className="h-10 px-5 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[13.5px] font-medium hover:bg-ajasipo-cobalt transition-colors"
-              >
-                {c.setupAction}
-              </button>
-              <button
-                type="button"
-                onClick={onGoHome}
-                className="h-10 px-5 rounded-full border border-ajasipo-line-strong text-[13.5px] font-medium text-ajasipo-ink"
-              >
-                {c.backHome}
-              </button>
+              <button type="button" onClick={onOpenSurvey} className="h-10 px-5 rounded-full bg-[#2B4C7E] text-white text-[13.5px] font-semibold hover:bg-[#1F3A63] transition-colors">{c.setupAction}</button>
+              <button type="button" onClick={onGoHome} className="h-10 px-5 rounded-full border border-[#DCE3EC] bg-white text-[13.5px] font-medium text-[#161F2E] hover:bg-[#EBF0F5] transition-colors">{c.backHome}</button>
             </div>
           </div>
         ) : !session ? (
-          <form
-            onSubmit={handleLogin}
-            className="max-w-md mx-auto rounded-3xl bg-white border border-ajasipo-line p-8 space-y-5"
-          >
-            <div className="w-11 h-11 rounded-2xl bg-ajasipo-ink text-ajasipo-cream flex items-center justify-center">
+          <form onSubmit={handleLogin} className="max-w-md mx-auto rounded-2xl bg-white border border-[#DCE3EC] p-8 space-y-5 shadow-[0_8px_28px_rgba(22,31,46,0.05)]">
+            <div className="w-11 h-11 rounded-xl bg-[#2B4C7E] text-white flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="font-display text-[26px] font-semibold">{c.loginTitle}</h1>
-              <p className="text-[14px] text-ajasipo-stone mt-1">{c.loginDesc}</p>
+              <h1 className="font-display text-[26px] font-semibold text-[#161F2E]">{c.loginTitle}</h1>
+              <p className="text-[14px] text-[#4A5568] mt-1">{c.loginDesc}</p>
             </div>
-            {authError && (
-              <p className="p-3 rounded-xl bg-red-50 border border-red-200 text-[13px] text-red-800">{authError}</p>
-            )}
+            {authError && (<p className="p-3 rounded-xl bg-red-50 border border-red-200 text-[13px] text-red-800">{authError}</p>)}
             <div>
-              <label htmlFor="adm-email" className="block text-[13px] font-semibold mb-1">
-                {c.emailLabel}
-              </label>
-              <input
-                id="adm-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-ajasipo-line-strong px-3.5 py-2.5 text-[14.5px]"
-              />
+              <label htmlFor="adm-email" className="block text-[13px] font-semibold text-[#161F2E] mb-1.5">{c.emailLabel}</label>
+              <input id="adm-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl bg-white border border-[#C5D0DF] px-3.5 py-2.5 text-[14.5px] text-[#161F2E] focus:outline-none focus:ring-2 focus:ring-[#2B4C7E]/20 focus:border-[#2B4C7E]" />
             </div>
             <div>
-              <label htmlFor="adm-pass" className="block text-[13px] font-semibold mb-1">
-                {c.passwordLabel}
-              </label>
-              <input
-                id="adm-pass"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-ajasipo-line-strong px-3.5 py-2.5 text-[14.5px]"
-              />
+              <label htmlFor="adm-pass" className="block text-[13px] font-semibold text-[#161F2E] mb-1.5">{c.passwordLabel}</label>
+              <input id="adm-pass" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl bg-white border border-[#C5D0DF] px-3.5 py-2.5 text-[14.5px] text-[#161F2E] focus:outline-none focus:ring-2 focus:ring-[#2B4C7E]/20 focus:border-[#2B4C7E]" />
             </div>
-            <button
-              type="submit"
-              disabled={authLoading}
-              className="w-full h-11 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[14px] font-medium hover:bg-ajasipo-cobalt transition-colors"
-            >
+            <button type="submit" disabled={authLoading} className="w-full h-11 rounded-full bg-[#2B4C7E] text-white text-[14px] font-semibold hover:bg-[#1F3A63] transition-colors disabled:opacity-60">
               {authLoading ? c.signingIn : c.signInBtn}
             </button>
           </form>
@@ -371,32 +295,21 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ajasipo-cobalt font-semibold">
-                  {c.badge}
-                </p>
-                <h1 className="font-display text-[32px] font-semibold tracking-[-0.03em] mt-1">{c.title}</h1>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2B4C7E] font-semibold">{c.badge}</p>
+                <h1 className="font-display text-[32px] font-semibold tracking-[-0.025em] text-[#161F2E] mt-1">{c.title}</h1>
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => loadData(session.access_token)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-ajasipo-line-strong bg-white text-[13px] font-medium"
-                >
+                <button type="button" onClick={() => loadData(session.access_token)} className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#DCE3EC] bg-white text-[13px] font-medium text-[#161F2E] hover:bg-[#EBF0F5]">
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   {c.refresh}
                 </button>
-                <button
-                  type="button"
-                  onClick={handleExportCsv}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-ajasipo-ink text-ajasipo-cream text-[13px] font-medium"
-                >
+                <button type="button" onClick={handleExportCsv} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#2B4C7E] text-white text-[13px] font-semibold hover:bg-[#1F3A63]">
                   <Download className="w-3.5 h-3.5" />
                   {c.exportCsv}
                 </button>
               </div>
             </div>
 
-            {/* KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {[
                 [c.stats.total, rows.length],
@@ -405,70 +318,42 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
                 [c.stats.qualified, rows.filter((r) => r.status === 'qualified').length],
                 [c.stats.assamese, rows.filter((r) => r.language === 'as').length],
               ].map(([label, count]) => (
-                <div key={String(label)} className="rounded-2xl bg-white border border-ajasipo-line p-4">
-                  <p className="text-[12px] text-ajasipo-muted">{label}</p>
-                  <p className="font-display text-[26px] font-semibold mt-1 tnum">{count}</p>
+                <div key={String(label)} className="rounded-2xl bg-white border border-[#DCE3EC] p-4">
+                  <p className="text-[12px] text-[#64748B]">{label}</p>
+                  <p className="font-display text-[26px] font-semibold text-[#161F2E] mt-1 tnum">{count}</p>
                 </div>
               ))}
             </div>
 
-            {/* Filter Bar */}
             <div className="flex flex-wrap gap-2.5">
               <div className="relative flex-1 min-w-[220px]">
-                <Search className="w-4 h-4 text-ajasipo-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={c.searchPlaceholder}
-                  className="w-full pl-9 pr-3.5 h-10 rounded-xl bg-white border border-ajasipo-line text-[13.5px]"
-                />
+                <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={c.searchPlaceholder} className="w-full pl-9 pr-3.5 h-10 rounded-xl bg-white border border-[#DCE3EC] text-[13.5px] text-[#161F2E] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2B4C7E]" />
               </div>
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="h-10 px-3 rounded-xl bg-white border border-ajasipo-line text-[13.5px]"
-              >
+              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-10 px-3 rounded-xl bg-white border border-[#DCE3EC] text-[13.5px] text-[#161F2E]">
                 <option value="all">{c.filterStatusAll}</option>
-                {Object.entries(c.statuses).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
+                {Object.entries(c.statuses).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
               </select>
-              <select
-                value={industryFilter}
-                onChange={(e) => setIndustryFilter(e.target.value)}
-                className="h-10 px-3 rounded-xl bg-white border border-ajasipo-line text-[13.5px]"
-              >
+              <select value={industryFilter} onChange={(e) => setIndustryFilter(e.target.value)} className="h-10 px-3 rounded-xl bg-white border border-[#DCE3EC] text-[13.5px] text-[#161F2E]">
                 <option value="all">{c.filterIndustryAll}</option>
-                {industries.map((ind) => (
-                  <option key={ind} value={ind}>
-                    {ind}
-                  </option>
-                ))}
+                {industries.map((ind) => (<option key={ind} value={ind}>{ind}</option>))}
               </select>
-              <select
-                value={langFilter}
-                onChange={(e) => setLangFilter(e.target.value)}
-                className="h-10 px-3 rounded-xl bg-white border border-ajasipo-line text-[13.5px]"
-              >
+              <select value={langFilter} onChange={(e) => setLangFilter(e.target.value)} className="h-10 px-3 rounded-xl bg-white border border-[#DCE3EC] text-[13.5px] text-[#161F2E]">
                 <option value="all">{c.filterLangAll}</option>
                 <option value="en">EN</option>
                 <option value="as">অসমীয়া</option>
               </select>
             </div>
 
-            {/* Table */}
-            <div className="rounded-2xl bg-white border border-ajasipo-line overflow-x-auto">
+            <div className="rounded-2xl bg-white border border-[#DCE3EC] overflow-x-auto">
               {filtered.length === 0 ? (
                 <div className="py-16 text-center px-6">
-                  <p className="font-semibold text-ajasipo-ink">{c.emptyTitle}</p>
-                  <p className="text-[14px] text-ajasipo-stone mt-1">{c.emptyDesc}</p>
+                  <p className="font-semibold text-[#161F2E]">{c.emptyTitle}</p>
+                  <p className="text-[14px] text-[#4A5568] mt-1">{c.emptyDesc}</p>
                 </div>
               ) : (
                 <table className="w-full text-left text-[13px] min-w-[920px]">
-                  <thead className="border-b border-ajasipo-line bg-ajasipo-paper text-[11.5px] font-mono uppercase tracking-wider text-ajasipo-muted">
+                  <thead className="border-b border-[#DCE3EC] bg-[#EBF0F5] text-[11.5px] font-mono uppercase tracking-wider text-[#64748B]">
                     <tr>
                       <th className="px-4 py-3">{c.cols.id}</th>
                       <th className="px-4 py-3">{c.cols.business}</th>
@@ -481,37 +366,25 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
                       <th className="px-4 py-3">{c.cols.date}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-ajasipo-line">
+                  <tbody className="divide-y divide-[#EBF0F5]">
                     {filtered.map((r) => (
-                      <tr
-                        key={r.id}
-                        onClick={() => openDrawer(r)}
-                        className="hover:bg-ajasipo-cream cursor-pointer transition-colors"
-                      >
-                        <td className="px-4 py-3 font-mono text-[12px] text-ajasipo-cobalt font-medium">
-                          {r.submission_code}
-                        </td>
-                        <td className="px-4 py-3 font-semibold text-ajasipo-ink">{r.business_name}</td>
-                        <td className="px-4 py-3 text-ajasipo-stone">{r.industry}</td>
+                      <tr key={r.id} onClick={() => openDrawer(r)} className="hover:bg-[#F4F6F9] cursor-pointer transition-colors">
+                        <td className="px-4 py-3 font-mono text-[12px] text-[#2B4C7E] font-medium">{r.submission_code}</td>
+                        <td className="px-4 py-3 font-semibold text-[#161F2E]">{r.business_name}</td>
+                        <td className="px-4 py-3 text-[#4A5568]">{r.industry}</td>
                         <td className="px-4 py-3">
-                          <div className="text-ajasipo-ink">{r.full_name}</div>
-                          <div className="text-[11.5px] text-ajasipo-muted">{r.email}</div>
+                          <div className="text-[#161F2E]">{r.full_name}</div>
+                          <div className="text-[11.5px] text-[#64748B]">{r.email}</div>
                         </td>
-                        <td className="px-4 py-3 text-ajasipo-stone">{r.timeline ?? '—'}</td>
-                        <td className="px-4 py-3 text-ajasipo-stone">{r.budget_range || r.budget_status || '—'}</td>
-                        <td className="px-4 py-3 font-mono text-[11.5px] uppercase">{r.language}</td>
+                        <td className="px-4 py-3 text-[#4A5568]">{r.timeline ?? '—'}</td>
+                        <td className="px-4 py-3 text-[#4A5568]">{r.budget_range || r.budget_status || '—'}</td>
+                        <td className="px-4 py-3 font-mono text-[11.5px] uppercase text-[#4A5568]">{r.language}</td>
                         <td className="px-4 py-3">
-                          <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-medium border ${
-                              statusTone[r.status]
-                            }`}
-                          >
+                          <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11.5px] font-medium border ${statusTone[r.status]}`}>
                             {c.statuses[r.status] ?? r.status}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-[12px] text-ajasipo-muted whitespace-nowrap">
-                          {new Date(r.created_at).toLocaleDateString()}
-                        </td>
+                        <td className="px-4 py-3 text-[12px] text-[#64748B] whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -522,89 +395,54 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
         )}
       </main>
 
-      {/* Inquiry Detail Drawer */}
       {selected && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-[1px]">
+        <div className="fixed inset-0 z-50 flex justify-end bg-[#141D2E]/40 backdrop-blur-[1px]">
           <div className="w-full max-w-xl bg-white h-full overflow-y-auto shadow-2xl p-6 space-y-6 animate-slide-in-right">
-            <div className="flex items-start justify-between gap-4 border-b border-ajasipo-line pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#DCE3EC] pb-4">
               <div>
-                <p className="font-mono text-[12px] font-semibold text-ajasipo-cobalt">
-                  {selected.submission_code}
-                </p>
-                <h2 className="font-display text-[24px] font-semibold mt-0.5">{selected.business_name}</h2>
-                <p className="text-[13px] text-ajasipo-stone">
-                  {selected.full_name} · {selected.email} {selected.phone ? `· ${selected.phone}` : ''}
-                </p>
+                <p className="font-mono text-[12px] font-semibold text-[#2B4C7E]">{selected.submission_code}</p>
+                <h2 className="font-display text-[24px] font-semibold text-[#161F2E] mt-0.5">{selected.business_name}</h2>
+                <p className="text-[13px] text-[#4A5568]">{selected.full_name} · {selected.email} {selected.phone ? `· ${selected.phone}` : ''}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label={c.drawer.close}
-                className="w-8 h-8 rounded-full border border-ajasipo-line flex items-center justify-center"
-              >
+              <button type="button" onClick={() => setSelected(null)} aria-label={c.drawer.close} className="w-8 h-8 rounded-full border border-[#DCE3EC] flex items-center justify-center text-[#4A5568] hover:text-[#161F2E] hover:bg-[#F4F6F9]">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[12.5px] font-semibold mb-1.5">{c.drawer.statusLabel}</label>
-                <select
-                  value={draftStatus}
-                  onChange={(e) => setDraftStatus(e.target.value as InquiryStatus)}
-                  className="w-full h-10 px-3 rounded-xl border border-ajasipo-line-strong text-[14px]"
-                >
-                  {Object.entries(c.statuses).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v}
-                    </option>
-                  ))}
+                <label className="block text-[12.5px] font-semibold text-[#161F2E] mb-1.5">{c.drawer.statusLabel}</label>
+                <select value={draftStatus} onChange={(e) => setDraftStatus(e.target.value as InquiryStatus)} className="w-full h-10 px-3 rounded-xl bg-white border border-[#C5D0DF] text-[14px] text-[#161F2E]">
+                  {Object.entries(c.statuses).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
                 </select>
               </div>
-
               <div>
-                <label className="block text-[12.5px] font-semibold mb-1.5">{c.drawer.notesLabel}</label>
-                <textarea
-                  rows={3}
-                  value={draftNotes}
-                  onChange={(e) => setDraftNotes(e.target.value)}
-                  placeholder={c.drawer.notesPlaceholder}
-                  className="w-full p-3 rounded-xl border border-ajasipo-line-strong text-[14px]"
-                />
+                <label className="block text-[12.5px] font-semibold text-[#161F2E] mb-1.5">{c.drawer.notesLabel}</label>
+                <textarea rows={3} value={draftNotes} onChange={(e) => setDraftNotes(e.target.value)} placeholder={c.drawer.notesPlaceholder} className="w-full p-3 rounded-xl bg-white border border-[#C5D0DF] text-[14px] text-[#161F2E] placeholder:text-[#94A3B8]" />
               </div>
-
-              <button
-                type="button"
-                onClick={handleSaveDrawer}
-                disabled={saving}
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-ajasipo-cobalt text-white text-[13.5px] font-medium"
-              >
+              <button type="button" onClick={handleSaveDrawer} disabled={saving} className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#2B4C7E] text-white text-[13.5px] font-semibold hover:bg-[#1F3A63] disabled:opacity-60">
                 {savedFlag ? <Check className="w-4 h-4" /> : null}
                 {saving ? c.drawer.saving : savedFlag ? c.drawer.saved : c.drawer.saveBtn}
               </button>
             </div>
 
             {(loadingAudio || voiceNotes.length > 0) && (
-              <div className="pt-4 border-t border-ajasipo-line space-y-2.5">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-ajasipo-teal font-semibold">
+              <div className="pt-4 border-t border-[#DCE3EC] space-y-2.5">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2A6F5B] font-semibold">
                   <Volume2 className="w-3.5 h-3.5" />
                   Voice Recordings ({voiceNotes.length})
                 </p>
                 {loadingAudio ? (
-                  <p className="text-[12.5px] text-ajasipo-muted">Loading audio…</p>
+                  <p className="text-[12.5px] text-[#64748B]">Loading audio…</p>
                 ) : (
                   <div className="space-y-2.5">
                     {voiceNotes.map((note) => (
-                      <div key={note.id} className="p-3 rounded-xl bg-ajasipo-teal-soft/50 border border-ajasipo-teal-border space-y-2">
-                        <div className="flex items-center justify-between text-[11.5px] font-mono text-ajasipo-stone">
+                      <div key={note.id} className="p-3 rounded-xl bg-[#E8F3EF] border border-[#BBD8CF] space-y-2">
+                        <div className="flex items-center justify-between text-[11.5px] font-mono text-[#4A5568]">
                           <span>{note.language.toUpperCase()} · {note.duration_sec}s</span>
                           <span>{Math.round(note.file_size_bytes / 1024)} KB</span>
                         </div>
-                        {note.signedUrl ? (
-                          <audio controls src={note.signedUrl} className="w-full h-9" preload="metadata" />
-                        ) : (
-                          <p className="text-[12px] text-red-700">Could not generate playback URL.</p>
-                        )}
+                        {note.signedUrl ? (<audio controls src={note.signedUrl} className="w-full h-9" preload="metadata" />) : (<p className="text-[12px] text-red-700">Could not generate playback URL.</p>)}
                       </div>
                     ))}
                   </div>
@@ -612,19 +450,15 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
               </div>
             )}
 
-            <div className="pt-4 border-t border-ajasipo-line space-y-2.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-ajasipo-muted">
-                {c.drawer.rawAnswers}
-              </p>
+            <div className="pt-4 border-t border-[#DCE3EC] space-y-2.5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">{c.drawer.rawAnswers}</p>
               <dl className="space-y-2 text-[13px]">
                 {Object.entries(selected.answers ?? {})
                   .filter(([, v]) => (Array.isArray(v) ? v.length > 0 : Boolean(v)))
                   .map(([k, v]) => (
-                    <div key={k} className="p-2.5 rounded-lg bg-ajasipo-paper">
-                      <dt className="font-mono text-[11px] text-ajasipo-muted">{k}</dt>
-                      <dd className="text-ajasipo-ink mt-0.5 break-words">
-                        {Array.isArray(v) ? v.join(', ') : String(v)}
-                      </dd>
+                    <div key={k} className="p-2.5 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC]">
+                      <dt className="font-mono text-[11px] text-[#64748B]">{k}</dt>
+                      <dd className="text-[#161F2E] mt-0.5 break-words">{Array.isArray(v) ? v.join(', ') : String(v)}</dd>
                     </div>
                   ))}
               </dl>
