@@ -80,7 +80,7 @@ export const AjasipoWordmark: React.FC<{
             inverted ? 'text-white' : 'text-[#161F2E]'
           )}
         >
-          ajasipo<span className={inverted ? 'text-[#8CB3E2]' : 'text-[#2B4C7E]'}>.</span>
+          ajasipo
         </span>
         {showTag && (
           <span

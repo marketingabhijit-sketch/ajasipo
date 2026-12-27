@@ -14,6 +14,7 @@ import { SITE_COPY } from './i18n/site';
 import { Navbar } from './components/Navbar';
 import { ProductShowcase } from './components/ProductShowcase';
 import { AjasipoWordmark } from './components/AjasipoMark';
+import { HeroOperationsTree } from './components/HeroOperationsTree';
 import { AJASIPO_MOTION } from './design/tokens';
 
 interface AjasipoSiteProps {
@@ -257,17 +258,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 transition={{ duration: 0.45, delay: 0.05, ease: AJASIPO_MOTION.ease }}
                 className="lg:col-span-6"
               >
-                <div className="rounded-2xl overflow-hidden border border-[#DCE3EC] bg-white">
-                  <img
-                    src="/assets/ajasipo/sector-construction.jpg"
-                    alt={
-                      lang === 'as'
-                        ? 'পৰিষ্কাৰ ভাৰতীয় নিৰ্মাণস্থলী, কংক্ৰিট খুটি আৰু ইটা'
-                        : 'Orderly Indian civil construction site with concrete columns and stacked bricks'
-                    }
-                    className="w-full aspect-[16/10] object-cover object-center block"
-                  />
-                </div>
+                <HeroOperationsTree />
               </motion.div>
             </div>
           </div>
@@ -375,33 +366,42 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
-              <div className="md:col-span-7">
-                <img
-                  src="/assets/ajasipo/sector-logistics.jpg"
-                  alt={
-                    lang === 'as'
-                      ? 'পৰিষ্কাৰ ভাৰতীয় গুদাম আৰু ডেলিভাৰী ট্ৰাক'
-                      : 'Orderly Indian logistics warehouse with stacked cartons and delivery truck'
-                  }
-                  loading="lazy"
-                  className="w-full aspect-[16/10] object-cover object-center block"
-                />
-              </div>
-              <div className="md:col-span-5 p-6 sm:p-8 space-y-2.5">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#2A6F5B]">
-                  {copy.sectorsTitle}
-                </p>
-                <h3 className="text-[22px] sm:text-[25px] font-semibold leading-[1.24] text-[#161F2E]">
-                  {lang === 'as'
-                    ? 'নিৰ্মাণ, লজিষ্টিক্স, কৃষি আৰু ট্ৰেডিং।'
-                    : 'Construction, logistics, farms, and trade.'}
-                </h3>
-                <p className="text-[15px] leading-[1.55] text-[#4A5568]">
-                  {lang === 'as'
-                    ? 'য’ত দৈনিক বিলিং, ডেলিভাৰী আৰু হিচাপ জটিল হৈ পৰে।'
-                    : 'Built for everyday sites, godowns, and field operations.'}
-                </p>
+            <div className="space-y-4">
+              <p className="text-[14px] font-semibold uppercase tracking-[0.06em] text-[#2A6F5B]">
+                {copy.sectorsTitle}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
+                  <img
+                    src="/assets/ajasipo/sector-construction.jpg"
+                    alt={
+                      lang === 'as'
+                        ? 'পৰিষ্কাৰ ভাৰতীয় নিৰ্মাণস্থলী, কংক্ৰিট খুটি আৰু ইটা'
+                        : 'Orderly Indian civil construction site with concrete columns and stacked bricks'
+                    }
+                    loading="lazy"
+                    className="w-full aspect-[16/10] object-cover object-center block"
+                  />
+                  <figcaption className="px-5 py-3.5 text-[14.5px] font-medium text-[#161F2E]">
+                    {lang === 'as' ? 'নিৰ্মাণ ও ঠিকা' : 'Construction sites'}
+                  </figcaption>
+                </figure>
+
+                <figure className="rounded-2xl bg-white border border-[#DCE3EC] overflow-hidden">
+                  <img
+                    src="/assets/ajasipo/sector-logistics.jpg"
+                    alt={
+                      lang === 'as'
+                        ? 'পৰিষ্কাৰ ভাৰতীয় গুদাম আৰু ডেলিভাৰী ট্ৰাক'
+                        : 'Orderly Indian logistics warehouse with stacked cartons and delivery truck'
+                    }
+                    loading="lazy"
+                    className="w-full aspect-[16/10] object-cover object-center block"
+                  />
+                  <figcaption className="px-5 py-3.5 text-[14.5px] font-medium text-[#161F2E]">
+                    {lang === 'as' ? 'লজিষ্টিক্স ও গুদাম' : 'Logistics & godowns'}
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
