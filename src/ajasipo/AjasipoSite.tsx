@@ -15,11 +15,13 @@ import { Navbar } from './components/Navbar';
 import { ProductShowcase } from './components/ProductShowcase';
 import { AjasipoWordmark } from './components/AjasipoMark';
 import { HeroOperationsTree } from './components/HeroOperationsTree';
+import { DiscoveryAssistantPopup } from './components/DiscoveryAssistantPopup';
 import { AJASIPO_MOTION } from './design/tokens';
 
 interface AjasipoSiteProps {
   onOpenKaryo: (openIntro?: boolean) => void;
-  onOpenSurvey: () => void;
+  onOpenKaryoPage?: () => void;
+  onOpenSurvey: (mode?: 'form' | 'audio') => void;
   onOpenBrand?: () => void;
 }
 
@@ -44,6 +46,7 @@ const DualPillButton: React.FC<{
 
 export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
   onOpenKaryo,
+  onOpenKaryoPage,
   onOpenSurvey,
   onOpenBrand,
 }) => {
@@ -196,7 +199,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
 
       <Navbar
         onOpenKaryo={() => onOpenKaryo(false)}
-        onOpenSurvey={onOpenSurvey}
+        onOpenSurvey={() => onOpenSurvey('form')}
         onNavigate={(path) => {
           if (path === '/brand') navigateBrand();
         }}
@@ -235,7 +238,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 <div className="pt-1 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3">
                   <DualPillButton
                     label={primaryLabel}
-                    onClick={onOpenSurvey}
+                    onClick={() => onOpenSurvey('form')}
                     fullWidthMobile
                   />
                   <a
@@ -425,6 +428,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
                 key={product.id}
                 product={product}
                 onLaunchDemo={(openIntro) => onOpenKaryo(openIntro)}
+                onOpenProductPage={onOpenKaryoPage}
               />
             ))}
           </div>
@@ -459,12 +463,12 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
               <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <DualPillButton
                   label={primaryLabel}
-                  onClick={onOpenSurvey}
+                  onClick={() => onOpenSurvey('form')}
                   fullWidthMobile
                 />
                 <button
                   type="button"
-                  onClick={() => onOpenKaryo(false)}
+                  onClick={() => (onOpenKaryoPage ? onOpenKaryoPage() : onOpenKaryo(false))}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-12 px-6 rounded-full bg-white hover:bg-[#EBF0F5] border border-[#DCE3EC] text-[#161F2E] text-[14.5px] font-medium transition-colors whitespace-nowrap"
                 >
                   <span>{copy.actionDemo}</span>
@@ -552,7 +556,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
             <a href="#faq" className="hover:text-[#161F2E] transition-colors">
               FAQ
             </a>
-            <button type="button" onClick={onOpenSurvey} className="hover:text-[#161F2E] transition-colors">
+            <button type="button" onClick={() => onOpenSurvey('form')} className="hover:text-[#161F2E] transition-colors">
               {primaryLabel}
             </button>
             <button type="button" onClick={navigateBrand} className="hover:text-[#161F2E] transition-colors">
@@ -568,7 +572,7 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
           <div className="flex justify-center pointer-events-auto">
             <button
               type="button"
-              onClick={onOpenSurvey}
+              onClick={() => onOpenSurvey('form')}
               className="group inline-flex items-center h-11 rounded-full bg-[#2B4C7E] text-white text-[14px] font-semibold shadow-[0_8px_24px_rgba(22,31,46,0.28)] p-1 pr-5"
             >
               <span className="w-9 h-9 rounded-full bg-[#161F2E] flex items-center justify-center mr-2.5 shrink-0">
@@ -579,6 +583,9 @@ export const AjasipoSite: React.FC<AjasipoSiteProps> = ({
           </div>
         </div>
       )}
+
+      {/* Calm Corner Discovery Assistant Popup + Live Mini Mind Map */}
+      <DiscoveryAssistantPopup onOpenDiscovery={(m) => onOpenSurvey(m)} />
     </div>
   );
 };

@@ -28,6 +28,8 @@ import {
 import { DiscoveryInquiryRow, DiscoveryVoiceNoteRow, InquiryStatus } from '../survey/types';
 import { AjasipoWordmark } from '../components/AjasipoMark';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { BusinessMindMap } from '../components/BusinessMindMap';
+import { generateDiscoveryBrief } from '../survey/discoveryEngine';
 
 // Prevent CSV formula injection
 const csvCell = (val: unknown) => {
@@ -64,6 +66,7 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
   const [savedFlag, setSavedFlag] = useState(false);
   const [voiceNotes, setVoiceNotes] = useState<Array<DiscoveryVoiceNoteRow & { signedUrl: string | null }>>([]);
   const [loadingAudio, setLoadingAudio] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<'brief' | 'map' | 'raw'>('brief');
 
   useEffect(() => {
     if (!configured) return;
@@ -163,6 +166,7 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
     setDraftStatus(row.status);
     setDraftNotes(row.internal_notes ?? '');
     setSavedFlag(false);
+    setDrawerTab('brief');
     setVoiceNotes([]);
     setLoadingAudio(true);
     try {
@@ -426,43 +430,229 @@ export const AdminDashboard: React.FC<{ onGoHome: () => void; onOpenSurvey: () =
               </button>
             </div>
 
-            {(loadingAudio || voiceNotes.length > 0) && (
-              <div className="pt-4 border-t border-[#DCE3EC] space-y-2.5">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2A6F5B] font-semibold">
-                  <Volume2 className="w-3.5 h-3.5" />
-                  Voice Recordings ({voiceNotes.length})
-                </p>
-                {loadingAudio ? (
-                  <p className="text-[12.5px] text-[#64748B]">Loading audio…</p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {voiceNotes.map((note) => (
-                      <div key={note.id} className="p-3 rounded-xl bg-[#E8F3EF] border border-[#BBD8CF] space-y-2">
-                        <div className="flex items-center justify-between text-[11.5px] font-mono text-[#4A5568]">
-                          <span>{note.language.toUpperCase()} · {note.duration_sec}s</span>
-                          <span>{Math.round(note.file_size_bytes / 1024)} KB</span>
+            {/* Tab Switcher: 10-Section Brief | Business Map | Raw Answers & Audio */}
+            <div className="flex items-center gap-1.5 border-b border-[#DCE3EC] pb-3">
+              {[
+                ['brief', '10-Section Brief'],
+                ['map', 'Business Map'],
+                ['raw', 'Raw Answers & Audio'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setDrawerTab(id as 'brief' | 'map' | 'raw')}
+                  className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors ${
+                    drawerTab === id
+                      ? 'bg-[#2B4C7E] text-white'
+                      : 'bg-[#F4F6F9] text-[#4A5568] hover:text-[#161F2E]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {drawerTab === 'brief' && (() => {
+              const brief = generateDiscoveryBrief(selected.answers ?? {}, selected.language);
+              return (
+                <div className="space-y-4">
+                  <div className="rounded-xl bg-[#F4F6F9] border border-[#DCE3EC] p-4 space-y-2">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2B4C7E]">
+                      {brief.businessProfile.label}
+                    </p>
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px]">
+                      {brief.businessProfile.items.map((it) => (
+                        <div key={it.k}>
+                          <dt className="text-[11px] text-[#64748B]">{it.k}</dt>
+                          <dd className="text-[#161F2E] font-medium">{it.v}</dd>
                         </div>
-                        {note.signedUrl ? (<audio controls src={note.signedUrl} className="w-full h-9" preload="metadata" />) : (<p className="text-[12px] text-red-700">Could not generate playback URL.</p>)}
-                      </div>
-                    ))}
+                      ))}
+                    </dl>
                   </div>
-                )}
-              </div>
+
+                  <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2B4C7E]">
+                      {brief.workflowDescription.label}
+                    </p>
+                    {brief.workflowDescription.statements.length ? (
+                      <ul className="space-y-1 text-[13px] text-[#161F2E] list-disc pl-4">
+                        {brief.workflowDescription.statements.map((st, idx) => (
+                          <li key={idx}>{st}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-[13px] text-[#64748B]">No workflow narrative provided yet.</p>
+                    )}
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8533A]">
+                      {brief.identifiedChallenges.label}
+                    </p>
+                    {brief.identifiedChallenges.items.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {brief.identifiedChallenges.items.map((it) => (
+                          <span key={it} className="px-2 py-0.5 rounded-md bg-[#FAEEEA] border border-[#E6C3BA] text-[12px] text-[#B8533A] font-medium">
+                            {it}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {brief.identifiedChallenges.customerStatement && (
+                      <p className="text-[13px] text-[#161F2E] pt-1">
+                        “{brief.identifiedChallenges.customerStatement}”
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A5568]">
+                      {brief.existingTools.label}
+                    </p>
+                    <p className="text-[13px] text-[#161F2E]">
+                      {brief.existingTools.tools.join(', ') || 'Not specified'}
+                    </p>
+                    {brief.existingTools.notes && (
+                      <p className="text-[12.5px] text-[#4A5568]">{brief.existingTools.notes}</p>
+                    )}
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A5568]">
+                      {brief.operationalImpact.label}
+                    </p>
+                    {brief.operationalImpact.severityNote && (
+                      <p className="text-[12.5px] font-semibold text-[#161F2E]">{brief.operationalImpact.severityNote}</p>
+                    )}
+                    {brief.operationalImpact.statements.length ? (
+                      <ul className="space-y-1 text-[13px] text-[#161F2E] list-disc pl-4">
+                        {brief.operationalImpact.statements.map((st, idx) => (
+                          <li key={idx}>{st}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-[13px] text-[#64748B]">No impact details reported yet.</p>
+                    )}
+                  </div>
+
+                  {/* CLEARLY SEPARATED UNVERIFIED HYPOTHESES */}
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-900">
+                      {brief.rootCauseHypotheses.label}
+                    </p>
+                    <p className="text-[11.5px] font-medium text-amber-800">
+                      {brief.rootCauseHypotheses.disclaimer}
+                    </p>
+                    <ul className="space-y-1 text-[13px] text-amber-950 list-disc pl-4 pt-1">
+                      {brief.rootCauseHypotheses.hypotheses.map((h, idx) => (
+                        <li key={idx}>{h}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl bg-[#E8F3EF] border border-[#BBD8CF] p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2A6F5B]">
+                      {brief.improvementOpportunities.label}
+                    </p>
+                    <ul className="space-y-1 text-[13px] text-[#161F2E] list-disc pl-4">
+                      {brief.improvementOpportunities.items.map((it, idx) => (
+                        <li key={idx}>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="rounded-xl bg-white border border-[#DCE3EC] p-3.5 space-y-1.5">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#2B4C7E]">
+                        {brief.priorityAreas.label}
+                      </p>
+                      <p className="text-[13px] text-[#161F2E]">
+                        {brief.priorityAreas.items.join(', ') || 'To confirm on call'}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-white border border-[#DCE3EC] p-3.5 space-y-1.5">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#2B4C7E]">
+                        {brief.implementationReadiness.label}
+                      </p>
+                      {brief.implementationReadiness.items.map((it) => (
+                        <p key={it.k} className="text-[12.5px] text-[#161F2E]">
+                          <span className="text-[#64748B]">{it.k}:</span> {it.v}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[#141D2E] text-white p-4 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A8CAF0]">
+                      {brief.recommendedNextSteps.label}
+                    </p>
+                    <ul className="space-y-1 text-[13px] text-slate-100">
+                      {brief.recommendedNextSteps.steps.map((s, idx) => (
+                        <li key={idx}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {drawerTab === 'map' && (
+              <BusinessMindMap
+                answers={selected.answers ?? {}}
+                title={`${selected.business_name} — Business Map`}
+              />
             )}
 
-            <div className="pt-4 border-t border-[#DCE3EC] space-y-2.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">{c.drawer.rawAnswers}</p>
-              <dl className="space-y-2 text-[13px]">
-                {Object.entries(selected.answers ?? {})
-                  .filter(([, v]) => (Array.isArray(v) ? v.length > 0 : Boolean(v)))
-                  .map(([k, v]) => (
-                    <div key={k} className="p-2.5 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC]">
-                      <dt className="font-mono text-[11px] text-[#64748B]">{k}</dt>
-                      <dd className="text-[#161F2E] mt-0.5 break-words">{Array.isArray(v) ? v.join(', ') : String(v)}</dd>
-                    </div>
-                  ))}
-              </dl>
-            </div>
+            {drawerTab === 'raw' && (
+              <div className="space-y-4">
+                {(loadingAudio || voiceNotes.length > 0) && (
+                  <div className="space-y-2.5">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2A6F5B] font-semibold">
+                      <Volume2 className="w-3.5 h-3.5" />
+                      Voice Recordings ({voiceNotes.length})
+                    </p>
+                    {loadingAudio ? (
+                      <p className="text-[12.5px] text-[#64748B]">Loading audio…</p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {voiceNotes.map((note) => (
+                          <div key={note.id} className="p-3 rounded-xl bg-[#E8F3EF] border border-[#BBD8CF] space-y-2">
+                            <div className="flex items-center justify-between text-[11.5px] font-mono text-[#4A5568]">
+                              <span>{note.language.toUpperCase()} · {note.duration_sec}s</span>
+                              <span>{Math.round(note.file_size_bytes / 1024)} KB</span>
+                            </div>
+                            {note.signedUrl ? (<audio controls src={note.signedUrl} className="w-full h-10" preload="metadata" />) : (<p className="text-[12px] text-red-700">Could not generate playback URL.</p>)}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {selected.answers?.voiceTranscript && (
+                  <div className="p-3 rounded-xl bg-[#EBF0F7] border border-[#C5D0DF] space-y-1">
+                    <p className="font-mono text-[11px] uppercase text-[#2B4C7E] font-semibold">
+                      Customer-Edited Voice Transcript
+                    </p>
+                    <p className="text-[13px] text-[#161F2E]">{selected.answers.voiceTranscript}</p>
+                  </div>
+                )}
+
+                <div className="space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">{c.drawer.rawAnswers}</p>
+                  <dl className="space-y-2 text-[13px]">
+                    {Object.entries(selected.answers ?? {})
+                      .filter(([, v]) => (Array.isArray(v) ? v.length > 0 : Boolean(v)))
+                      .map(([k, v]) => (
+                        <div key={k} className="p-2.5 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC]">
+                          <dt className="font-mono text-[11px] text-[#64748B]">{k}</dt>
+                          <dd className="text-[#161F2E] mt-0.5 break-words">{typeof v === 'object' ? JSON.stringify(v) : String(v)}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

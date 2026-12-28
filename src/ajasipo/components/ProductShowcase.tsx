@@ -13,7 +13,8 @@ import { AJASIPO_MOTION } from '../design/tokens';
 export const ProductShowcase: React.FC<{
   product: ProductEntry;
   onLaunchDemo: (openIntro?: boolean) => void;
-}> = ({ product, onLaunchDemo }) => {
+  onOpenProductPage?: () => void;
+}> = ({ product, onLaunchDemo, onOpenProductPage }) => {
   const { lang } = useLanguage();
   const prefersReduced = useReducedMotion();
 
@@ -94,12 +95,26 @@ export const ProductShowcase: React.FC<{
 
         <div className="lg:col-span-5 flex flex-col lg:items-end gap-2.5 min-w-0">
           <div className="flex flex-wrap items-center gap-3">
+            {onOpenProductPage && (
+              <button
+                type="button"
+                onClick={onOpenProductPage}
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#EBF0F5] text-[#141D2E] text-[14.5px] font-semibold transition-colors whitespace-nowrap"
+              >
+                {lang === 'as' ? 'KARYO-ৰ বিষয়ে চাওক' : 'Explore KARYO Page'}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onLaunchDemo(false)}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#EBF0F5] text-[#141D2E] text-[14.5px] font-semibold transition-colors whitespace-nowrap"
+              className={`inline-flex items-center gap-2 h-11 px-5 rounded-full text-[14px] font-semibold transition-colors whitespace-nowrap ${
+                onOpenProductPage
+                  ? 'bg-white/10 border border-white/25 text-white hover:bg-white/18'
+                  : 'bg-white hover:bg-[#EBF0F5] text-[#141D2E]'
+              }`}
             >
-              {lang === 'as' ? 'নমুনা এপ চাওক' : 'Explore Prototype'}
+              {lang === 'as' ? 'নমুনা এপ চাওক' : 'Open Prototype'}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
             {product.secondaryLabel && (
